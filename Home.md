@@ -9,3 +9,8 @@ swordfish 的目标是提供一个分布式的调度框架，能够支持各种�
 * [[调度运行|scheduler]]
 * [[运维日志|maintain]]
 * [[自定义函数管理|user define function]]
+
+# 补充说明
+* 在需要写入 sessionId 的地方，通过头部来写入：`sessionId="the session id"`
+* API 是具有版本的，客户端访问需要在 Accept 中加入版本号，比如：`Accept: xxx; version=1.0`
+* 返回日期字段的格式为十位的秒时间戳，如：1468391778
