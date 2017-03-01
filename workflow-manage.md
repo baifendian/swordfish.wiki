@@ -109,7 +109,6 @@ nodes 中每个结点参数描述如下：
       "resources":["aaa.jar","mrCount.jar"],
       "datasources": ["bdi_db"],
       "userDefinedParams":[{"basePath":"xxxx"},{"outputBasePath":""}],
-      "mailGroups": "test1@baifendian.com,test2@baifendian.com",
       "createTime": 1468391778，
       "modifyTime": 1468391778,
       "owner": "bdi_user"
