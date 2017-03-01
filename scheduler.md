@@ -98,115 +98,115 @@ type类型：
     }
 
 请求参数：
-参数
-类型
-是否必选
-描述
-说明
-workflowId	int	是	workflowId	 
-schedule	jsonObject	是	调度周期	 
-desc	string	否	调度描述	 
-notifyType	string	否	报警类型	SUCCESS-成功发，FAILURE-失败发，ALL-成功或失败都发，NONE-或者都不发
-maxTryTimes	int	否	失败重试次数，如果为 1 表示就运行一次	默认为 1
-failurePolicy	string	否	失败之后的策略，是停止所有的 node 运行，还是说尽量执行等	默认是"END" 停止运行
-depWorkflows	jsonArray	否	workflow 的依赖关系	
-默认没有依赖
-示例：[{"projectId":"xxx", "workflowId":"yyy"}, ...]
-depPolicy	string	否	workflow 依赖执行的策略	默认是"NO_DEP_PRE".不依赖上一调度周期
-timeout	int	否	超时时间，超时则发邮件 秒	 
- 
+
+|参数|类型|是否必选|描述|说明|
+|:-----------:|:-----------:|:-----------:|:-----------:|:-----------|
+workflowId|int|是|workflowId| 
+schedule|jsonObject|是|调度周期| 
+desc|string|否|调度描述| 
+notifyType|string|否|报警类型|SUCCESS-成功发，FAILURE-失败发，ALL-成功或失败都发，NONE-或者都不发
+maxTryTimes|int|否|失败重试次数|如果为 1 表示就运行一次,默认为 1
+failurePolicy|string|否|失败之后的策略|是停止所有的 node 运行，还是说尽量执行等。默认是"END" 停止运行
+depWorkflows|jsonArray|否|workflow 的依赖关系|默认没有依赖 示例：[{"projectId":"xxx", "workflowId":"yyy"}, ...]
+depPolicy|string|否|workflow 依赖执行的策略|默认是"NO_DEP_PRE".不依赖上一调度周期
+timeout|int|否|超时时间，超时则发邮件 秒| 
+
 schedule 参数说明：
-参数
-类型
-是否必选
-描述
-说明
-startDate	long	是	调度的起始时间	秒时间戳
-endDate	long	否	调度的结束时间	秒时间戳 
-type	ENUM	是	调度系统-调度周期类型（调度周期）	 
-startTime	datetime	否	开始执行时段	HH:mm:ss
-endTime	datetime	否	结束时段( 小时和分调度有值，其他为空)	HH:mm:ss
-crontab
-string	是	定时调度配置，quartz格式	
-0 8 * * * * ?
+
+|参数|类型|是否必选|描述|说明|
+|:-----------:|:-----------:|:-----------:|:-----------:|:-----------|
+startDate|long|是|调度的起始时间|秒时间戳
+endDate|long|否|调度的结束时间|秒时间戳 
+type|ENUM|是|调度系统-调度周期类型（调度周期）| 
+startTime|datetime|否|开始执行时段|HH:mm:ss
+endTime|datetime|否|结束时段( 小时和分调度有值，其他为空)|HH:mm:ss
+crontab|string|是|定时调度配置|quartz格式 0 8 * * * * ?
+
  
-4. 修改调度配置
-说明：对该workflow所属项目有执行权限的用户和项目所有者可以修改调度配置，下线状态才能修改调度配置。这里统一使用新增调度配置的功能来处理
+#4. 修改调度配置
+>说明：对该workflow所属项目有执行权限的用户和项目所有者可以修改调度配置，下线状态才能修改调度配置。这里统一使用新增调度配置的功能来处理
  
-PUT /schedules/:id
+    PUT /schedules/:id
  
-Response:
-Status: 200 OK
+    Response:
+    Status: 200 OK
 请求和返回同上。
-5. 查询调度配置
-说明：对该workflow所属项目有查看权限的用户和项目所有者可以查看调度配置信息
-GET /schedules
-  
-Response:
-Status: 200 OK
-[
-{
-  "id": 111,
-  "workflowId": 22,
-  "schedule": {
-                 "startDate": 1468391778,
-                 "endDate": null,
-                 "type": 2,
-                 "startTime": "02:00:00",
-                 "endTime": "09:00:00",
-                 "crontab":"0 8 * * * * ?"
-              }
-   "desc":"schedule desc",
-   "successEmails": false,
-   "failureEmails": true,
-   "maxTryTimes": 2,
-   "failurePolicy": "END",
-   "depWorkflows": [{"projectId":"xxx", "workflowId":"yyy"}, ...],
-   "depPolicy": "NO_DEP_PRE",
-   "timeout": 3600
-  "createTime": 1468391778,
-  "modifyTime": 1468391778,
-  "owner": "bdi_user"
-}
-]
+#5. 查询调度配置
+>说明：对该workflow所属项目有查看权限的用户和项目所有者可以查看调度配置信息
 
-6. 调度上线
-说明：对该workflow所属项目有执行权限的用户和项目所有者可将workflow调度上线，注意需配置了调度信息才能上线
-将workflow上线
-POST    /schedules/online?workflowId=
-  
-Response:
-Status: 200 OK
-
-7. 调度下线
-说明：对该workflow所属项目有执行权限的用户和项目所有者可以将workflow调度下线，调度下线时如果当时该workflow在运行，不会停止该workflow，只是修改状态。
-注意已上线workflow才能进行下线操作
-POST    /schedules/offline?workflowId=
-  
-Response:
-Status: 200 OK
-8. 获取即席查询结果
-说明：提交即席查询的用户可以查询
-GET /adHoc/:id/queryExecResult?index=
-  
-Response:
-Status: 200 OK
-{
-    "data": {
-        "startTime": 1468391778,
-        "endTime": 1468391778,
-        "results":{"stm":"show tables","titles":["tab_name"],"values":[["bdi_mid_app_error"],["bdi_mid_app_error_new"]]}
+    GET /schedules
+      
+    Response:
+    Status: 200 OK
+    [
+    {
+      "id": 111,
+      "workflowId": 22,
+      "schedule": {
+                     "startDate": 1468391778,
+                     "endDate": null,
+                     "type": 2,
+                     "startTime": "02:00:00",
+                     "endTime": "09:00:00",
+                     "crontab":"0 8 * * * * ?"
+                  }
+       "desc":"schedule desc",
+       "successEmails": false,
+       "failureEmails": true,
+       "maxTryTimes": 2,
+       "failurePolicy": "END",
+       "depWorkflows": [{"projectId":"xxx", "workflowId":"yyy"}, ...],
+       "depPolicy": "NO_DEP_PRE",
+       "timeout": 3600
+      "createTime": 1468391778,
+      "modifyTime": 1468391778,
+      "owner": "bdi_user"
     }
-}
-9. 获取即席查询日志
-说明：提交即席查询的用户可以查询
-GET /adHoc/:id/queryExecLog?index=
+    ]
+    
+#6. 调度上线
+>说明：对该workflow所属项目有执行权限的用户和项目所有者可将workflow调度上线，注意需配置了调度信息才能上线
+将workflow上线
+
+    POST    /schedules/online?workflowId=
   
-Response:
-Status: 200 OK
-{
-    "status":0,
-    "lastSql":false,
-    "hasResult":false,
-    "logContent":null
-}
+    Response:
+    Status: 200 OK
+
+#7. 调度下线
+>说明：对该workflow所属项目有执行权限的用户和项目所有者可以将workflow调度下线，调度下线时如果当时该workflow在运行，不会停止该workflow，只是修改状态。
+注意已上线workflow才能进行下线操作
+
+    POST    /schedules/offline?workflowId=
+  
+    Response:
+    Status: 200 OK
+
+#8. 获取即席查询结果
+>说明：提交即席查询的用户可以查询
+
+    GET /adHoc/:id/queryExecResult?index=
+      
+    Response:
+    Status: 200 OK
+    {
+        "data": {
+            "startTime": 1468391778,
+            "endTime": 1468391778,
+            "results":{"stm":"show tables","titles":["tab_name"],"values":[["bdi_mid_app_error"],["bdi_mid_app_error_new"]]}
+        }
+    }
+
+#9. 获取即席查询日志
+>说明：提交即席查询的用户可以查询
+
+    GET /adHoc/:id/queryExecLog?index=
+      
+    Response:
+    Status: 200 OK
+    {
+        "status":0,
+        "lastSql":false,
+        "hasResult":false,
+        "logContent":null
+    }
