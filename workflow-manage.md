@@ -10,7 +10,7 @@
 >说明：新增一个workflow到调度系统，不包含调度周期的配置。对应项目有修改权限的用户和项目所有者可以创建。
 
     POST    /workflows
-    Parameters: name={name}&projectName={projectName}&proxyUser={proxyUser}&file={zipfile}
+    Parameters: name={name}&projectName={projectName}&proxyUser={proxyUser}&mailGroups={mailGroups}&file={zipfile}
     内容上传的 Content-Type 使用：multipart/form-data
      
     Response:
@@ -21,6 +21,7 @@
       "projectName": "bdi",
       "nodes": [...],
       "proxyUser": "bdi",
+      "mailGroups": "test1@baifendian.com,test2@baifendian.com",
       "resources":[...],
       "datasources": [...],
       "userDefinedParams": [{"basePath":"xxxx"}, {"outputBasePath":""}],
@@ -106,6 +107,7 @@ nodes 中每个结点参数描述如下：
       "projectName": "bdi",
       "nodes": ["node1","node5"],
       "proxyUser": "bdi",
+      "mailGroups": "test1@baifendian.com,test2@baifendian.com",
       "resources":["aaa.jar","mrCount.jar"],
       "datasources": ["bdi_db"],
       "userDefinedParams":[{"basePath":"xxxx"},{"outputBasePath":""}],
