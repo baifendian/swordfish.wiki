@@ -1,17 +1,20 @@
-1. 创建项目
-说明：本 API 用于创建项目。为方便开发人员使用，这里都使用名称的方式来使用(scheule和executor内部生成的除外)
-POST    /projects
-Parameters: name={name}&desc={desc}
+* 创建项目
+    >说明：本 API 用于创建项目。为方便开发人员使用，这里都使用名称的方式来使用(scheule和executor内部生成的除外)
+    `
+    POST    /projects
+    Parameters: name={name}&desc={desc}
   
-Response:
-Status: 201 Created
-{
-  "name": "bdi",
-  "desc": "百分点 bdi 项目",
-  "createTime": 1468391778,
-  "modifyTime": 1468391778,
-  "owner": "bdi_user"
-}
+    Response:
+    Status: 201 Created
+    {
+      "name": "bdi",
+      "desc": "百分点 bdi 项目",
+      "createTime": 1468391778,
+      "modifyTime": 1468391778,
+      "owner": "bdi_user"
+    }
+    `
+
 请求说明：
 参数
 类型
