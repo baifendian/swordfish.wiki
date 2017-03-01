@@ -1,1 +1,70 @@
-xxx
+# 1.新增数据源
+
+>说明：项目有修改权限或项目所有者能够新增资源。
+
+    POST	/projects/:project-name/datasources
+    Parameters: name={name}&desc={desc}&type={type}&params={params}
+
+    Response:
+    Status: 201 Created
+    {
+      "name": "bdi_db",
+      "type": "MYSQL",
+      "desc": "bdi数据库",
+      "params":{
+        "address":"jdbc:mysql://172.18.1.22:3306",
+        "database":"test",
+        "user":"root",
+        "password":"123456"
+      }, 
+      "createTime": 1468391778,
+      "modifyTime": 1468391778,
+      "projectName":"bdi",
+      "owner": "bdi_user"
+    }
+
+请求参数：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| name | string | 是 | 数据源名	由英文字母、数字、下划线组成且需以字符或下划线开头,项目下保证唯一 |  |
+| desc | string | 否 | 描述 | 对数据源的简单描述 |
+| type | ENUM | 是 | 数据源类型 | 当前支持类型参看：[[数据源说明|data source desc]] |
+| params | jsonObject | 是 | 数据源的详细连接地址	params 中详细构成参见：[[数据源说明|data source desc]] |
+
+2. 修改数据源
+说明：项目有修改权限或项目所有者可以修改数据源。为方便使用，修改数据源时不支持修改数据源名，不支持修改数据源类型。
+PUT	/projects/:projectname/datasources/:datasourcename
+
+Response:
+Status: 200 OK
+请求和返回同上。
+3. 删除数据源
+说明：项目有修改权限或项目所有者可以删除数据源。
+DELETE	/projects/:projectname/datasources/:datasourcename
+
+Response:
+Status: 204 No Content
+4. 查看数据源
+说明：项目有查看权限或项目所有者可以查看数据源。
+GET	/projects/:projectname/datasources
+
+Response:
+Status: 200 OK
+[
+{
+  "name": "bdi_db",
+  "type": "MYSQL",
+  "desc": "bdi数据库",
+  "params":{
+      "address":"jdbc:mysql://172.18.1.22:3306",
+      "database":"test",
+      "user":"root",
+      "password":"123456"
+  }, 
+  "createTime": 1468391778,
+  "modifyTime": 1468391778,
+  "projectName":"bdi",
+  "owner": "bdi_user"
+}
+]
