@@ -106,7 +106,7 @@
 
 >说明：只有项目 owner 才有权限操作。
 
-    GET /projects/:projectname/users
+    GET /projects/:project-name/users
   
     Response:
     Status: 200 OK
