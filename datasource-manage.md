@@ -1,16 +1,16 @@
 # 1.新增数据源
 
->说明：项目有修改权限或项目所有者能够新增资源。
+>说明：项目有 "修改权限或项目所有者" 能够新增资源。
 
-    POST	/projects/:project-name/datasources
-    Parameters: name={name}&desc={desc}&type={type}&params={params}
+    POST	/projects/:project-name/datasources/:datasource-name
+    Parameters: desc={desc}&type={type}&params={params}
 
     Response:
     Status: 201 Created
     {
       "name": "bdi_db",
-      "type": "MYSQL",
-      "desc": "bdi数据库",
+      "type": "mysql",
+      "desc": "bdi 数据库",
       "params":{
         "address":"jdbc:mysql://172.18.1.22:3306",
         "database":"test",
@@ -27,7 +27,6 @@
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| name | string | 是 | 数据源名	由英文字母、数字、下划线组成且需以字符或下划线开头,项目下保证唯一 |  |
 | desc | string | 否 | 描述 | 对数据源的简单描述 |
 | type | enum | 是 | 数据源类型 | 当前支持类型参看：[[数据源说明|data source desc]] |
 | params | jsonObject | 是 | 数据源的详细连接地址	params 中详细构成参见：[[数据源说明|data source desc]] |
@@ -36,7 +35,7 @@
 
 >说明：项目有修改权限或项目所有者可以修改数据源。为方便使用，修改数据源时不支持修改数据源名，不支持修改数据源类型。
 
-    PUT	/projects/:projectname/datasources/:datasourcename
+    PATCH	/projects/:project-name/datasources/:datasource-name
 
     Response:
     Status: 200 OK
@@ -54,7 +53,7 @@
 
 # 4.查看数据源
 
->说明：项目有查看权限或项目所有者可以查看数据源。
+>说明：项目有 "查看权限或项目所有者" 可以查看数据源。
 
     GET	/projects/:project-name/datasources
 
@@ -63,8 +62,34 @@
     [
       {
         "name": "bdi_db",
-        "type": "MYSQL",
-        "desc": "bdi数据库",
+        "type": "mysql",
+        "desc": "bdi 数据库",
+        "params":{
+          "address":"jdbc:mysql://172.18.1.22:3306",
+          "database":"test",
+          "user":"root",
+          "password":"123456"
+      }, 
+      "createTime": 1468391778,
+      "modifyTime": 1468391778,
+      "projectName":"bdi",
+      "owner": "bdi_user"
+      }
+    ]
+
+# 5.查看数据源
+
+>说明：项目有 "查看权限或项目所有者" 可以查看数据源。
+
+    GET	/projects/:project-name/datasources/:datasource-name
+
+    Response:
+    Status: 200 OK
+    [
+      {
+        "name": "bdi_db",
+        "type": "mysql",
+        "desc": "bdi 数据库",
         "params":{
           "address":"jdbc:mysql://172.18.1.22:3306",
           "database":"test",
