@@ -2,8 +2,8 @@
 
 >说明：本 API 用于创建项目。
 
-    POST    /projects
-    Parameters: name={name}&desc={desc}
+    POST    /projects/:name
+    Parameters: desc={desc}
   
     Response:
     Status: 201 Created
@@ -15,33 +15,39 @@
       "owner": "bdi_user"
     }
 
-请求说明：
+项目名称由字母，下划线，数字组成，必须由字母开头，全局唯一，限长 [2,32] 字节
+
+请求说明：
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| name | string | 是 | 项目名称 | 项目名称：由字母，下划线，数字组成，必须由字母开头，全局唯一，限长 [2,32] 字节 |
 | desc | string | 否 | 项目描述 | 项目的描述，例如：百分点 bdi 项目，限长 [0,256] 字节|
 
 返回说明：
 
-创建成功，返回 `Status: 201 Created`
+成功，返回 `Status: 201 Created`
+失败，返回 `Status: 4xx`, 并包含错误信息, 如：
+
+    {
+      "error": "创建失败，项目已存在"
+    }
  
 # 2.修改项目
 
->说明：只有项目 owner 才有权限操作。不支持修改项目名称。
+>说明：只有项目 owner 才有权限操作。
 
-    PUT  /projects/:project-name
+    PUT  /projects/:name
  
     Response:
-    Status: 200 OK
+    Status: 205 Reset Content
 
 请求和返回同上。
 
 # 3.删除项目
 
->说明：只有项目 owner 才有权限操作。项目下有其他配置信息(如资源，工作流，数据源等)时不能删除。
+>说明：只有项目 owner 才有权限操作。项目下有其他配置信息(如 "工作流, 资源，数据源" 等)时不能删除。
 
-    DELETE /projects/:project-name
+    DELETE /projects/:name
   
     Response:
     Status: 204 No Content
@@ -68,7 +74,7 @@
 
 >说明：只有项目 owner 才有权限操作，项目添加用户时，指定该用户的权限，分修改、执行和查看 3 种权限配置。
 
-    PUT  /projects/:id/users/:userid
+    PUT  /projects/:name/users/:user-name
     {
       "perm": 0x02
     }
@@ -77,13 +83,14 @@
     Status: 200 OK
     {
       "projectName": "the name of project",
-      "userId": 222,
       "userName": "the name of user",
       "perm": 0x02,
       "createTime": 1468391778,
       "modifyTime": 1468391778,
       "owner": "bdi_user"
     }
+
+用户名称由字母，下划线，数字组成，必须由字母开头，全局唯一，限长 [2,32] 字节
 
 请求参数：
 
