@@ -1,6 +1,6 @@
 # 1.新增用户
 
->说明：系统管理员才有权限增加用户。代理用户列表支持 "*"，来匹配所有用户。
+>说明："系统管理员" 才有权限增加用户。代理用户列表支持 "*"，来匹配所有用户。
 
     POST  /users/:name
     Parameters: email={email}&desc={desc}&password={password}&phone={phone}&proxyUsers={proxyUsers}
@@ -30,7 +30,7 @@
 	
 # 2.修改用户
 
->说明：系统管理员和用户自己有权限修改用户信息，另外用户自己无权限修改 proxyUsers 信息, 注意修改是部分修改，传什么修改什么。
+>说明："系统管理员和用户自己" 有权限修改用户信息，另外用户自己无权限修改 proxyUsers 信息, 注意修改是部分修改，传什么修改什么。
 
     PATCH	 /users/:name
     Parameters: email={email}&desc={desc}&password={password}&phone={phone}
@@ -44,7 +44,7 @@
 
 # 3.删除用户
 
->说明：系统管理员才有权限删除用户信息。
+>说明："系统管理员" 才有权限删除用户信息。
 
     DELETE /users/:name
 
@@ -53,7 +53,7 @@
 
 # 4.查询用户
 
->说明：系统管理员有权限查询所有用户信息，用户可以查看自己的用户信息。
+>说明："系统管理员" 有权限查询所有用户信息，用户可以查看自己的用户信息。
 
     GET  /users
     Parameters: allUser=true
