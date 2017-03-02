@@ -57,7 +57,7 @@
     [
       {
         "name": "udf.jar",
-        "type": "JAR",
+        "type": "jar",
         "desc": "udf 自定义函数 jar",
         "createTime": 1468391778,
         "modifyTime": 1468391778,
@@ -77,7 +77,7 @@
     [
       {
         "name": "udf.jar",
-        "type": "JAR",
+        "type": "jar",
         "desc": "udf自定义函数jar",
         "createTime": 1468391778,
         "modifyTime": 1468391778,
