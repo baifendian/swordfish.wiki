@@ -1,6 +1,6 @@
 # 1.新增资源
 
->说明：增加项目的资源信息，需对项目有修改权限或项目所有者才能调用。
+>说明：增加项目的资源信息，需对项目有 "修改权限或项目所有者" 才能调用。
 
     POST	/projects/:project-name/resources/:resource-name
     Parameters: type={type}&desc={desc}&file={binary file data}
@@ -28,7 +28,7 @@
 
 # 2.修改资源
 
->说明：修改项目的资源信息，需对项目有修改权限或项目所有者才能调用。资源类型不能修改。
+>说明：修改项目的资源信息，需对项目有 "修改权限或项目所有者" 才能调用。资源类型不能修改。
 
     PATCH	/projects/:project-name/resources/:resource-name
  
@@ -39,7 +39,7 @@
 
 # 3.删除资源
 
->说明：项目有修改权限或项目所有者能够调用，同时会删除服务器上保存的资源文件。
+>说明：项目有 "修改权限或项目所有者" 能够调用，同时会删除服务器上保存的资源文件。
 
     DELETE	 /projects/:project-name/resources/:resource-name
  
@@ -48,7 +48,7 @@
 
 # 4.查看所有资源
 
->说明：项目有查看权限或项目所有者能够查看资源，这里是所有资源。
+>说明：项目有 "查看权限或项目所有者" 能够查看资源，这里是所有资源。
 
     GET  /projects/:project-name/resources
  
@@ -68,7 +68,7 @@
 
 # 5.查看具体某个资源
 
->说明：项目有查看权限或项目所有者能够查看资源。
+>说明：项目有 "查看权限或项目所有者" 能够查看资源。
 
     GET  /projects/:project-name/resources/:resource-name
  
@@ -85,3 +85,13 @@
         "owner": "bdi_user"
       }
     ]
+
+# 6.下载资源
+
+>说明：项目有 "查看权限或项目所有者" 能够下载资源。
+
+    GET  /projects/:project-name/resources-file/:resource-name
+ 
+    Response:
+    Status: 200 OK
+    binary-files
