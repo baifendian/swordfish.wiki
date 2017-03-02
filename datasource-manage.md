@@ -29,7 +29,7 @@
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | desc | string | 否 | 描述 | 对数据源的简单描述 |
 | type | enum | 是 | 数据源类型 | 当前支持类型参看：[[数据源说明|data source desc]] |
-| params | jsonObject | 是 | 数据源的详细连接地址	params 中详细构成参见：[[数据源说明|data source desc]] |
+| params | jsonObject | 是 | 数据源的详细连接地址	params | |
 
 # 2.修改数据源
 
