@@ -33,11 +33,14 @@
 >说明：系统管理员和用户自己有权限修改用户信息，另外用户自己无权限修改 proxyUsers 信息, 注意修改是部分修改，传什么修改什么。
 
     PATCH	 /users/:name
+    Parameters: email={email}&desc={desc}&password={password}&phone={phone}
 
     Response:
     Status: 200 OK
 
-请求和返回同上。
+请求说明：所有参数都是可选的。
+
+返回同上。
 
 # 3.删除用户
 
@@ -53,6 +56,7 @@
 >说明：系统管理员有权限查询所有用户信息，用户可以查看自己的用户信息。
 
     GET  /users
+    Parameters: allUser=true
 
     Response:
     Status: 200 OK
@@ -68,12 +72,18 @@
       }
     ]
 
+请求说明：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| allUser | bool | 否 | 是否查询所有用户 | 默认为 false，只有当是管理员的时候，传 true 有效 |
+
 # 5.用户认证
 
 >说明：登陆才能认证。
 
-    POST  /login
-    Parameters: name={name}&password={password}
+    POST  /login/:name
+    Parameters: password={password}
 
     Response:
     Status: 201 Created
@@ -94,7 +104,6 @@
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| name | string | 是 | 登录名 |  |
 | password | string | 是 | 登录密码 |  |
 
 返回说明：
