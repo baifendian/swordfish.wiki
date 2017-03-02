@@ -15,8 +15,6 @@
       "owner": "bdi_user"
     }
 
-项目名称由字母，下划线，数字组成，必须由字母开头，全局唯一，限长 [2,32] 字节
-
 请求说明：
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
@@ -25,8 +23,8 @@
 
 返回说明：
 
-1成功，返回 `Status: 201 Created`
-2失败，返回 `Status: 4xx`, 并包含错误信息, 如：
+* 成功，返回 `Status: 201 Created`
+* 失败，返回 `Status: 4xx`, 并包含错误信息, 如：
 
     {
       "error": "创建失败，项目已存在"
@@ -90,8 +88,6 @@
       "owner": "bdi_user"
     }
 
-用户名称由字母，下划线，数字组成，必须由字母开头，全局唯一，限长 [2,32] 字节
-
 请求参数：
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
@@ -104,7 +100,7 @@
 
 >说明：只有项目 owner 才有权限操作。
 
-    DELETE  /projects/:project-name/users/:username
+    DELETE  /projects/:name/users/:user-name
   
     Response:
     Status: 204 No Content
@@ -113,7 +109,7 @@
 
 >说明：只有项目 owner 才有权限操作。
 
-    GET /projects/:project-name/users
+    GET /projects/:name/users
   
     Response:
     Status: 200 OK
