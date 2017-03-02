@@ -28,9 +28,9 @@
 
 # 2.修改资源
 
->说明：修改项目的资源信息，需对项目有修改权限或项目所有者才能调用。
+>说明：修改项目的资源信息，需对项目有修改权限或项目所有者才能调用。资源类型不能修改。
 
-    PUT	/projects/:project-name/resources/:resource-name
+    PATCH	/projects/:project-name/resources/:resource-name
  
     Response:
     Status: 200 OK
