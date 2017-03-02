@@ -25,8 +25,8 @@
 
 返回说明：
 
-1.成功，返回 `Status: 201 Created`
-2.失败，返回 `Status: 4xx`, 并包含错误信息, 如：
+1成功，返回 `Status: 201 Created`
+2失败，返回 `Status: 4xx`, 并包含错误信息, 如：
 
     {
       "error": "创建失败，项目已存在"
