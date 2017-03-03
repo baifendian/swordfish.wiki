@@ -1,6 +1,6 @@
 # 1.新增数据源
 
->说明：项目有 "修改权限或项目所有者" 能够新增资源。
+>说明：项目有 "修改权限或项目所有者" 能够新增数据源。
 
     POST	/projects/:project-name/datasources/:datasource-name
     Parameters: desc={desc}&type={type}&params={params}
