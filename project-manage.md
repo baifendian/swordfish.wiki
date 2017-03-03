@@ -73,9 +73,7 @@
 >说明：只有 "项目 owner" 才有权限操作，项目添加用户时，指定该用户的权限，分修改、执行和查看 3 种权限配置。
 
     PUT  /projects/:name/users/:user-name
-    {
-      "perm": 0x02
-    }
+    Parameters: perm=0x02
   
     Response:
     Status: 200 OK
