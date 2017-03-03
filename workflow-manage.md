@@ -1,12 +1,20 @@
-说明：资源、数据源有项目级、workflow级和node级。注意：需保证资源文件名，数据源名，各node与其workflow和项目中不存在重名。
-* 资源使用方式说明：为方便开发人员使用各类资源文件，使workflow配置开发与实际开发差别不大，开发人员在配置时直接使用资源文件名(不带目录，项目级为资源名称，其他级别为上传文件的实际文件名)。
-    *  MR作业：配置中的主jar包直接配置 jar文件名，如：format.jar
+# 术语解释
+* 工作流(workflow): 一个工作流是一个 DAG 图，每个结点表示一个具体的任务。
+* 结点(node): 执行的最小单元，一个结点代表了一个 task，这个 task 可能是 mr/shell/spark 等任务类型。
+
+# 相关说明
+资源、数据源有项目级、workflow 级和 node 级。
+注意：需保证资源文件名，数据源名，各 node 与其 workflow 和项目中不存在重名。
+
+* 资源使用方式说明：为方便开发人员使用各类资源文件，使 workflow 配置开发与实际开发差别不大，开发人员在配置时直接使用资源文件名(不带目录，项目级为资源名称，其他级别为上传文件的实际文件名)。
+    *  MR作业：配置中的主jar包直接配置 jar 文件名，如：format.jar
     *  hive作业：hive作业引入第三方jar包时：add jar bdiUdf.jar;
     *  shell作业：shell作业执行其他shell脚本，代码中写：exec env.sh 
 * 自定义参数使用说明：在代码中使用${input_path}这样来描述。
 * 数据源使用说明：由于数据源这部分需与节点关系比较紧密，目前先考虑如下场景，数据源参数通过命令行参数传入，传入格式为json字符串。在node节点配置时配置为如下格式:${datasource:数据源名},如${datasource:bdi_db} 
 
-#1. workflow创建
+# 1.workflow 创建
+
 >说明：新增一个workflow到调度系统，不包含调度周期的配置。对应项目有修改权限的用户和项目所有者可以创建。
 
     POST    /workflows
@@ -75,7 +83,9 @@ nodes 中每个结点参数描述如下：
 |outputTables|jsonArray(1024)|是|输出表 | 输出表（部分任务需要如mr）jsonArray|
 
 不同的节点类型，param的内容结构不同，详细说明如下：附录#附录-2.任务类型说明
-#2. workflow修改
+
+# 2.workflow 修改
+
 >说明：对应项目有修改权限的用户和项目所有者能够修改。(根据workflow名来确定唯一性是不是修改也不用了)
 
     PUT  /workflows/:workflowname
@@ -84,17 +94,20 @@ nodes 中每个结点参数描述如下：
     Response:
     Status: 200 OK
 请求和返回同上。
-#3. workflow删除
+
+# 3.workflow 删除
+
 >说明：删除操作会将workflow、node和workflow调度信息全部删除。对应项目有修改权限的用户和项目所有者
 
     DELETE  /workflows/:workflowname
   
     Response:
     Status: 204 No Content
-#4. workflow查询
+
+# 4.workflow 查询
 >说明：对应项目有查看权限的用户和项目所有者能够查询。
 
-##4.1. 查询项目下所有workflow
+## 4.1.查询项目下所有 workflow
 
     GET /workflows
   
@@ -117,7 +130,7 @@ nodes 中每个结点参数描述如下：
     }
     ]
 
-##4.2. 查询workflow下的节点信息
+## 4.2.查询 workflow 下的节点信息
 
     GET /workflows/:id/nodes
       
@@ -137,7 +150,7 @@ nodes 中每个结点参数描述如下：
       }
     ]
 
-#5. 单个资源文件的下载
+# 5.单个资源文件的下载
 >说明：根据 workflow id 和文件名保证唯一性，对项目有查看权限的用户或所有者能够查看。
 
     GET /download?projects=projectname&filename=filename
