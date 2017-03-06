@@ -3,7 +3,7 @@
 * 结点(node): 执行的最小单元，一个结点代表了一个 task，这个 task 可能是 mr/shell/spark/java/import/export 等任务类型。
 
 # 相关说明
-资源、数据源有项目级、工作流级。在冲突情况下，工作流级资源 > 项目级资源。
+资源、数据源有项目级、工作流级。在冲突情况下，**工作流级资源 > 项目级资源**。
 
 # 1.创建工作流
 
@@ -31,7 +31,7 @@
 请求参数：
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
-|:---------:|:---------:|:---------:|:---------:|:---------|
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | proxyUser | string | 是 | 代理运行的用户 | 检查：查看该代理用户是否在提交用户配置的代理范围内 |
 | data | jsonObject | 否 | 描述工作流的 json 结构 | |
 | file | binary | 否 | 压缩文件 | 里面存放工作流相关的定义文件 workflow.json 和资源文件 |
@@ -42,30 +42,21 @@ data 描述了工作流的内容，是采用 json 描述的，如果不希望通
 
 我们说一下 data/workflow.json 的描述:
   
-|参数|类型|是否必选|描述|说明|
-|:---------:|:---------:|:---------:|:---------:|:---------|
-|desc|string|否|workflow描述||
-|nodes|jsonArray|是|workflow中的所有节点信息|为json数组，其中每项node的配置见：附录#附录-2.任务类型说明|
-|resources|jsonArray|否|workflow级别的resources配置|为json数组，其中每项resources的配置见：3.资源管理#3.资源管理-1.新增资源|
-|datasources|jsonArray|否|workflow级别的datasources配置|为json数组，其中每项datasources的配置见：4.数据源管理#4.数据源管理-1.新增数据源|
-|userDefinedParams|jsonArray|否|workflow级别的自定义参数配置|为json数组，其中每项为kv格式，如：{"basePath":"/opt/hadoop"}|
-|notifyType|string|否|报警类型|SUCCESS-成功发，FAILURE-失败发，ALL-成功或失败都发，NONE-或者都不发|
-|mailGroups|string|否|报警邮件组|test1@baifendian.com,test2@baifendian.com|
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| nodes | jsonArray | 是 | 工作流中的所有节点信息 | 为 json 数组，其中每项 node 的配置见：[[数据源和任务类型描述|datasource&node desc]] |
+| datasources | jsonArray | 否 | 工作流级别的 datasource 配置| 为 json 数组，其中每项 datasources 的配置见：[[数据源和任务类型描述|datasource&node desc]] |
+| userDefParams | jsonArray | 否 | 自定义参数配置 | 为 json 数组，关于自定义参数相关内容，详见：[[参数说明|parameter desc]] |
 
 nodes 中每个结点参数描述如下：
 
-|参数|类型|是否必选|描述|说明|
-|:---------:|:---------:|:---------:|:---------:|:---------|
-|type|enum|是|节点类型|参考：附录#附录-2.任务类型说明|
-|name|string|是|节点名称| |
-|desc|string|否|节点描述| |
-|param|jsonObject|是| 参数配置| json 的参数形式，不同任务类型的值不一样jsonObject|
-|depNodes|jsonArray|是|依赖节点|当前节点所依赖的前置节点名列表|
-|resources|jsonArray|否|node级别的resources配置|为json数组,其中每项resources的配置见：资源管理-新增资源-请求参数|
-|inputTables|varchar(1024)|是|输入表 | 输入表（部分任务需要如mr）jsonArray|
-|outputTables|jsonArray(1024)|是|输出表 | 输出表（部分任务需要如mr）jsonArray|
-
-不同的节点类型，param的内容结构不同，详细说明如下：附录#附录-2.任务类型说明
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| name | string | 是 | 节点名称 | |
+| desc | string | 否 | 节点描述 | |
+| type | enum | 是 | 节点类型 | 节点类型参考：[[数据源和任务类型描述|datasource&node desc]] |
+| parameter | jsonObject | 是 | 参数配置 | json 的参数形式，不同任务类型的值不一样 jsonObject, 见：[[数据源和任务类型描述|datasource&node desc]] |
+| dep | jsonArray | 否 | 依赖节点 | 当前节点所依赖的前置节点名列表 |
 
 # 2.修改工作流
 
@@ -94,6 +85,8 @@ nodes 中每个结点参数描述如下：
 
 ## 4.1.查询项目下所有工作流
 
+>该 API 不会返回工作流的配置详情。
+
     GET /projects/:project-name/workflows
   
     Response:
@@ -103,8 +96,9 @@ nodes 中每个结点参数描述如下：
         "name": "bdi_base_workflow",
         "desc": "bdi基础数据加工工作流",
         "projectName": "bdi",
-        "createTime": 1468391778，
+        "createTime": 1468391778,
         "modifyTime": 1468391778,
+        "proxyUser": "bdi",
         "owner": "bdi_user"
       }
     ]
@@ -123,7 +117,7 @@ nodes 中每个结点参数描述如下：
           ...
         },
         "projectName": "bdi",
-        "createTime": 1468391778，
+        "createTime": 1468391778,
         "modifyTime": 1468391778,
         "owner": "bdi_user"
       }
