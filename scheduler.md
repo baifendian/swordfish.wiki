@@ -49,9 +49,7 @@ schedule 参数说明：
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | startDate | long | 是 | 调度的起始时间 | 秒时间戳 |
 | endDate | long | 否 | 调度的结束时间 | 秒时间戳，没有结束时间表示一直调度 |
-| crontab | string | 是 | 定时调度配置 | quartz 格式 0 8 * * * * ?, 参见: [[Quartz Cron 语法
-|quartz cron desc
-]] |
+| crontab | string | 是 | 定时调度配置 | quartz 格式 0 8 * * * * ?, 参见: [[Quartz Cron 语法|quartz cron desc]] |
 
 # 2.修改调度配置
 
