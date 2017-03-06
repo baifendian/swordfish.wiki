@@ -3,7 +3,7 @@
 >说明：项目有 "修改权限或项目所有者" 能够新增数据源。
 
     POST	/projects/:project-name/datasources/:datasource-name
-    Parameters: desc={desc}&type={type}&params={params}
+    Parameters: desc={desc}&type={type}&parameter={parameter}
 
     Response:
     Status: 201 Created
@@ -11,7 +11,7 @@
       "name": "bdi_db",
       "type": "mysql",
       "desc": "bdi 数据库",
-      "params":{
+      "parameter": {
         "address":"jdbc:mysql://172.18.1.22:3306",
         "database":"test",
         "user":"root",
@@ -29,7 +29,7 @@
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | desc | string | 否 | 描述 | 对数据源的简单描述 |
 | type | enum | 是 | 数据源类型 | 当前支持类型参看：[[数据源和任务类型描述| datasource&node desc]] |
-| params | jsonObject | 是 | 数据源的详细连接地址	params | |
+| parameter | jsonObject | 是 | 数据源的详细连接地址 | |
 
 # 2.修改数据源
 
@@ -64,7 +64,7 @@
         "name": "bdi_db",
         "type": "mysql",
         "desc": "bdi 数据库",
-        "params":{
+        "parameter": {
           "address":"jdbc:mysql://172.18.1.22:3306",
           "database":"test",
           "user":"root",
@@ -90,7 +90,7 @@
         "name": "bdi_db",
         "type": "mysql",
         "desc": "bdi 数据库",
-        "params":{
+        "parameter": {
           "address":"jdbc:mysql://172.18.1.22:3306",
           "database":"test",
           "user":"root",
