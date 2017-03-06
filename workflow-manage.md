@@ -63,7 +63,7 @@ nodes 中每个结点参数描述如下：
 >说明：对应项目 "有修改权限的用户和项目所有者" 能够修改工作流。
 
     PUT  /projects/:project-name/workflows/:workflow-name
-    Content-Type 使用：multipart/form-data
+    内容上传的 Content-Type 使用：multipart/form-data
   
     Response:
     Status: 200 OK
