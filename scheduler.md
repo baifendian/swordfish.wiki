@@ -16,7 +16,7 @@
         "startDate": 1468391778,
         "endDate": null,
         "crontab":"0 8 * * * * ?"
-      }
+      },
       "desc":"schedule desc",
       "notifyType": "FAILURE",
       "mails": ["ABC@baifendian.com"],
@@ -78,7 +78,7 @@ schedule 参数说明：
           "startDate": 1468391778,
           "endDate": null,
           "crontab":"0 8 * * * * ?"
-        }
+        },
         "desc":"schedule desc",
         "notifyType": "FAILURE",
         "mails": ["ABC@baifendian.com"],
