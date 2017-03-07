@@ -57,8 +57,9 @@
     }
 
 # 4.获取即席查询日志
-    GET /adHoc/:id/queryExecLog?index=
-      
+    GET /adHoc/:execId/queryExecLog?
+    Parameters: index={index}&from={from}&size={size}
+
     Response:
     Status: 200 OK
     {
@@ -67,6 +68,32 @@
         "hasResult":false,
         "logContent":null
     }
+
+参数说明：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| index | int | 是 | sql 的序号 | |
+| from | int | 是 | 起始记录行（注意：不是页行）| |
+| size | int | 否 | 默认是：100，请求多少个日志 | |
+
+返回说明：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| status | long | 是 | 任务状态，根据状态决定下次的访问 | |
+| lastSql | boolean | 是 | 是否是最后一条 SQL |  |
+| hasResult | boolean | 是 | 是否已经有结果了 |  |
+| logContent | jsonObject | 否 | 起始时间 |  |
+
+logContent 说明：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| total | long | 是 | 总的日志数，行数 |  |
+| length | boolean | 是 | 日志长度 |  |
+| took | jsonObject | 是 | 查询时长，单位（ms），可以忽略 |  |
+| content | jsonArray<String> | 否 | 日志信息，每条记录是一个字符串 | |
 
 # 5.获取即席查询结果
 
@@ -79,7 +106,7 @@
       "data": {
         "startTime": 1468391778,
         "endTime": 1468391778,
-        "results":{
+        "results": {
           "stm": "show tables",
           "titles": ["tab_name"],
           "values":[
@@ -100,9 +127,9 @@
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| startTime | long | 否 | 起始时间 |  |
-| endTime | long | 否 | 结束时间 |  |
-| results | jsonObject | 否 | 执行的返回结果 |  |
+| startTime | long | 是 | 起始时间 |  |
+| endTime | long | 是 | 结束时间 |  |
+| results | jsonObject | 是 | 执行的返回结果 |  |
 
 # 4.查询所有工作流运行情况
 
@@ -124,3 +151,13 @@
    
     Response:
     Status: 200 OK
+
+# 任务状态说明
+
+* 0: 表示初始化
+* 1: 依赖任务中
+* 2: 依赖资源中
+* 3: 正在运行
+* 4: 运行成功
+* 5: 被 kill 掉
+* 6: 运行失败
