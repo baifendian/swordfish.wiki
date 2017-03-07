@@ -1,21 +1,70 @@
 工作流执行，主要目标是完成 "工作流执行、结果查询等功能"。
 
-# 1.手工执行工作流
->说明：
+# 1.执行工作流
 
-# 2.执行即席查询
->说明：
+>说明：手工执行一个工作流包括 "直接运行、补数据" 两种情况，对项目 "有执行权限的用户和项目所有者" 可以发起工作流的调度。这个工作流必须是配置过的。
 
-# 3.获取即席查询结果
->说明：
+    POST     /projects/:project-name/workflows/:workflow-name/executors
+    Content-Type 使用：multipart/form-data
+    Parameters: schedule={schedule}&nodeName={nodeName}&execType={execType}
+
+    Response:
+    Status: 200 OK
+    {
+      "execIds": [1379, 1378, 1377]
+    }
+
+参数说明：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| schedule | jsonObject | 否 | 调度周期信息 | 补数据场景使用，见: [[调度参数说明|scheduler#toc0]] |
+| nodeName | string | 否 | 节点名称 | 表示执行的节点名称 |
+| execType | enum | 否 | 执行类型 | `NODE_ONLY`-仅节点，`NODE_POST`-节点及后续，`NODE_PRE`-节点及前续 |
+
+返回说明：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| execIds | jsonArray | 是 | 执行 ID，可能是多个 | |
+
+# 2.直接执行工作流
+
+> 说明：直接执行一个工作流，对项目 "有执行权限的用户和项目所有者" 可以直接运行。直接运行一个工作流的时候，直接传入工作流的 DAG 以及相关资源即可。直接运行的时候，不会覆盖已有的工作流。
+
+    POST     /projects/:project-name/workflows/:workflow-name/adhoc-executors
+    Content-Type 使用：multipart/form-data
+    Parameters: schedule={schedule}&nodeName={nodeName}&execType={execType}
+
+    Response:
+    Status: 200 OK
+    {
+      "execId": 1379
+    }
+
+# 3.执行即席查询
+
+> 说明：直接执行一个即席查询，对项目 "有执行权限的用户和项目所有者" 可以直接运行。并可以获取结果。
+
+    POST     /projects/:project-name/adhoc
+    Parameters: sql={schedule}&number={number}
+
+    Response:
+    Status: 200 OK
+    {
+      "execId": 1379
+    }
 
 # 4.查询所有工作流运行情况
+
 >说明：
 
 # 5.查询具体某个工作流运行情况
+
 >说明：
 
 # 6.查询日志信息
+
 >说明：
 
 >说明：提交即席查询的用户可以查询
