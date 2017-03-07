@@ -17,11 +17,11 @@
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| projectName | string | 是 | 项目名称 | |
-| workflowName | string | 是 | 工作流名称 | |
+| projectName | string | 是 | 项目名称 | |
+| workflowName | string | 是 | 工作流名称 | |
 | schedule | jsonObject | 否 | 调度周期信息 | 补数据场景使用，见: [[调度参数说明|scheduler#toc0]] |
 | nodeName | string | 否 | 节点名称 | 表示执行的节点名称 |
-| execType | enum | 否 | 执行类型 | `NODE_ONLY`-仅节点，`NODE_POST`-节点及后续，`NODE_PRE`-节点及前续 |
+| nodeDep | enum | 否 | 节点依赖类型 | `NODE_ONLY`-仅节点，`NODE_POST`-节点及后续，`NODE_PRE`-节点及前续 |
 
 返回说明：
 
@@ -33,7 +33,7 @@
 
 > 说明：直接执行一个工作流，对项目 "有执行权限的用户和项目所有者" 可以直接运行。直接运行一个工作流的时候，直接传入工作流的 DAG 以及相关资源即可。直接运行的时候，不会覆盖已有的工作流。
 
-    POST     /adHoc-executors
+    POST     /executors/direct?
     Content-Type 使用：multipart/form-data
     Parameters: projectName={projectName}&workflowName={workflowName}&proxyUser={proxyUser}&data={data}&file={zipfile}
 
@@ -43,7 +43,183 @@
       "execId": 1379
     }
 
-# 3.执行即席查询
+# 3.查询任务运行情况
+
+>说明：查询任务的运行情况，所属项目 "有执行权限的用户和项目所有者可以查询"。
+
+    GET  /executors?
+    Parameters: startDate={startDate}&endDate={endDate}&projectName={projectName}&workflowName={workflowName}&status={status}&from={from}&size={size}
+
+    Response:
+    Status: 200 OK
+    {
+      "total": 123,
+      "length": 10,
+      "executions": [
+        {
+          "execId": 111,
+          "projectName": "the name of project",
+          "workflowName": "the name of workflow",
+          "execType": "DIRECT",
+          "submitTime": 1468391778,
+          "startTime": 1468391778,
+          "endTime": 1468391778,
+          "duration": 654,
+          "submitUser": "the user of submit workflow",
+          "proxyUser": "bdi",
+          "status": 2,
+          "owner": "the owner of the workflow"
+        }
+      ]
+    }
+
+参数说明：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| startDate | long | 是 | 起始时间 | 按照任务的提交时间计算 |
+| endDate | long | 是 | 结束时间 | 按照任务的提交时间计算 |
+| projectName | string | 是 | 项目名称 | |
+| workflowName | string | 否 | 工作流名称 | |
+| status | jsonArray\<int\> | 否 | 默认全部查询 |
+| from | int | 否 | 起始记录行 | 默认为 0 |
+| size | int | 否 | 请求记录数 | 默认为 100 |
+
+返回说明：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| total | int | 是 | 记录总数 |  |
+| length | int | 是 | 当前记录数 |  |
+| executions | jsonArray | 是 | 具体的执行结果，是一个 jsonArray |  |
+
+executions 说明：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| execId | int | 是 | 执行的 id |  |
+| projectName | string | 是 | 项目名称 | |
+| workflowName | string | 是 | 工作流名称 | |
+| execType | enum | 是 | 执行类型 | |
+| submitTime | long | 是 | 提交的起始时间 | |
+| startTime | long | 是 | 执行的起始时间 | |
+| endTime | long | 否 | 执行的结束时间 | |
+| duration | int | 否 | 运行时长（单位为: 秒） | |
+| submitUser | string | 是 | 提交用户名称 | |
+| proxyUser | string | 是 | 执行的代理用户 | |
+| status | int | 否 | 运行状态 | |
+| owner | string | 是 | 工作流的 owner | |
+
+# 4.查询具体某个任务的运行情况
+
+>说明：查询任务的运行情况，所属项目 "有执行权限的用户和项目所有者可以查询"。
+
+    GET  /executors/:execId
+
+    Response:
+    Status: 200 OK
+    [
+      {
+        "execId": 111,
+        "projectName": "the name of project",
+        "workflowName": "the name of workflow",
+        "execType": "DIRECT",
+        "submitTime": 1468391778,
+        "startTime": 1468391778,
+        "endTime": 1468391778,
+        "duration": 654,
+        "submitUser": "the user of submit workflow",
+        "proxyUser": "bdi",
+        "status": 2,
+        "owner": "the owner of the workflow"
+        "nodes": [
+          {
+            "name": "mapreduce-test1", 
+            "jobType": "MR", 
+            "startTime": 1468391778, 
+            "endTime": 1468391791, 
+            "duration": 13, 
+            "status": 1, 
+            "logLinks": ["http://...", "http://..."]
+          },
+          {...}
+        ]
+      }
+    ]
+
+nodes 说明：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| name | string | 是 | 节点名称 |  |
+| jobType | enum | 是 | 节点的 job 类型 | 参见: [[数据源和任务类型描述| datasource&node desc]]  |
+| startTime | long | 否 | 起始时间 |  |
+| endTime | long | 否 | 结束时间 |  |
+| duration | int | 否 | 持续时间 | |
+| status | int | 否 | 节点运行状态 | |
+| logLinks | jsonArray\<string\> | 否 | 对应 hadoop/spark 的日志链接 | |
+
+# 5.查询日志信息
+
+>说明：查询节点的运行日志，所属项目 "有执行权限的用户和项目所有者可以查询"。
+
+    GET /executors/:execId/nodes/:nodeName/logs
+    Parameters: from={from}&size={size}
+
+    Response:
+    Status: 200 OK
+    {
+      "logContent": {
+        "total": 121,
+        "length": 10,
+        "took": 15,
+        "content": ["[INFO]...", "[ERROR]..."]
+      }
+    }
+
+logContent 说明：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| total | int | 是 | 总的日志数，行数 |  |
+| length | int | 是 | 日志长度 |  |
+| took | jsonObject | 是 | 查询时长，单位（ms），可以忽略 |  |
+| content | jsonArray\<string\> | 否 | 日志信息，每条记录是一个字符串 | |
+
+# 6.统计某天的任务运行状态
+
+>说明：统计某天的所有工作流的状态信息, 所属项目 "有执行权限的用户和项目所有者可以查询"。
+
+    GET  /executors/stats
+    Parameters: date={date}
+
+    Response:
+    Status: 200 OK
+    {
+      "running":10,
+      "total":50,
+      "wait": 30,
+      "success":10,
+      "failed": 0
+    }
+
+参数说明：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| date | date | 否 | 具体日期 | 默认是查询时间的当天，格式为 `yyyy-MM-dd` |
+
+返回说明：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| total | date | 否 | 具体日期 | 默认是查询时间的当天，格式为 `yyyy-MM-dd` |
+| wait | int | 是 | 未运行的任务数 | |
+| running | int | 是 | 正在运行的任务数 | |
+| success | int | 是 | 成功的任务数 | |
+| failed | int | 是 | 失败的任务数 | |
+
+# 7.执行即席查询
 
 > 说明：直接执行一个即席查询，对项目 "有执行权限的用户和项目所有者" 可以直接运行。并可以获取结果。
 
@@ -56,17 +232,28 @@
       "execId": 1379
     }
 
-# 4.获取即席查询日志
-    GET /adHoc/:execId/log?
+参数说明：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| stms | string | 是 | 具体的执行语句，多个语句之间以 `;` 分隔 | |
+| number | int | 否 | 查询结果数| 默认为：1000 |
+| proxyUser | string | 是 | 执行的代理用户 | |
+
+# 8.获取即席查询日志
+
+> 说明：获取即席查询的日志，对项目 "有执行权限的用户和项目所有者" 可以获取即席查询日志。
+
+    GET /adHoc/:execId/logs?
     Parameters: index={index}&from={from}&size={size}
 
     Response:
     Status: 200 OK
     {
-        "status":0,
-        "lastSql":false,
-        "hasResult":false,
-        "logContent":null
+      "status": 0,
+      "lastSql": false,
+      "hasResult": false,
+      "logContent": null
     }
 
 参数说明：
@@ -81,21 +268,12 @@
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| status | long | 是 | 任务状态，根据状态决定下次的访问 | |
-| lastSql | boolean | 是 | 是否是最后一条 SQL |  |
-| hasResult | boolean | 是 | 是否已经有结果了 |  |
-| logContent | jsonObject | 否 | 起始时间 |  |
+| status | int | 是 | 任务状态，根据状态决定下次的访问 | |
+| lastSql | bool | 是 | 是否是最后一条 SQL |  |
+| hasResult | bool | 是 | 是否已经有结果了 |  |
+| logContent | jsonObject | 否 | 日志信息 |  |
 
-logContent 说明：
-
-| 参数 | 类型 | 是否必选 | 描述 | 说明 |
-| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| total | long | 是 | 总的日志数，行数 |  |
-| length | boolean | 是 | 日志长度 |  |
-| took | jsonObject | 是 | 查询时长，单位（ms），可以忽略 |  |
-| content | jsonArray\<String\> | 否 | 日志信息，每条记录是一个字符串 | |
-
-# 5.获取即席查询结果
+# 9.获取即席查询结果
 
     GET /adHoc/:execId/result?
     Parameters: index={index}
@@ -103,17 +281,15 @@ logContent 说明：
     Response:
     Status: 200 OK
     {
-      "data": {
-        "startTime": 1468391778,
-        "endTime": 1468391778,
-        "results": {
-          "stm": "show tables",
-          "titles": ["tab_name"],
-          "values":[
-            ["bdi_mid_app_error"],
-            ["bdi_mid_app_error_new"]
-          ]
-        }
+      "startTime": 1468391778,
+      "endTime": 1468391778,
+      "results": {
+        "stm": "show tables",
+        "titles": ["tab_name"],
+        "values":[
+          ["bdi_mid_app_error"],
+          ["bdi_mid_app_error_new"]
+        ]
       }
     }
 
@@ -131,83 +307,15 @@ logContent 说明：
 | endTime | long | 是 | 结束时间 |  |
 | results | jsonObject | 是 | 执行的返回结果 |  |
 
-# 6.查询所有工作流运行情况
-
->说明：查询任务的运行情况，所属项目 "有执行权限的用户和项目所有者可以查询"。
-
-    GET  /executors?
-    Parameters: startDate={startDate}&endDate={endDate}&projectName={projectName}&status={status}&from={from}&size={size}
-
-    Response:
-    Status: 200 OK
-    [
-      {
-        "id": 111,
-        "projectName": "the name of project",
-        "workflowName": "the name of workflow",
-        "status": 2,
-        "proxyUser": "bdi",
-        "runDate": 1468339200,
-        "submitTime": 1468391778,
-        "startTime": 1468391778,
-        "endTime": 1468391778,
-        "owner": "bdi_user"
-      }
-    ]
-
-参数说明：
+results 说明：
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| index | int | 是 | sql 的序号 | |
+| stm | string | 是 | 具体的语句 |  |
+| titles | long | 否 | 查询出来的 title |  |
+| values | jsonObject | 否 | 查询出来的 title 对应 value |  |
 
-返回说明：
-
-| 参数 | 类型 | 是否必选 | 描述 | 说明 |
-| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| startTime | long | 是 | 起始时间 |  |
-| endTime | long | 是 | 结束时间 |  |
-| results | jsonObject | 是 | 执行的返回结果 |  |
-
-# 7.查询具体某个工作流运行情况
-
->说明：查询任务的运行情况，所属项目 "有执行权限的用户和项目所有者可以查询"。
-
-    GET  /executors?
-    Parameters: startDate={startDate}&endDate={endDate}&projectName={projectName}&status={status}&from={from}&size={size}
-
-    Response:
-    Status: 200 OK
-    [
-      {
-        "id": 111,
-        "projectName": "the name of project",
-        "workflowName": "the name of workflow",
-        "status": 2,
-        "proxyUser": "bdi",
-        "runDate": 1468339200,
-        "submitTime": 1468391778,
-        "startTime": 1468391778,
-        "endTime": 1468391778,
-        "owner": "bdi_user"
-      }
-    ]
-
-参数说明：
-
-| 参数 | 类型 | 是否必选 | 描述 | 说明 |
-| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| index | int | 是 | sql 的序号 | |
-
-返回说明：
-
-| 参数 | 类型 | 是否必选 | 描述 | 说明 |
-| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| startTime | long | 是 | 起始时间 |  |
-| endTime | long | 是 | 结束时间 |  |
-| results | jsonObject | 是 | 执行的返回结果 |  |
-
-# 8.停止运行
+# 10.停止运行
 
 >说明：停止某个正在运行的任务，所属项目 "有执行权限的用户和项目所有者可以 `kill` 正在运行的任务"。
 
@@ -215,69 +323,6 @@ logContent 说明：
    
     Response:
     Status: 200 OK
-
-
-#2. 查询一个 workflow 的 node 的运行详情
->说明：用户需对此workflow有查看权限
-查询一个workflow下一次调度周期内所有node执行的情况
-
-    GET /executors/:id/execnodes
-      
-    Response:
-    Status: 200 OK
-    [
-    {
-      "workflowName":"bdi_base",
-      "nodeName":"node1",
-      "status":"SUCCESS",
-      "proxyUser":"bdi",
-      "startTime": 1468391778,
-      "endTime": 1468391778,
-      "projectName": "the name of project",
-      "owner": "bdi_user"
-    }
-    ]
-
-#3. 查询日志信息
->说明：用户需对此workflow有查看权限
-查询一个workflow运行的一个node的结果日志
-
-    GET /executors/:id/execnodes/:id/logs
-  
-    Response:
-    Status: 200 OK
-    {
-     "data":"xxxxxx"
-    }
-
-#4. 查询统计当前所有工作流状态
->说明：用户有查看权限的workflow状态汇总
-统计目前所有工作流的状态信息
-
-    GET  /executors/stats
-      
-    Response:
-    Status: 200 OK
-    {
-      "running":10,
-      "total":50,
-      "wait": 30,
-      "success":10,
-      "failed": 0
-    }
- 
-#5. 查询单个工作流的历史执行情况
->说明：用户需对此workflow有查看权限
-查询一个workflow的所有执行的历史数据，支持天数限制
-
-    GET  /executors/his?projectName={projectName}&workflowName={workflowName}&startDate=1468339200&endDate=1468339200
-      
-    Response:
-    Status: 200 OK
-    {
-      "runDate":["1468339200"],
-      "data":[100]
-    }
 
 # 任务状态说明
 
@@ -288,3 +333,9 @@ logContent 说明：
 * 4: 运行成功
 * 5: 被 `kill` 掉
 * 6: 运行失败
+
+# 运行方式说明
+
+* DIRECT: 直接运行
+* SCHEDULER: 调度运行
+* COMPLEMENT_DATA: 补数据
