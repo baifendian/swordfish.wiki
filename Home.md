@@ -7,8 +7,7 @@ swordfish 的目标是提供一个分布式的调度框架，能够支持各种�
 * [[数据源管理|datasource manage]]
 * [[工作流管理|workflow manage]]
 * [[调度设置|scheduler]]
-* [[任务运行|workflow exec]]
-* [[运维日志|maintain]]
+* [[运行和运维|workflow exec&maintain]]
 
 # 补充说明
 * 在需要写入 `sessionId` 的地方，通过头部来写入：`sessionId: the-session-id`，也可以通过 `Cookie` 来写入：`Cookie: xxx; sessionId=the-session-id`, 优先级为：头部中 `sessionId` > `Cookie` 中 `sessionId`
