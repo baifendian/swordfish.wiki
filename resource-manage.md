@@ -90,7 +90,7 @@
 
 >说明：项目有 "查看权限或项目所有者" 能够下载资源。
 
-    GET  /projects/:project-name/resources-file/:resource-name
+    GET  /projects/:project-name/resources/:resource-name/files
  
     Response:
     Status: 200 OK
