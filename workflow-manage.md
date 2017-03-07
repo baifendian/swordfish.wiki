@@ -127,7 +127,7 @@ nodes 中每个结点参数描述如下：
 
 >说明：下载工作流以及资源信息。
 
-    GET /projects/:project-name/workflows/:workflow-name/files
+    GET /projects/:project-name/workflows/:workflow-name/file
       
     Response:
     Status: 200 OK
