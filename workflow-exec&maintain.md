@@ -93,7 +93,7 @@ logContent 说明：
 | total | long | 是 | 总的日志数，行数 |  |
 | length | boolean | 是 | 日志长度 |  |
 | took | jsonObject | 是 | 查询时长，单位（ms），可以忽略 |  |
-| content | jsonArray<String> | 否 | 日志信息，每条记录是一个字符串 | |
+| content | jsonArray\<String\> | 否 | 日志信息，每条记录是一个字符串 | |
 
 # 5.获取即席查询结果
 
