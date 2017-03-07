@@ -22,7 +22,7 @@
       "notifyMails": ["ABC@baifendian.com"],
       "maxTryTimes": 2,
       "failurePolicy": "END",
-      "depWorkflows": [{"projectId":"xxx", "workflowId":"yyy"}, ...],
+      "depWorkflows": [{"projectName":"xxx", "workflowName":"yyy"}, ...],
       "depPolicy": "NO_DEP_PRE",
       "timeout": 3600,
       "createTime": 1468391778,
