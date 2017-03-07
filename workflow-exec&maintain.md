@@ -57,7 +57,7 @@
     }
 
 # 4.获取即席查询日志
-    GET /adHoc/:execId/queryExecLog?
+    GET /adHoc/:execId/log?
     Parameters: index={index}&from={from}&size={size}
 
     Response:
@@ -97,7 +97,7 @@ logContent 说明：
 
 # 5.获取即席查询结果
 
-    GET /adHoc/:execId/queryExecResult?
+    GET /adHoc/:execId/result?
     Parameters: index={index}
       
     Response:
@@ -131,23 +131,87 @@ logContent 说明：
 | endTime | long | 是 | 结束时间 |  |
 | results | jsonObject | 是 | 执行的返回结果 |  |
 
-# 4.查询所有工作流运行情况
+# 6.查询所有工作流运行情况
 
->说明：
+>说明：查询任务的运行情况，所属项目 "有执行权限的用户和项目所有者可以查询"。
 
-# 5.查询具体某个工作流运行情况
+    GET  /executors?
+    Parameters: startDate={startDate}&endDate={endDate}&projectName={projectName}&status={status}&from={from}&size={size}
 
->说明：
+    Response:
+    Status: 200 OK
+    [
+      {
+        "id": 111,
+        "projectName": "the name of project",
+        "workflowName": "the name of workflow",
+        "status": 2,
+        "proxyUser": "bdi",
+        "runDate": 1468339200,
+        "submitTime": 1468391778,
+        "startTime": 1468391778,
+        "endTime": 1468391778,
+        "owner": "bdi_user"
+      }
+    ]
 
-# 9.获取即席查询日志
+参数说明：
 
->说明：提交即席查询的用户可以查询
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| index | int | 是 | sql 的序号 | |
 
-# 2.调度停止
+返回说明：
 
->说明：对该workflow所属项目有执行权限的用户和项目所有者可以kill正在运行的workflow
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| startTime | long | 是 | 起始时间 |  |
+| endTime | long | 是 | 结束时间 |  |
+| results | jsonObject | 是 | 执行的返回结果 |  |
 
-    POST    /executors/:id/kill
+# 7.查询具体某个工作流运行情况
+
+>说明：查询任务的运行情况，所属项目 "有执行权限的用户和项目所有者可以查询"。
+
+    GET  /executors?
+    Parameters: startDate={startDate}&endDate={endDate}&projectName={projectName}&status={status}&from={from}&size={size}
+
+    Response:
+    Status: 200 OK
+    [
+      {
+        "id": 111,
+        "projectName": "the name of project",
+        "workflowName": "the name of workflow",
+        "status": 2,
+        "proxyUser": "bdi",
+        "runDate": 1468339200,
+        "submitTime": 1468391778,
+        "startTime": 1468391778,
+        "endTime": 1468391778,
+        "owner": "bdi_user"
+      }
+    ]
+
+参数说明：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| index | int | 是 | sql 的序号 | |
+
+返回说明：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| startTime | long | 是 | 起始时间 |  |
+| endTime | long | 是 | 结束时间 |  |
+| results | jsonObject | 是 | 执行的返回结果 |  |
+
+# 8.停止运行
+
+>说明：停止某个正在运行的任务，所属项目 "有执行权限的用户和项目所有者可以 `kill` 正在运行的任务"。
+
+    POST    /executors/:execId/kill
    
     Response:
     Status: 200 OK
@@ -159,5 +223,5 @@ logContent 说明：
 * 2: 依赖资源中
 * 3: 正在运行
 * 4: 运行成功
-* 5: 被 kill 掉
+* 5: 被 `kill` 掉
 * 6: 运行失败
