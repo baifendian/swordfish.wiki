@@ -1,5 +1,22 @@
+工作流执行，主要目标是完成 "工作流执行、结果查询等功能"。
 
-# 6.获取即席查询结果
+# 1.手工执行工作流
+>说明：
+
+# 2.执行即席查询
+>说明：
+
+# 3.获取即席查询结果
+>说明：
+
+# 4.查询所有工作流运行情况
+>说明：
+
+# 5.查询具体某个工作流运行情况
+>说明：
+
+# 6.查询日志信息
+>说明：
 
 >说明：提交即席查询的用户可以查询
 
@@ -8,14 +25,15 @@
     Response:
     Status: 200 OK
     {
-        "data": {
-            "startTime": 1468391778,
-            "endTime": 1468391778,
-            "results":{"stm":"show tables","titles":["tab_name"],"values":[["bdi_mid_app_error"],["bdi_mid_app_error_new"]]}
-        }
+      "data": {
+        "startTime": 1468391778,
+        "endTime": 1468391778,
+        "results":{"stm":"show tables","titles":["tab_name"],"values":[["bdi_mid_app_error"],["bdi_mid_app_error_new"]]}
+      }
     }
 
-#9. 获取即席查询日志
+# 9.获取即席查询日志
+
 >说明：提交即席查询的用户可以查询
 
     GET /adHoc/:id/queryExecLog?index=
@@ -28,7 +46,9 @@
         "hasResult":false,
         "logContent":null
     }
-#1. 手工调度
+
+# 1. 手工调度
+
 >说明：有项目执行权限的用户和项目所有者可以发起对应workflow的手工调度
 手工调度功能包括workflow补数处理，workflow运行，node运行(单独运行，开始到节点，节点到结束)，手工调度还支持直接传入workflow配置来运行，即席查询的运行。
 
@@ -85,8 +105,8 @@ type类型：
 |5|WORKFLOW_DEFINED|自定义workflow运行|
 |6|ADHOC|即席查询|
 
+# 2.调度停止
 
-#2. 调度停止
 >说明：对该workflow所属项目有执行权限的用户和项目所有者可以kill正在运行的workflow
 
     POST    /executors/:id/kill
