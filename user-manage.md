@@ -112,3 +112,13 @@
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | user | jsonObject | 否 | 返回当前登录用户序列化以后的 user 实体 |  |
 | sessionId | string | 否 | 返回当前登录分配的 sessionId |  |
+
+# 6.代理用户密码修改
+
+>说明：用户可以修改自己管理的代理账号的密码信息，在 hive 等需要账号访问的地方会使用到。
+
+    POST/PUT  /users/:name/proxyUsers/:proxyUser
+    Parameters: password={password}
+ 
+    Response:
+    Status: 200 OK
