@@ -24,6 +24,7 @@ swordfish 的目标是提供一个分布式的调度框架，能够支持各种�
 | 工作流名称 | 由字母，下划线，数字组成，必须由字母开头，项目下唯一 | [2,64] |
 
 # 附录
-1. [[数据源和任务类型描述| datasource&node desc]]
-2. [[参数说明|parameter desc]]
-3. [[Quartz Cron 语法|quartz cron desc]]
+1. [[数据源描述|datasource desc]]
+2. [[任务类型描述|node desc]]
+3. [[参数说明|parameter desc]]
+4. [[Quartz Cron 语法|quartz cron desc]]
