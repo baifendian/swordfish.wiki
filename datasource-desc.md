@@ -33,7 +33,7 @@
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| address | string | 是 | 数据源的地址 | mongodb://[username:password@]{ip-address1}:{port},{ip-address2}:{port}/[db]?[authMechanism=MONGODB-CR][&replicaSet=rs0][&maxPoolSize=200] |
+| address | string | 是 | 数据源的地址 | `mongodb://[username:password@]{ip-address1}:{port},{ip-address2}:{port}/[db]?[authMechanism=MONGODB-CR][&replicaSet=rs0][&maxPoolSize=200]` |
 | database | string | 是 | 数据库名 | |
 
 # 3.hbase0.9 的数据源结构
