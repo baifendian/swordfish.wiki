@@ -1,5 +1,4 @@
-
-# 2.任务类型说明
+本文档主要说明当前系统支持的任务类型及其相关协议。
 
 当前支持的任务类型包括：
 
@@ -13,32 +12,86 @@
 * export
 * upload
 
-## 2.1.mr 任务的参数信息
+# 1.mr 任务的参数信息
 
->说明：
+>说明：这里描述了 map-reduce 对应的配置参数信息。
 
-参数
-类型
-是否必选
-描述
-说明
-mainJarResInfo	jsonObject	是	主jar包资源信息	类型参考 ResInfo 说明，注意：这里的 ResInfo 没有别名
-mainClass	string	是	运行主函数所在的 class	使用 class 的完全限定名
-args	jsonArray	否	参数信息	main 函数中的参数，每个元素是一个 string
-properties	jsonArray	否	配置信息	每个元素是一个 propertie 对象，这里对应 -D
-filesResInfos	jsonArray	否	引用的文件名列表	这里对应 -files
-archivesResInfos	jsonArray	否	压缩包资源名列表	这里对应 -archives
-jarsResInfos	jsonArray	否	jar 包 资源名列表	每这里对应 -libjars
-propertie 对象说明：
-参数
-类型
-是否必选
-描述
-说明
-prop	string	是	配置名	
-value	string	否	配置值	
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| mainClass | string | 是 | 主函数的 class | 使用 class 的完全限定名 |
+| jarFile | jsonObject | 是 | 主 jar 包 | jar 包文件名称 |
+| args | string | 否 | 命令行参数信息 | |
+| properties | jsonArray\<string\> | 否 | 配置参数信息 | 这里对应 -D |
+| files | jsonArray | 否 | 引用的文件名列表 | 这里对应 -files |
+| archives | jsonArray | 否 | 引用的压缩包资源名列表 | 这里对应 -archives |
+| libJars | jsonArray | 否 | 引用的 jar 包列表 | 这里对应 -libjars |
 
-## 2.2.hql 任务的参数信息
+jarFile 及 libJars 数组中每个元素说明：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| scope | enum | 否 | 资源域 | 可取值有 `project`-表示项目级别的资源，`workflow`-表示工作流级别的资源 | 默认为 `project` |
+| res | string | 是 | 资源名称 | 如果 `scope` 是 `project`, 会根据 `res` 取项目级别的资源，如果是 `workflow`，直接引用的是本地的文件 |
+
+files/archives 说明：
+
+>由于其为 jsonArray 格式，我们这里描述的是其每个元素的定义。
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| scope | enum | 否 | 资源域 | 参考 `jarFile` 中说明 | |
+| res | string | 是 | 资源名称 | 参考 `jarFile` 中说明 |
+| alias | string | 否 | 资源别名 | |
+
+示例：
+
+* 假设我们上传了项目级资源 `wordcount-examples.jar`, `ABC.conf`, `JOB.zip` **注意项目级资源是没有路径信息的**
+* 另外假设，在该节点所在的工作流中，有工作流级资源 `lib/tokenizer-0.1.jar`, `conf/HEL.conf` **注意工作流级资源是通过路径进行引用的**
+
+    {
+      "mainClass": "com.baifendian.mr.WordCount",
+      "jarFile": {
+          "scope": "project", # 项目级资源，可以不填
+          "res": "wordcount-examples.jar"
+      },
+      "args": "/user/joe/wordcount/input /user/joe/wordcount/output",
+      "properties": [
+        "wordcount.case.sensitive=true",
+        "stopwords=the,who,a,then"
+      ],
+      "files": [{
+          "res": "ABC.conf",
+          "alias": "aa"
+        }, {
+          "scope": "workflow", # 工作流级资源
+          "res": "conf/HEL.conf",
+          "alias": "hh"
+        }
+      ]
+      "archives": [{
+          "res": "JOB.zip",
+          "alias": "jj"
+        }
+      ]
+      "libJars": [{
+          "scope": "workflow", # 工作流级资源
+          "res": "lib/tokenizer-0.1.jar"
+        }
+      ]
+    }
+
+对上面的配置，系统会下载项目的文件以及工作流的文件到本地（如果有冲突会报错），这里会下载：
+
+    ABC.conf
+    conf/HEL.conf
+    lib/tokenizer-0.1.jar
+    JOB.zip
+
+上面的配置生成的语句为：
+
+    hadoop jar wordcount-examples.jar wordcount -Dwordcount.case.sensitive=true -Dstopwords=the,who,a,then -files ABC.conf#aa,conf/HEL.conf#hh -libjars lib/tokenizer-0.1.jar -archives JOB.zip#jj /user/joe/wordcount/input /user/joe/wordcount/output
+
+# 2.hql 任务的参数信息
 
 >说明：
 
@@ -49,19 +102,19 @@ value	string	否	配置值
 说明
 value	string	是	sql 语句原始内容	
 
-## 2.3.presto 任务的参数信息
+# 2.3.presto 任务的参数信息
 
-## 2.4.spark 任务的参数信息
+# 2.4.spark 任务的参数信息
 
-## 2.5.spark-streaming 任务的参数信息
+# 2.5.spark-streaming 任务的参数信息
 
-## 2.6.shell 任务的参数信息
+# 2.6.shell 任务的参数信息
 
-## 2.7.import 任务的参数信息
+# 2.7.import 任务的参数信息
 
-## 2.8.export 任务的参数信息
+# 2.8.export 任务的参数信息
 
-## 2.9.upload 任务的参数信息
+# 2.9.upload 任务的参数信息
 
 2.3 spark 短任务的 param 对象
 
