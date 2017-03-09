@@ -1,6 +1,6 @@
 # 术语解释
 * 工作流(workflow): 一个工作流是一个 DAG 图，每个结点表示一个具体的任务。
-* 结点(node): 执行的最小单元，一个结点代表了一个 task，这个 task 可能是 mr/shell/spark/java/import/export 等任务类型。
+* 结点(node): 执行的最小单元，一个结点代表了一个 task，这个 task 可能是 `mr/shell/spark/java/import/export` 等任务类型。
 
 # 相关说明
 资源、数据源有项目级、工作流级。在冲突情况下，**工作流级资源 > 项目级资源**。
