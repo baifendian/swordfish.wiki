@@ -142,9 +142,85 @@ udfs 描述：
 
 **待定**
 
-# 4.spark 任务的参数信息
+# 4.spark/spark-streaming 任务的参数信息
 
-# 5.spark-streaming 任务的参数信息
+>说明：spark 是完成批处理任务的，spark-streaming 是完成流式任务的，它们的参数配置信息是一样的。
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| mainClass | string | 是 | 同 `mr` | |
+| mainJar | jsonObject | 是 | 同 `mr` |
+| args | string | 否 | 同 `mr` | **这里支持变量替换** |
+| properties | jsonObject | 否 | 同 `mr` | 这里对应 --conf |
+| files | jsonArray | 否 | 同 `mr` | 这里对应 --files |
+| archives | jsonArray | 否 | 同 `mr` | 这里对应 --archives |
+| libJars | jsonArray | 否 | 同 `mr` | 这里对应 --jars |
+| deployMode | enum | 否 | 部署模式 | 可选值只有 `cluster`，默认也是 `cluster` |
+| driverMemory | int | 否 | 单位 M, driver 的内存大小 | 默认为：512，对应 --driver-memory |
+| driverCores | int | 否 | driver 的 cores 数目 | 默认为：1，对应 --driver-cores |
+| numExecutors | int | 否 | executor 的个数 | 默认为：2，对应 --num-executors |
+| executorMemory | int | 否 | 单位 M, executor 的内存大小 | 默认为：1024M，对应 --num-executors |
+| executorCores | int | 否 | executor 的 core 数 |默认：2，对应 --executor-cores |
+
+配置示例：
+
+    {
+      "mainClass": "com.baifendian.spark.WordCount",
+      "mainJar": {
+          "scope": "project", // project level
+          "res": "spark-wc-examples.jar"
+      },
+      "args": "/user/joe/wordcount/input /user/joe/wordcount/output",
+      "properties": [{
+          "prop": "wordcount.case.sensitive",
+          "value": "true"
+        }, {
+          "prop": "stopwords", 
+          "value": "the,who,a,then"
+        }
+      ],
+      "files": [{
+          "res": "ABC.conf",
+          "alias": "aa"
+        }, {
+          "scope": "workflow", // workflow level
+          "res": "conf/HEL.conf",
+          "alias": "hh"
+        }
+      ],
+      "archives": [{
+          "res": "JOB.zip",
+          "alias": "jj"
+        }
+      ],
+      "libJars": [{
+          "scope": "workflow", 
+          "res": "lib/tokenizer-0.1.jar"
+        }
+      ],
+      "driverCores": 2,
+      "driverMemory": "2048",
+      "numExecutors": 2,
+      "executorMemory": 4096,
+      "executorCores": 2
+    }
+
+上面的配置生成的语句为：
+
+    spark-submit --class com.baifendian.spark.WordCount \
+                 --master yarn \
+                 --deploy-mode cluster \
+                 --driver-cores 2 \
+                 --driver-memory 2048M \
+                 --num-executors 2 \
+                 --executor-cores 2 \
+                 --executor-memory 4096M \
+                 --jars lib/tokenizer-0.1.jar \
+                 --files ABC.conf#aa,conf/HEL.conf#hh \
+                 --archives JOB.zip#jj \
+                 --conf "wordcount.case.sensitive=true" \
+                 --conf "stopwords=the,who,a,then" \
+                 spark-wc-examples.jar /user/joe/wordcount/input /user/joe/wordcount/output
 
 # 6.shell 任务的参数信息
 
@@ -156,66 +232,6 @@ udfs 描述：
 
 2.3 spark 短任务的 param 对象
 
->说明：
-
-参数
-类型
-是否必选
-描述
-说明
-mainJarResInfo	jsonObject	是	主jar包名	主jar包资源名
-mainClass
-string
-是
-运行主函数所在的 class
-使用 class 的完全限定名
-args	jsonArray	否	参数信息	main 函数中的参数，每个元素是一个 string
-deployMode
-string
-是
-部署模式，应该提供下拉选项，不过当前只有一个选项: cluster
-
-driverMemory
-int
-否
-单位 M，driver 的内存大小，默认为 512M
---driver-memory 512M
-driverCores
-int
-否
-默认为 1
---driver-cores 1
-numExecutors
-int
-否
-executor 的个数，默认为 2
---num-executors 2
-executorMemory
-int
-否
-单位 M，executor 的内存大小，默认为 1024M
---executor-memory 1024M
-executorCores
-int
-否
-executor 的个数，默认为 2
---executor-cores 2
-properties	jsonArray	否	配置信息	每个元素是一个 propertie 对象，这里对应 --conf
-filesResInfos
-jsonArray
-否
-引用的文件资源名列表
-这里对应 --files
-archivesResInfos
-jsonArray
-否
-压缩包资源名列表
-这里对应 --archives
-jarsResInfos
-jsonArray
-否
-jar 包 资源名列表
-这里对应 --jars
 
 2.4 Shell 任务的 param 对象
 参数
