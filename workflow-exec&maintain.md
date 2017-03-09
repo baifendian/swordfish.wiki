@@ -31,11 +31,11 @@
 
 # 2.直接执行工作流
 
-> 说明：直接执行一个工作流，对项目 "有执行权限的用户和项目所有者" 可以直接运行。直接运行一个工作流的时候，直接传入工作流的 DAG 以及相关资源即可。直接运行的时候，不会覆盖已有的工作流。
+> 说明：直接执行一个工作流，对项目 "有执行权限的用户和项目所有者" 可以直接运行。直接运行一个工作流的时候，直接传入工作流的 DAG 以及相关资源即可。直接运行的时候，不会覆盖已有的工作流，另外直接运行的工作流，可能是一个新的工作流，这个时候就需要完成新建的工作。
 
     POST     /executors/direct?
     Content-Type 使用：multipart/form-data
-    Parameters: projectName={projectName}&workflowName={workflowName}&proxyUser={proxyUser}&data={data}&file={zipfile}
+    Parameters: projectName={projectName}&workflowName={workflowName}&proxyUser={proxyUser}&queue={queueName}&data={data}&file={zipfile}
 
     Response:
     Status: 200 OK
@@ -67,6 +67,7 @@
           "duration": 654,
           "submitUser": "the user of submit workflow",
           "proxyUser": "bdi",
+          "queue": "myqueue",
           "status": 2,
           "owner": "the owner of the workflow"
         }
@@ -107,6 +108,7 @@ executions 说明：
 | duration | int | 否 | 运行时长（单位为: 秒） | |
 | submitUser | string | 是 | 提交用户名称 | |
 | proxyUser | string | 是 | 执行的代理用户 | |
+| queue | string | 是 | 执行的队列 | |
 | status | int | 否 | 运行状态 | |
 | owner | string | 是 | 工作流的 owner | |
 
@@ -130,6 +132,7 @@ executions 说明：
         "duration": 654,
         "submitUser": "the user of submit workflow",
         "proxyUser": "bdi",
+        "queue": "myqueue",
         "status": 2,
         "owner": "the owner of the workflow"
         "nodes": [
@@ -224,7 +227,7 @@ logContent 说明：
 > 说明：直接执行一个即席查询，对项目 "有执行权限的用户和项目所有者" 可以直接运行。并可以获取结果。
 
     POST     /adHoc
-    Parameters: stms={stms}&number={number}&proxyUser={proxyUser}
+    Parameters: stms={stms}&number={number}&proxyUser={proxyUser}&queue={queueName}
 
     Response:
     Status: 200 OK
@@ -239,6 +242,7 @@ logContent 说明：
 | stms | string | 是 | 具体的执行语句，多个语句之间以 `;` 分隔 | |
 | number | int | 否 | 查询结果数| 默认为：1000 |
 | proxyUser | string | 是 | 执行的代理用户 | |
+| queue | string | 是 | 执行的队列 | |
 
 # 8.获取即席查询日志
 
