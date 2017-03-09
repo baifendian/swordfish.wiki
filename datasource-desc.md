@@ -6,9 +6,8 @@
 * oracle
 * sql-server
 * mongodb
-* hbase0.9
-* hbase1.1
-* redis
+* hbase094x
+* hbase11x
 * ftp
 
 # 1.mysql/oracle/sql-server 的数据源结构
@@ -73,13 +72,9 @@
 
 **待定**
 
-# 5.redis 的数据源结构
-
->说明：这里主要描述了 redis 的连接参数。
-
 **待定**
 
-# 6.ftp 的数据源结构
+# 5.ftp 的数据源结构
 
 >说明：这里主要描述了 ftp 的连接参数。
 
