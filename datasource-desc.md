@@ -22,8 +22,8 @@
 | user | string | 是 | 数据库对应的用户名 | root |
 | password | string | 是 | 数据库对应的密码 | 123456 |
 | autoReconnect | bool | 否 | 当数据库连接丢失时是否自动连接 | 默认为 false |
-| maxReconnect | int | 否 | 如果 autoRecon 为 true, 此参数为重试次数 | 默认为 3 |
-| initialTimeout | int | 否 | 如果 autoRecon 为 true, 此参数为重新连接前等待的秒数 | 默认为 3 |
+| maxReconnect | int | 否 | 如果 autoReconnect 为 true, 此参数为重试次数 | 默认为 3 |
+| initialTimeout | int | 否 | 如果 autoReconnect 为 true, 此参数为重新连接前等待的秒数 | 默认为 3 |
 | useUnicode | bool | 否 | 是否使用 unicode 输出 | 默认为 false |
 | characterEncoding | string | 否 | 如果 useUnicode 为 true, 该参数指定 encoding 类型 | 默认为 UTF-8 |
 
@@ -33,7 +33,7 @@
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| address | string | 是 | 数据源的地址 | mongodb://{ip-address1}:{port},{ip-address2}:{port}/ |
+| address | string | 是 | 数据源的地址 | mongodb://[username:password@]{ip-address1}:{port},{ip-address2}:{port}/[db]?[authMechanism=MONGODB-CR][&replicaSet=rs0][&maxPoolSize=200] |
 | database | string | 是 | 数据库名 | |
 
 # 3.hbase0.9 的数据源结构
