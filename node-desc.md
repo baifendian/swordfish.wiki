@@ -58,7 +58,6 @@ files/archives 说明：
 
 配置示例：
 
-    // config example:
     {
       "mainClass": "com.baifendian.mr.WordCount",
       "mainJar": {
@@ -108,16 +107,38 @@ files/archives 说明：
 
 # 2.hql 任务的参数信息
 
->说明：
+>说明：描述一个 hive-sql 的参数信息。
 
-参数
-类型
-是否必选
-描述
-说明
-value	string	是	sql 语句原始内容	
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| sql | string | 是 | sql 语句原始内容 | **这里支持变量替换** |
+| udfs | jsonArray | 否 | 自定义函数描述 | 可能用到自定义函数，这里描述了用到的自定义函数 |
+
+udfs 描述：
+
+>由于其为 jsonArray 格式，我们这里描述的是其每个元素的定义。
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| func | string | 是 | 函数名称 | |
+| libJar | jsonObject | 是 | 依赖的 jar 包 | 结构和上面的 `mainJar` 一致 |
+
+示例如下：
+
+    {
+      "sql": "xxx", 
+      "udfs": [{
+          "func": "upper",
+          "libJar": {
+            "scope": "project",
+            "res": "upper-0.1.jar"
+          }
+        }
+    }
 
 # 3.presto 任务的参数信息
+
+**待定**
 
 # 4.spark 任务的参数信息
 
