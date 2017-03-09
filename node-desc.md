@@ -102,19 +102,19 @@ files/archives 说明：
 说明
 value	string	是	sql 语句原始内容	
 
-# 2.3.presto 任务的参数信息
+# 3.presto 任务的参数信息
 
-# 2.4.spark 任务的参数信息
+# 4.spark 任务的参数信息
 
-# 2.5.spark-streaming 任务的参数信息
+# 5.spark-streaming 任务的参数信息
 
-# 2.6.shell 任务的参数信息
+# 6.shell 任务的参数信息
 
-# 2.7.import 任务的参数信息
+# 7.import 任务的参数信息
 
-# 2.8.export 任务的参数信息
+# 8.export 任务的参数信息
 
-# 2.9.upload 任务的参数信息
+# 9.upload 任务的参数信息
 
 2.3 spark 短任务的 param 对象
 
@@ -188,7 +188,8 @@ jar 包 资源名列表
 value	string	是	shell 脚本，支持资源加载	 包括换行信息
 
 为方便hive自定义函数的管理，避免开发人员在各自的作业中都需写加载jar和创建临时函数的sql，同时也方便了即席查询的使用。这里提供统一管理hive自定义函数的功能。目前只支持在项目级别定义hive自定义函数
-# 1. 新建自定义函数
+
+ 1. 新建自定义函数
 >说明：增加项目的自定义函数，需对项目有修改权限或项目所有者才能调用。 
  
     POST    /projects/:projectname/functions
@@ -222,7 +223,7 @@ value	string	是	shell 脚本，支持资源加载	 包括换行信息
 |feature|string|是|函数用途| |
 
 
-#2. 修改自定义函数
+2. 修改自定义函数
 >说明：修改项目的自定义函数，需对项目有修改权限或项目所有者才能调用。 函数名不能修改
 
     PUT /projects/:projectname/functions/:functionname
@@ -232,7 +233,7 @@ value	string	是	shell 脚本，支持资源加载	 包括换行信息
 
 请求和返回同上。
 
-#3. 删除自定义函数
+3. 删除自定义函数
 >说明：删除项目的自定义函数，需对项目有修改权限或项目所有者才能调用。
 
     DELETE   /projects/:projectname/functions/:functionname
@@ -240,7 +241,7 @@ value	string	是	shell 脚本，支持资源加载	 包括换行信息
     Response:
     Status: 204 No Content
  
-#4. 查看自定义函数
+4. 查看自定义函数
 >说明：查看项目的自定义函数列表，需对项目有查看权限或项目所有者才能调用。 
 
     GET /projects/:projectname/functions
