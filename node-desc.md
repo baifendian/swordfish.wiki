@@ -7,7 +7,7 @@
 * presto
 * spark: spark 批任务
 * spark-streaming: spark 流任务
-* shell: 
+* shell
 * import: 指的是将 关系型/Nosql 数据库导入到 Hive/HDFS 的过程
 * export: 与 `import` 相反
 * upload: 本地文件上传到 Hive/HDFS 中
@@ -222,21 +222,57 @@ udfs 描述：
                  --conf "stopwords=the,who,a,then" \
                  spark-wc-examples.jar /user/joe/wordcount/input /user/joe/wordcount/output
 
-# 6.shell 任务的参数信息
+# 5.shell 任务的参数信息
 
-# 7.import 任务的参数信息
+>说明：shell 任务是一种非常灵活的任务类型，用户可以在 shell 中完成完成很多原生没有提供的工作，比如运行一个 java/python 查询，甚至是完成一个 mr 或者 spark 任务的提交。
 
-# 8.export 任务的参数信息
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| script | string | 是 | shell 脚本信息 | |
+| resources | jsonArray\<string\> | 否 | 该脚本依赖的资源，注意，这里仅仅需要注明项目基本的资源 | 列表中的每个元素表明依赖的项目级资源名称 |
 
-# 9.upload 任务的参数信息
+# 6.import 任务的参数信息
 
-2.3 spark 短任务的 param 对象
+>当前支持的导入方式为： mysql/oracle/sql-server => hive/hdfs，ftp => hdfs。
 
+## 6.1.导入到 hive
 
-2.4 Shell 任务的 param 对象
-参数
-类型
-是否必选
-描述
-说明
-value	string	是	shell 脚本，支持资源加载	 包括换行信息
+## 6.2.导入到 hdfs
+
+# 7.export 任务的参数信息
+
+>当前支持的导出方式为： hive => mysql/oracle/sql-server/mongodb/hbase094x/hbase11x。
+
+## 6.1.导出到 mysql/oracle/sql-server
+
+## 6.2.导出到 mongodb
+
+## 6.3.导出到 hbase094x/hbase11x
+
+# 8.upload 任务的参数信息
+
+>说明：指的是将文件上传到 HIVE 表中。
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| file | string | 是 | 要上传的文件 | 这里是工作流一起上传的一个文件 |
+| separator | string | 是 | 文件中字段的分隔符号 | 比如 "," |
+| coding | string | 否 | 文件的字符编码 | 默认为 UTF-8 |
+| hasTitle | bool | 是 | 文件的行首是否为标题 | |
+| targetDB | string | 是 | 目标数据库 | |
+| targetTable | string | 是 | 目标表名 | |
+| mappingRelation | jsonArray | 是 | 字段匹配关系，如果是文件里的列，传入的值是列数组的下标 | |
+| writerMode | enum | 是 | 写入模式 | `INSERT`-表示插入，`OVERWRITE`-表示覆盖 |
+
+mappingRelation 中每个元素说明如下：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| originField | string | 是 | 源字段名称 | 例如为 `src_f1` |
+| targetField | string | 是 | 目标字段名称 | 例如为 `f1` |
+
+# 9.virtual 任务的参数信息
+
+>说明：该任务类型实际上是作为依赖使用，比如在一个 DAG 中，任务 `D、E` 需要依赖 `A、B、C` 完成，这个时候可以配置一个虚拟结点 `V` 依赖 `A、B、C`，而 `D、E` 只需要依赖 `V` 即可。
+
+该任务类型没有参数信息。
