@@ -121,6 +121,7 @@ udfs 描述：
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | func | string | 是 | 函数名称 | |
+| class | string | 是 | 类名称 | |
 | libJar | jsonObject | 是 | 依赖的 jar 包 | 结构和上面的 `mainJar` 一致 |
 
 示例如下：
@@ -129,6 +130,7 @@ udfs 描述：
       "sql": "xxx", 
       "udfs": [{
           "func": "upper",
+          "class": "com.baifendian.example.UpperUtils",
           "libJar": {
             "scope": "project",
             "res": "upper-0.1.jar"
