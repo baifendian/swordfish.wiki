@@ -155,7 +155,7 @@ nodes 说明：
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | name | string | 是 | 节点名称 |  |
-| jobType | enum | 是 | 节点的 job 类型 | 参见: [[数据源和任务类型描述| datasource&node desc]]  |
+| jobType | enum | 是 | 节点的 job 类型 | 参见: [[数据源和任务类型描述| node desc]]  |
 | startTime | long | 否 | 起始时间 |  |
 | endTime | long | 否 | 结束时间 |  |
 | duration | int | 否 | 持续时间 | |
