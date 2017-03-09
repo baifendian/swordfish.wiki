@@ -19,19 +19,26 @@
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | mainClass | string | 是 | 主函数的 class | 使用 class 的完全限定名 |
-| jarFile | jsonObject | 是 | 主 jar 包 | jar 包文件名称 |
+| mainJar | jsonObject | 是 | 主 jar 包 | jar 包文件名称 |
 | args | string | 否 | 命令行参数信息 | |
-| properties | jsonArray\<string\> | 否 | 配置参数信息 | 这里对应 -D |
+| properties | jsonObject | 否 | 配置参数信息 | 这里对应 -D |
 | files | jsonArray | 否 | 引用的文件名列表 | 这里对应 -files |
 | archives | jsonArray | 否 | 引用的压缩包资源名列表 | 这里对应 -archives |
 | libJars | jsonArray | 否 | 引用的 jar 包列表 | 这里对应 -libjars |
 
-jarFile 及 libJars 数组中每个元素说明：
+mainJar 及 libJars 数组中每个元素说明：
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | scope | enum | 否 | 资源域 | 可取值有 `project`-表示项目级别的资源，`workflow`-表示工作流级别的资源 | 默认为 `project` |
 | res | string | 是 | 资源名称 | 如果 `scope` 是 `project`, 会根据 `res` 取项目级别的资源，如果是 `workflow`，直接引用的是本地的文件 |
+
+properties 说明：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| prop | string | 是 | 参数 key | |
+| value | string | 是 | 参数 value | |
 
 files/archives 说明：
 
@@ -43,38 +50,45 @@ files/archives 说明：
 | res | string | 是 | 资源名称 | 参考 `jarFile` 中说明 |
 | alias | string | 否 | 资源别名 | |
 
-示例：
+为了说明系统功能，有两个假设：
 
-* 假设我们上传了项目级资源 `wordcount-examples.jar`, `ABC.conf`, `JOB.zip` **注意项目级资源是没有路径信息的**
-* 另外假设，在该节点所在的工作流中，有工作流级资源 `lib/tokenizer-0.1.jar`, `conf/HEL.conf` **注意工作流级资源是通过路径进行引用的**
+1. 假设我们上传了项目级资源 `wordcount-examples.jar`, `ABC.conf`, `JOB.zip` （注意项目级资源是没有路径信息的）
+2. 假设在该节点所在的工作流中，有工作流级资源 `lib/tokenizer-0.1.jar`, `conf/HEL.conf` （注意工作流级资源是通过路径进行引用的）
 
+配置示例：
+
+    // config example:
     {
       "mainClass": "com.baifendian.mr.WordCount",
-      "jarFile": {
-          "scope": "project", # 项目级资源，可以不填
+      "mainJar": {
+          "scope": "project", // project level
           "res": "wordcount-examples.jar"
       },
       "args": "/user/joe/wordcount/input /user/joe/wordcount/output",
-      "properties": [
-        "wordcount.case.sensitive=true",
-        "stopwords=the,who,a,then"
+      "properties": [{
+          "prop": "wordcount.case.sensitive",
+          "value": "true"
+        }, {
+          "prop": "stopwords", 
+          "value": "the,who,a,then"
+        }
       ],
       "files": [{
           "res": "ABC.conf",
           "alias": "aa"
         }, {
-          "scope": "workflow", # 工作流级资源
+          "scope": "workflow", // workflow level
           "res": "conf/HEL.conf",
           "alias": "hh"
         }
-      ]
+      ],
       "archives": [{
           "res": "JOB.zip",
           "alias": "jj"
         }
-      ]
+      ],
       "libJars": [{
-          "scope": "workflow", # 工作流级资源
+          "scope": "workflow", 
           "res": "lib/tokenizer-0.1.jar"
         }
       ]
