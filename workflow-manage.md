@@ -10,7 +10,7 @@
 >说明：对应项目 "有修改权限的用户和项目所有者" 可以创建。新增一个工作流到调度系统，不包含调度周期的配置。
 
     POST    /projects/:project-name/workflows/:workflow-name
-    Parameters: desc={desc}&proxyUser={proxyUser}&data={data}&file={zipfile}
+    Parameters: desc={desc}&proxyUser={proxyUser}&queue={queueName}&data={data}&file={zipfile}
     内容上传的 Content-Type 使用：multipart/form-data
      
     Response:
@@ -23,6 +23,7 @@
         ...
       },
       "proxyUser": "bdi",
+      "queue": "myqueue",
       "createTime": 1468391778,
       "modifyTime": 1468391778,
       "owner": "bdi_user"
@@ -33,6 +34,7 @@
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | proxyUser | string | 是 | 代理运行的用户 | 检查：查看该代理用户是否在提交用户配置的代理范围内 |
+| queue | string | 是 | 工作流运行的队列 |  |
 | data | jsonObject | 否 | 描述工作流的 json 结构 | |
 | file | binary | 否 | 压缩文件 | 里面存放工作流相关的定义文件 workflow.json 和资源文件 |
 
@@ -99,6 +101,7 @@ nodes 中每个结点参数描述如下：
         "createTime": 1468391778,
         "modifyTime": 1468391778,
         "proxyUser": "bdi",
+        "queue": "myqueue",
         "owner": "bdi_user"
       }
     ]
@@ -119,6 +122,8 @@ nodes 中每个结点参数描述如下：
         "projectName": "bdi",
         "createTime": 1468391778,
         "modifyTime": 1468391778,
+        "proxyUser": "bdi",
+        "queue": "myqueue",
         "owner": "bdi_user"
       }
     ]
