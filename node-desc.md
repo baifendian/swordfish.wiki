@@ -20,7 +20,7 @@
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | mainClass | string | 是 | 主函数的 class | 使用 class 的完全限定名 |
 | mainJar | jsonObject | 是 | 主 jar 包 | jar 包文件名称 |
-| args | string | 否 | 命令行参数信息 | |
+| args | string | 否 | 命令行参数信息 | **这里支持变量替换** |
 | properties | jsonObject | 否 | 配置参数信息 | 这里对应 -D |
 | files | jsonArray | 否 | 引用的文件名列表 | 这里对应 -files |
 | archives | jsonArray | 否 | 引用的压缩包资源名列表 | 这里对应 -archives |
