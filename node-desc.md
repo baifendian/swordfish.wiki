@@ -243,11 +243,11 @@ udfs 描述：
 
 >当前支持的导出方式为： hive => mysql/oracle/sql-server/mongodb/hbase094x/hbase11x。
 
-## 6.1.导出到 mysql/oracle/sql-server
+## 7.1.导出到 mysql/oracle/sql-server
 
-## 6.2.导出到 mongodb
+## 7.2.导出到 mongodb
 
-## 6.3.导出到 hbase094x/hbase11x
+## 7.3.导出到 hbase094x/hbase11x
 
 # 8.upload 任务的参数信息
 
