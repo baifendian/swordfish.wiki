@@ -27,6 +27,19 @@
 | useUnicode | bool | 否 | 是否使用 unicode 输出 | 默认为 false |
 | characterEncoding | string | 否 | 如果 useUnicode 为 true, 该参数指定 encoding 类型 | 默认为 UTF-8 |
 
+示例：
+
+    {
+      "address": "jdbc:mysql://host:3306",
+      "database": "test",
+      "user": "root",
+      "password": "123456",
+      "autoReconnect": true,
+      "maxReconnect": 3,
+      "useUnicode": true,
+      "characterEncoding": "UTF-8"
+    }
+
 # 2.mongodb 的数据源结构
 
 >说明：这里主要描述了 mongodb 的连接参数。
@@ -34,28 +47,40 @@
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | address | string | 是 | 数据源的地址 | `mongodb://[username:password@]{ip-address1}:{port},{ip-address2}:{port}/[db]?[authMechanism=MONGODB-CR][&replicaSet=rs0][&maxPoolSize=200]` |
-| database | string | 是 | 数据库名 | |
+| database | string | 是 | 数据库名 | test |
+
+示例：
+
+    {
+      "address": "mongodb://host1:20170,host2:20170,host3:20170/?maxPoolSize=200",
+      "database": "test"
+    }
+
+    {
+      "address": "mongodb://user:password@host1:20170,host2:20170,host3:20170/?authMechanism=MONGODB-CR&maxPoolSize=200",
+      "database": "test"
+    }
 
 # 3.hbase094x 的数据源结构
 
 >说明：这里主要描述了 hbase 的连接参数，为 hbase 0.94x 版本的连接参数。
 
-** 待定 **
+**待定**
 
 # 4.hbase11x 的数据源结构
 
 >说明：这里主要描述了 hbase 的连接参数，为 hbase 1.1x 版本的连接参数。
 
-** 待定 **
+**待定**
 
 # 5.redis 的数据源结构
 
 >说明：这里主要描述了 redis 的连接参数。
 
-** 待定 **
+**待定**
 
 # 6.ftp 的数据源结构
 
 >说明：这里主要描述了 ftp 的连接参数。
 
-** 待定 **
+**待定**
