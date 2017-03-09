@@ -2,15 +2,16 @@
 
 当前支持的任务类型包括：
 
-* mr
-* hql
+* mr: map-reduce
+* hql: hive-sql
 * presto
-* spark
-* spark-streaming
-* shell
-* import
-* export
-* upload
+* spark: spark 批任务
+* spark-streaming: spark 流任务
+* shell: 
+* import: 指的是将 关系型/Nosql 数据库导入到 Hive/HDFS 的过程
+* export: 与 `import` 相反
+* upload: 本地文件上传到 Hive/HDFS 中
+* virtual: 无实际意义，用于做节点间的依赖同步
 
 # 1.mr 任务的参数信息
 
