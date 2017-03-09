@@ -36,34 +36,26 @@
 | address | string | 是 | 数据源的地址 | `mongodb://[username:password@]{ip-address1}:{port},{ip-address2}:{port}/[db]?[authMechanism=MONGODB-CR][&replicaSet=rs0][&maxPoolSize=200]` |
 | database | string | 是 | 数据库名 | |
 
-# 3.hbase0.9 的数据源结构
+# 3.hbase094x 的数据源结构
 
->说明：这里主要描述了 hbase 的连接参数，为 hbase 0.9 版本的连接参数。
+>说明：这里主要描述了 hbase 的连接参数，为 hbase 0.94x 版本的连接参数。
 
-# 4.hbase1.1 的数据源结构
+** 待定 **
 
->说明：这里主要描述了 hbase 的连接参数，为 hbase 1.1 版本的连接参数。
+# 4.hbase11x 的数据源结构
 
-| 参数 | 类型 | 是否必选 | 描述 | 说明 |
-| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| address | string | 是 | hbase 的主地址，hbase.rootdir | hdfs://{ip-address1}:{port}/hbase |
-| zkQuorum | string | 是 | zookeeper 的地址，hbase.zookeeper.quorum | {zk-address1}:{port},{zk-address2}:{port},{zk-address3}:{port} |
-| distributed | boolean | 是 | hbase 是否分布式系统，hbase.cluster.distributed | |
+>说明：这里主要描述了 hbase 的连接参数，为 hbase 1.1x 版本的连接参数。
+
+** 待定 **
 
 # 5.redis 的数据源结构
 
 >说明：这里主要描述了 redis 的连接参数。
 
-| 参数 | 类型 | 是否必选 | 描述 | 说明 |
-| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| ip | string | 是 | redis 的服务器地址 | |
-| port | int | 否 | redis 的服务器端口 | |
-| password | string | 否 | redis 的密码 | |
+** 待定 **
 
 # 6.ftp 的数据源结构
 
 >说明：这里主要描述了 ftp 的连接参数。
 
-| 参数 | 类型 | 是否必选 | 描述 | 说明 |
-| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| | | | | |
+** 待定 **
