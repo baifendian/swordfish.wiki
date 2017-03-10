@@ -47,8 +47,8 @@ files/archives 说明：
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| scope | enum | 否 | 资源域 | 参考 `jarFile` 中说明 | |
-| res | string | 是 | 资源名称 | 参考 `jarFile` 中说明 |
+| scope | enum | 否 | 资源域 | 参考 `mainJar` 中说明 | |
+| res | string | 是 | 资源名称 | 参考 `mainJar` 中说明 |
 | alias | string | 否 | 资源别名 | |
 
 为了说明系统功能，有两个假设：
@@ -103,7 +103,7 @@ files/archives 说明：
 
 上面的配置生成的语句为：
 
-    hadoop jar wordcount-examples.jar wordcount -Dwordcount.case.sensitive=true -Dstopwords=the,who,a,then -files ABC.conf#aa,conf/HEL.conf#hh -libjars lib/tokenizer-0.1.jar -archives JOB.zip#jj /user/joe/wordcount/input /user/joe/wordcount/output
+    hadoop jar wordcount-examples.jar com.baifendian.mr.WordCount -Dwordcount.case.sensitive=true -Dstopwords=the,who,a,then -files ABC.conf#aa,conf/HEL.conf#hh -libjars lib/tokenizer-0.1.jar -archives JOB.zip#jj /user/joe/wordcount/input /user/joe/wordcount/output
 
 # 2.hql 任务的参数信息
 
@@ -121,7 +121,7 @@ udfs 描述：
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | func | string | 是 | 函数名称 | |
-| class | string | 是 | 类名称 | |
+| className | string | 是 | 类名称 | |
 | libJar | jsonObject | 是 | 依赖的 jar 包 | 结构和上面的 `mainJar` 一致 |
 
 示例如下：
@@ -130,7 +130,7 @@ udfs 描述：
       "sql": "xxx", 
       "udfs": [{
           "func": "upper",
-          "class": "com.baifendian.example.UpperUtils",
+          "className": "com.baifendian.example.UpperUtils",
           "libJar": {
             "scope": "project",
             "res": "upper-0.1.jar"
@@ -231,6 +231,17 @@ udfs 描述：
 | script | string | 是 | shell 脚本信息 | |
 | resources | jsonArray\<string\> | 否 | 该脚本依赖的资源，注意，这里仅仅需要注明项目基本的资源 | 列表中的每个元素表明依赖的项目级资源名称 |
 
+配置示例：
+
+    {
+      "script": "#!/bin/bash\npwd\njava -classpath examples.jar com.baifendian.example.HelloWorld",
+      "resources": [{
+          "scope": "project", // project level
+          "res": "examples.jar"
+        }
+      ]
+    }
+
 # 6.import 任务的参数信息
 
 >当前支持的导入方式为： mysql/oracle/sql-server => hive/hdfs，ftp => hdfs。
@@ -268,8 +279,19 @@ mappingRelation 中每个元素说明如下：
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| originField | string | 是 | 源字段名称 | 例如为 `src_f1` |
+| originFieldIndex | int | 是 | 源字段下标，从 0 开始| 例如为 `0, 1, 2` |
 | targetField | string | 是 | 目标字段名称 | 例如为 `f1` |
+
+配置示例：
+
+    {
+      "script": "#!/bin/bash\npwd\njava -classpath examples.jar com.baifendian.example.HelloWorld",
+      "resources": [{
+          "scope": "project", // project level
+          "res": "examples.jar"
+        }
+      ]
+    }
 
 # 9.virtual 任务的参数信息
 
