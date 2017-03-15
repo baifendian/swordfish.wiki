@@ -285,12 +285,21 @@ mappingRelation 中每个元素说明如下：
 配置示例：
 
     {
-      "script": "#!/bin/bash\npwd\njava -classpath examples.jar com.baifendian.example.HelloWorld",
-      "resources": [{
-          "scope": "project", // project level
-          "res": "examples.jar"
+      "file": "country.txt",
+      "separator": ";",
+      "coding": "UTF-8",
+      "hasTitle": true, // 表示第一行是标题信息
+      "targetDB": "test",
+      "targetTable": "country",
+      "mappingRelation": [ {
+          "originFieldIndex": 0,
+          "targetField": "name"
+        }, {
+          "originFieldIndex": 1,
+          "targetField": "province"
         }
-      ]
+      ],
+      "writerMode": "insert"
     }
 
 # 9.virtual 任务的参数信息
