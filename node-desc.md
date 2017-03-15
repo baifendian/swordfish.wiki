@@ -135,7 +135,7 @@ udfs 描述：
             "scope": "project",
             "res": "upper-0.1.jar"
           }
-        }
+        }]
     }
 
 # 3.presto 任务的参数信息
