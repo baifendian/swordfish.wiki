@@ -82,8 +82,8 @@
 
 >说明：登陆才能认证。
 
-    POST  /login/:name
-    Parameters: password={password}
+    POST  /login
+    Parameters: name={name}&email={email}&password={password}
 
     Response:
     Status: 201 Created
@@ -104,6 +104,8 @@
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| name | string | 否 | 用户名称 | 用户名和邮箱必须至少出现一个 |
+| email | string | 否 | 用户邮箱| 用户名和邮箱必须至少出现一个 |
 | password | string | 是 | 登录密码 |  |
 
 返回说明：
