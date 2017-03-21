@@ -64,9 +64,9 @@
           "projectName": "the name of project",
           "workflowName": "the name of workflow",
           "execType": "DIRECT",
-          "submitTime": 1468391778,
-          "startTime": 1468391778,
-          "endTime": 1468391778,
+          "submitTime": 1468391778000,
+          "startTime": 1468391778000,
+          "endTime": 1468391778000,
           "duration": 654,
           "submitUser": "the user of submit workflow",
           "proxyUser": "bdi",
@@ -129,9 +129,9 @@ executions 说明：
         "projectName": "the name of project",
         "workflowName": "the name of workflow",
         "execType": "DIRECT",
-        "submitTime": 1468391778,
-        "startTime": 1468391778,
-        "endTime": 1468391778,
+        "submitTime": 1468391778000,
+        "startTime": 1468391778000,
+        "endTime": 1468391778000,
         "duration": 654,
         "submitUser": "the user of submit workflow",
         "proxyUser": "bdi",
@@ -142,8 +142,8 @@ executions 说明：
           {
             "name": "mapreduce-test1", 
             "jobType": "MR", 
-            "startTime": 1468391778, 
-            "endTime": 1468391791, 
+            "startTime": 1468391778000, 
+            "endTime": 1468391791000, 
             "duration": 13, 
             "status": 1, 
             "logLinks": ["http://...", "http://..."]
@@ -290,8 +290,8 @@ logContent 说明：
     Response:
     Status: 200 OK
     {
-      "startTime": 1468391778,
-      "endTime": 1468391778,
+      "startTime": 1468391778000,
+      "endTime": 1468391778000,
       "results": {
         "stm": "show tables",
         "titles": ["tab_name"],
