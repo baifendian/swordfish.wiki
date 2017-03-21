@@ -13,7 +13,7 @@
       "projectName": "bdi",
       "workflowName": "bdi_base_workflow",
       "schedule": {
-        "startDate": 1468391778,
+        "startDate": 1468391778000,
         "endDate": null,
         "crontab":"0 8 * * * * ?"
       },
@@ -75,7 +75,7 @@ schedule 参数说明：
         "projectName": "bdi",
         "workflowName": "bdi_base_workflow",
         "schedule": {
-          "startDate": 1468391778,
+          "startDate": 1468391778000,
           "endDate": null,
           "crontab":"0 8 * * * * ?"
         },
