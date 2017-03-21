@@ -34,3 +34,5 @@ public abstract List<String> getResourceFiles();
 public boolean checkValid()
 
 ## AbstractProcessJob类
+为了简化插件的开发，提供了AbstractProcessJob抽象类，用于简化命令行类插件的开发，不用实现process()方法，实现
+abstract ProcessBuilder createProcessBuilder() 返回一个ProcessBuilder类即可，AbstractProcessJob封装了环境变量处理、代理用户切换执行等逻辑。
