@@ -15,7 +15,8 @@
       "createTime": 1468391778000,
       "modifyTime": 1468391778000,
       "projectName": "the name of project",
-      "owner": "bdi_user"
+      "owner": "bdi_user",
+      "file": "/user/swordfish/xxx"
     }
 
 请求参数：
