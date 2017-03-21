@@ -17,8 +17,8 @@
         "user":"root",
         "password":"123456"
       }, 
-      "createTime": 1468391778,
-      "modifyTime": 1468391778,
+      "createTime": 1468391778000,
+      "modifyTime": 1468391778000,
       "projectName":"bdi",
       "owner": "bdi_user"
     }
@@ -70,8 +70,8 @@
           "user":"root",
           "password":"123456"
       }, 
-      "createTime": 1468391778,
-      "modifyTime": 1468391778,
+      "createTime": 1468391778000,
+      "modifyTime": 1468391778000,
       "projectName":"bdi",
       "owner": "bdi_user"
       }
@@ -96,8 +96,8 @@
           "user":"root",
           "password":"123456"
       }, 
-      "createTime": 1468391778,
-      "modifyTime": 1468391778,
+      "createTime": 1468391778000,
+      "modifyTime": 1468391778000,
       "projectName":"bdi",
       "owner": "bdi_user"
       }
