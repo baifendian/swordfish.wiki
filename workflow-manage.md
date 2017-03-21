@@ -42,8 +42,8 @@
       },
       "proxyUser": "bdi",
       "queue": "myqueue",
-      "createTime": 1468391778,
-      "modifyTime": 1468391778,
+      "createTime": 1468391778000,
+      "modifyTime": 1468391778000,
       "owner": "bdi_user"
     }
  
@@ -116,8 +116,8 @@ nodes 中每个结点参数描述如下：
         "name": "bdi_base_workflow",
         "desc": "bdi基础数据加工工作流",
         "projectName": "bdi",
-        "createTime": 1468391778,
-        "modifyTime": 1468391778,
+        "createTime": 1468391778000,
+        "modifyTime": 1468391778000,
         "proxyUser": "bdi",
         "queue": "myqueue",
         "owner": "bdi_user"
@@ -138,8 +138,8 @@ nodes 中每个结点参数描述如下：
           ...
         },
         "projectName": "bdi",
-        "createTime": 1468391778,
-        "modifyTime": 1468391778,
+        "createTime": 1468391778000,
+        "modifyTime": 1468391778000,
         "proxyUser": "bdi",
         "queue": "myqueue",
         "owner": "bdi_user"
