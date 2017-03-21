@@ -25,8 +25,8 @@
       "depWorkflows": [{"projectName":"xxx", "workflowName":"yyy"}, ...],
       "depPolicy": "NO_DEP_PRE",
       "timeout": 3600,
-      "createTime": 1468391778,
-      "modifyTime": 1468391778,
+      "createTime": 1468391778000,
+      "modifyTime": 1468391778000,
       "owner": "bdi_user"
     }
 
@@ -87,8 +87,8 @@ schedule 参数说明：
         "depWorkflows": [{"projectName":"xxx", "workflowName":"yyy"}, ...],
         "depPolicy": "NO_DEP_PRE",
         "timeout": 3600,
-        "createTime": 1468391778,
-        "modifyTime": 1468391778,
+        "createTime": 1468391778000,
+        "modifyTime": 1468391778000,
         "owner": "bdi_user"
       }
     ]
