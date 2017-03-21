@@ -10,8 +10,8 @@
     {
       "name": "bdi",
       "desc": "百分点 bdi 项目",
-      "createTime": 1468391778,
-      "modifyTime": 1468391778,
+      "createTime": 1468391778000,
+      "modifyTime": 1468391778000,
       "owner": "bdi_user"
     }
 
@@ -58,8 +58,8 @@
       {
         "name": "bdi",
         "desc": "百分点 bdi 项目",
-        "createTime": 1468391778,
-        "modifyTime": 1468391778,
+        "createTime": 1468391778000,
+        "modifyTime": 1468391778000,
         "owner": "bdi_user"
       }
     ]
@@ -77,8 +77,8 @@
       "projectName": "the name of project",
       "userName": "the name of user",
       "perm": 0x02,
-      "createTime": 1468391778,
-      "modifyTime": 1468391778,
+      "createTime": 1468391778000,
+      "modifyTime": 1468391778000,
       "owner": "bdi_user"
     }
 
@@ -112,8 +112,8 @@
         "projectName": "the name of project",
         "userName": "the name of user",
         "perm": 0x03,
-        "createTime": 1468391778,
-        "modifyTime": 1468391778,
+        "createTime": 1468391778000,
+        "modifyTime": 1468391778000,
         "owner": "bdi_user"
       }
     ]
