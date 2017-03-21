@@ -148,7 +148,7 @@ nodes 中每个结点参数描述如下：
 
 # 5.单个资源文件的下载
 
->说明：下载工作流以及资源信息。
+>说明：下载工作流以及资源信息。如果工作流没有 file，会将工作流的 data 下载下来，文件名为 workflow.json。
 
     GET /projects/:project-name/workflows/:workflow-name/file
       
