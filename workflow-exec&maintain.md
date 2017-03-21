@@ -5,7 +5,8 @@
 >说明：手工执行一个工作流包括 "直接运行、补数据" 两种情况，对项目 "有执行权限的用户和项目所有者" 可以发起工作流的调度。这个工作流必须是配置过的。
 
     POST     /executors
-    Parameters: projectName={projectName}&workflowName={workflowName}&schedule={schedule}&nodeName={nodeName}&execType={execType}
+    Parameters: projectName={projectName}&workflowName={workflowName}&schedule={schedule}&nodeName={nodeName}&execType={execType}&notifyType={notifyType}&notifyMails={notifyMails}
+
 
     Response:
     Status: 200 OK
@@ -22,6 +23,8 @@
 | schedule | jsonObject | 否 | 调度周期信息 | 补数据场景使用，见: [[调度参数说明|scheduler#toc0]] |
 | nodeName | string | 否 | 节点名称 | 表示执行的节点名称 |
 | nodeDep | enum | 否 | 节点依赖类型 | `NODE_ONLY`-仅节点，`NODE_POST`-节点及后续，`NODE_PRE`-节点及前续 |
+| notifyType | enum | 否 | 报警类型 | |
+| notifyMails | jsonArray | 否 | 报警邮箱列表 | |
 
 返回说明：
 
@@ -35,7 +38,7 @@
 
     POST     /executors/direct?
     Content-Type 使用：multipart/form-data
-    Parameters: projectName={projectName}&workflowName={workflowName}&proxyUser={proxyUser}&queue={queueName}&data={data}&file={zipfile}
+    Parameters: projectName={projectName}&workflowName={workflowName}&proxyUser={proxyUser}&queue={queueName}&data={data}&file={zipfile}&notifyType={notifyType}&notifyMails={notifyMails}
 
     Response:
     Status: 200 OK
@@ -188,6 +191,8 @@ logContent 说明：
 | length | int | 是 | 日志长度 |  |
 | took | jsonObject | 是 | 查询时长，单位（ms），可以忽略 |  |
 | content | jsonArray\<string\> | 否 | 日志信息，每条记录是一个字符串 | |
+| notifyType | enum | 否 | 报警类型 | |
+| notifyMails | jsonArray | 否 | 报警邮箱列表 | |
 
 # 6.统计某天的任务运行状态
 
@@ -227,7 +232,7 @@ logContent 说明：
 > 说明：直接执行一个即席查询，对项目 "有执行权限的用户和项目所有者" 可以直接运行。并可以获取结果。
 
     POST     /adHoc
-    Parameters: stms={stms}&number={number}&proxyUser={proxyUser}&queue={queueName}
+    Parameters: stms={stms}&number={number}&proxyUser={proxyUser}&queue={queueName}&notifyType={notifyType}&notifyMails={notifyMails}
 
     Response:
     Status: 200 OK
