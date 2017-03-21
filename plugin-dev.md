@@ -20,6 +20,7 @@ BaseParam getParam();
 
 为支持取消作业处理，需实现如下接口方法
  void cancel() throws Exception;
+ boolean isCanceled();
 
 
 ## JobProps类
@@ -31,3 +32,5 @@ BaseParam抽象类有2个方法
 public abstract List<String> getResourceFiles(); 
 // 校验参数的合法性。目前没用到
 public boolean checkValid()
+
+## AbstractProcessJob类
