@@ -14,8 +14,8 @@
       "password": "xxxxxx",
       "phone": "22222222",
       "proxyUsers": ["hadoop","bdi"],
-      "createTime": 1468391778,
-      "modifyTime": 1468391778
+      "createTime": 1468391778000,
+      "modifyTime": 1468391778000
     }
 
 请求说明：
@@ -44,7 +44,7 @@
 
 # 3.删除用户
 
->说明："系统管理员" 才有权限删除用户信息。
+>说明："系统管理员" 才有权限删除用户信息，必须保证 "项目/资源/数据源/工作流" 不为空才能删除。
 
     DELETE /users/:name
 
@@ -67,8 +67,8 @@
         "password": "xxxxxx",
         "phone": "13876544222",
         "proxyUsers": ["hadoop","bdi"],
-        "createTime": 1468391778, 
-        "modifyTime": 1468391778
+        "createTime": 1468391778000, 
+        "modifyTime": 1468391778000
       }
     ]
 
@@ -94,8 +94,8 @@
         "email": "bdi_user@baifendian.com",
         "phone": "22222222",
         "proxyUsers": ["hadoop","bdi"],
-        "createTime": 1468391778,
-        "modifyTime": 1468391778
+        "createTime": 1468391778000,
+        "modifyTime": 1468391778000
       },
       "sessionId": "the session id"
     }
