@@ -64,11 +64,11 @@
       }
     ]
 
-# 5.项目添加或修改一个用户
+# 5.项目添加一个用户
 
 >说明：只有 "项目 owner" 才有权限操作，项目添加用户时，指定该用户的权限，分修改、执行和查看 3 种权限配置。
 
-    PUT  /projects/:name/users/:user-name
+    POST  /projects/:name/users/:user-name
     Parameters: perm=0x02
   
     Response:
@@ -90,7 +90,19 @@
 
 >项目操作权限使用二进制位来表示，目前支持 `w/r/x` 3 种权限. 写权限：0x04, 读权限：0x02, 执行权限：0x01，权限可以同时是多个的，比如 0x05 表示同时具备写权限和执行权限。
  
-# 6.项目删除一个用户
+# 6.项目修改一个用户
+
+>说明：只有 "项目 owner" 才有权限操作。如果用户不在项目中，是不能修改的。
+
+    PUT  /projects/:name/users/:user-name
+    Parameters: perm=0x02
+  
+    Response:
+    Status: 200 OK
+
+请求和返回同上。
+
+# 7.项目删除一个用户
 
 >说明：只有 "项目 owner" 才有权限操作，删除一个用户，必须保证这个用户在项目中的不存在 owner，即不拥有 "资源/数据源/工作流"。
 
@@ -99,7 +111,7 @@
     Response:
     Status: 204 No Content
 
-# 7.查看项目下的所有用户
+# 8.查看项目下的所有用户
 
 >说明：只有 "项目 owner" 才有权限操作。
 
