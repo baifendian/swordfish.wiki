@@ -9,7 +9,7 @@
     Response:
     Status: 201 Created
     {
-      "name": "udf.jar",
+      "name": "udf.jar", # 注意资源名称的后缀需要和文件的后缀保持一致
       "desc": "udf 自定义函数 jar",
       "createTime": 1468391778000,
       "modifyTime": 1468391778000,
