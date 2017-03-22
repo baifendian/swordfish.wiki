@@ -11,7 +11,6 @@
       "name": "bdi_user",
       "email": "bdi_user@baifendian.com",
       "desc": "bdi 用户",
-      "password": "xxxxxx",
       "phone": "22222222",
       "proxyUsers": ["hadoop","bdi"],
       "createTime": 1468391778000,
@@ -64,7 +63,6 @@
       {
         "name": "bdi_user",
         "email": "bdi_user@baifendian.com",
-        "password": "xxxxxx",
         "phone": "13876544222",
         "proxyUsers": ["hadoop","bdi"],
         "createTime": 1468391778000, 
