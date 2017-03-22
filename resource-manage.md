@@ -3,14 +3,13 @@
 >说明：增加项目的资源信息，需对项目有 "修改权限或项目所有者" 才能调用。
 
     POST	/projects/:project-name/resources/:resource-name
-    Parameters: type={type}&desc={desc}&file={binary file data}
+    Parameters: desc={desc}&file={binary file data}
     内容上传的 Content-Type 使用：multipart/form-data
  
     Response:
     Status: 201 Created
     {
       "name": "udf.jar",
-      "type": "jar",
       "desc": "udf 自定义函数 jar",
       "createTime": 1468391778000,
       "modifyTime": 1468391778000,
@@ -23,7 +22,6 @@
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| type | enum | 是 | 资源类型 | 当前支持: zip, gz, jar |
 | desc | string | 否 | 资源描述 | 长度为 [0,256] |
 | file | binary | 是 | 文件信息 | 表单中类型使用 "file", 大小为 (0,256M] |
 
@@ -58,7 +56,6 @@
     [
       {
         "name": "udf.jar",
-        "type": "jar",
         "desc": "udf 自定义函数 jar",
         "createTime": 1468391778000,
         "modifyTime": 1468391778000,
@@ -78,7 +75,6 @@
     [
       {
         "name": "udf.jar",
-        "type": "jar",
         "desc": "udf自定义函数jar",
         "createTime": 1468391778000,
         "modifyTime": 1468391778000,
