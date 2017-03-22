@@ -54,11 +54,13 @@
 | proxyUser | string | 是 | 代理运行的用户 | 检查：查看该代理用户是否在提交用户配置的代理范围内 |
 | queue | string | 是 | 工作流运行的队列 |  |
 | data | jsonObject | 否 | 描述工作流的 json 结构 | |
-| file | binary | 否 | 压缩文件 | 里面存放工作流相关的定义文件 workflow.json 和资源文件 |
+| file | binary | 否 | 压缩文件 | 里面存放工作流相关的定义文件 workflow.json 和资源文件，**仅支持 zip 格式** |
 
 注意 data 和 file 必须有一个存在，不能两个同时存在。
 
 data 描述了工作流的内容，是采用 json 描述的，如果不希望通过该种方式传递，也可以传一个 file 文件，这个文件包含了工作流的描述，以及相关的资源信息。
+
+注意，上传文件只支持 zip，上传的文件会被命名为 ${name}.zip，这里 name 是工作流的名称。
 
 我们说一下 data/workflow.json 的描述:
   
