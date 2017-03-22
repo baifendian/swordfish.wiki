@@ -115,7 +115,7 @@
 
 # 6.代理用户密码修改
 
->说明：用户可以修改自己管理的代理账号的密码信息，在 hive 等需要账号访问的地方会使用到。
+>说明：(**暂未支持**)用户可以修改自己管理的代理账号的密码信息，在 hive 等需要账号访问的地方会使用到。
 
     POST/PUT  /users/:name/proxyUsers/:proxyUser
     Parameters: password={password}
