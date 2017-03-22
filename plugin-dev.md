@@ -41,3 +41,15 @@ BaseParam抽象类有2个方法
 ## AbstractProcessJob类
 为了简化插件的开发，提供了AbstractProcessJob抽象类，用于简化命令行类插件的开发，不用实现process()方法，实现
 abstract ProcessBuilder createProcessBuilder() 返回一个ProcessBuilder类即可，AbstractProcessJob封装了环境变量处理、代理用户切换执行等逻辑。
+具体插件开发时可以参考现有的插件
+
+## 插件部署
+将插件的jar包放入exec-server的lib目录下，然后修改conf目录下的配置文件plugin_jobs.xml,参考示例如下：
+
+    <pluginJobs>
+        <pluginJob>
+            <name>FILE_IMPORT_SQL</name>
+            <className>com.baifendian.swordfish.execserver.job.upload.UploadJob</className>
+            <isLongJob>false</isLongJob>
+        </pluginJob>
+    </pluginJobs>
