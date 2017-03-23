@@ -31,7 +31,18 @@
 | type | enum | 是 | 数据源类型 | 当前支持类型参看：[[数据源描述|datasource desc]] |
 | parameter | jsonObject | 是 | 数据源的详细连接地址 | |
 
-# 2.测试数据源的连接状态
+# 2.修改数据源
+
+>说明：项目有 "修改权限或项目所有者" 可以修改数据源。为方便使用，修改数据源时不支持修改数据源名，不支持修改数据源类型。
+
+    PATCH	/projects/:project-name/datasources/:datasource-name
+
+    Response:
+    Status: 200 OK
+
+请求和返回同上。
+
+# 3.测试数据源的连接状态
 
 >说明：测试某个数据源是否正常连接。
 
@@ -51,17 +62,6 @@
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | status | int | 是 | 连通状态 | 0 表示连通，否则表示不连通 |
 | message | string | 否 | 错误原因 | 当 status 不为 0 时，显示错误原因 |
-
-# 3.修改数据源
-
->说明：项目有 "修改权限或项目所有者" 可以修改数据源。为方便使用，修改数据源时不支持修改数据源名，不支持修改数据源类型。
-
-    PATCH	/projects/:project-name/datasources/:datasource-name
-
-    Response:
-    Status: 200 OK
-
-请求和返回同上。
 
 # 4.删除数据源
 
