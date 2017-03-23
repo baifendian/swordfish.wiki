@@ -4,13 +4,13 @@
 
 * mysql
 * oracle
-* sql-server
+* sqlServer
 * mongodb
 * hbase094x
 * hbase11x
 * ftp
 
-# 1.mysql/oracle/sql-server 的数据源结构
+# 1.mysql/oracle/sqlServer 的数据源结构
 
 >说明：这里主要描述了关系型数据库的连接参数。
 
