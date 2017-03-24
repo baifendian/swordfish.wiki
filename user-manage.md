@@ -80,7 +80,7 @@
 
 >说明：登陆才能认证。
 
-    POST  /login
+    POST/GET  /login
     Parameters: name={name}&email={email}&password={password}
 
     Response:
