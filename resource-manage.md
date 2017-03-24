@@ -9,13 +9,14 @@
     Response:
     Status: 201 Created
     {
-      "name": "udf", # 注意资源名称是不能带后缀的，系统保存文件的时候会自动加上后缀
+      "name": "casbah", # 注意资源名称是不能带后缀的，系统保存文件的时候会自动加上后缀
       "desc": "udf 自定义函数 jar",
       "createTime": 1468391778000,
       "modifyTime": 1468391778000,
       "projectName": "the name of project",
       "owner": "bdi_user",
-      "file": "/user/swordfish/xxx"
+      "suffix": "jar",
+      "originFilename": "casbah-alldep_2.10-2.8.1.jar"
     }
 
 请求参数：
@@ -62,7 +63,9 @@
         "createTime": 1468391778000,
         "modifyTime": 1468391778000,
         "projectName": "the name of project",
-        "owner": "bdi_user"
+        "owner": "bdi_user",
+        "suffix": "jar",
+        "originFilename": "casbah-alldep_2.10-2.8.1.jar"
       }
     ]
 
@@ -81,7 +84,9 @@
         "createTime": 1468391778000,
         "modifyTime": 1468391778000,
         "projectName": "the name of project",
-        "owner": "bdi_user"
+        "owner": "bdi_user",
+        "suffix": "jar",
+        "originFilename": "casbah-alldep_2.10-2.8.1.jar"
       }
     ]
 
