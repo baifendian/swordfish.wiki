@@ -24,7 +24,7 @@
             "name": "node1",
             "desc": "run mapreduce task",
             "type": "mr",
-            "parameter": {...},
+            "parameter": {...}
           }
         ],
         "datasources": [{
