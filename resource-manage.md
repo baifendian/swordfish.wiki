@@ -9,7 +9,7 @@
     Response:
     Status: 201 Created
     {
-      "name": "udf.jar", # 注意资源名称的后缀需要和文件的后缀保持一致
+      "name": "udf", # 注意资源名称是不能带后缀的，系统保存文件的时候会自动加上后缀
       "desc": "udf 自定义函数 jar",
       "createTime": 1468391778000,
       "modifyTime": 1468391778000,
