@@ -9,7 +9,7 @@
     Response:
     Status: 201 Created
     {
-      "name": "casbah", # 注意资源名称是不能带后缀的，系统保存文件的时候会自动加上后缀
+      "name": "casbah",
       "desc": "udf 自定义函数 jar",
       "createTime": 1468391778000,
       "modifyTime": 1468391778000,
@@ -26,7 +26,7 @@
 | desc | string | 否 | 资源描述 | 长度为 [0,256] |
 | file | binary | 是 | 文件信息 | 表单中类型使用 "file", 大小为 (0,256M] |
 
-注意：上传的资源，会被命名为 name，需要保证 name 和 file 文件有相同的后缀。
+注意：上传的资源，会被命名为 name + suffix。
 
 # 2.修改资源
 
