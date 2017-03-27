@@ -7,7 +7,6 @@
     POST     /executors
     Parameters: projectName={projectName}&workflowName={workflowName}&schedule={schedule}&nodeName={nodeName}&execType={execType}&notifyType={notifyType}&notifyMails={notifyMails}
 
-
     Response:
     Status: 200 OK
     {
@@ -72,7 +71,8 @@
           "proxyUser": "bdi",
           "queue": "myqueue",
           "status": 2,
-          "owner": "the owner of the workflow"
+          "owner": "the owner of the workflow",
+          "extends": {...}
         }
       ]
     }
@@ -114,6 +114,7 @@ executions 说明：
 | queue | string | 是 | 执行的队列 | |
 | status | int | 否 | 运行状态 | |
 | owner | string | 是 | 工作流的 owner | |
+| extends | jsonObject | 否 | 扩展信息 | 工作流上传的扩展信息 |
 
 # 4.查询具体某个任务的运行情况
 
@@ -137,7 +138,7 @@ executions 说明：
         "proxyUser": "bdi",
         "queue": "myqueue",
         "status": 2,
-        "owner": "the owner of the workflow"
+        "owner": "the owner of the workflow",
         "nodes": [
           {
             "name": "mapreduce-test1", 
@@ -146,10 +147,19 @@ executions 说明：
             "endTime": 1468391791000, 
             "duration": 13, 
             "status": 1, 
-            "logLinks": ["http://...", "http://..."]
+            "logLinks": ["http://...", "http://..."],
+            "extends": {...}
           },
           {...}
-        ]
+        ],
+        "edges": [
+          {
+            "start": "mapreduce-test1",
+            "end": "mapreduce-test2"
+          },
+          {...}
+        ],
+        "extends": {...}
       }
     ]
 
@@ -164,6 +174,14 @@ nodes 说明：
 | duration | int | 否 | 持续时间 | |
 | status | int | 否 | 节点运行状态 | |
 | logLinks | jsonArray\<string\> | 否 | 对应 hadoop/spark 的日志链接 | |
+| extends | jsonObject | 否 | 扩展信息 | 节点上传的扩展信息 |
+
+edges 说明：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| start | string | 是 | 边的起点，节点名称 |  |
+| end | string | 是 | 边的终点，节点名称 |  |
 
 # 5.查询日志信息
 
@@ -232,7 +250,7 @@ logContent 说明：
 > 说明：直接执行一个即席查询，对项目 "有执行权限的用户和项目所有者" 可以直接运行。并可以获取结果。
 
     POST     /adHoc
-    Parameters: stms={stms}&number={number}&proxyUser={proxyUser}&queue={queueName}&notifyType={notifyType}&notifyMails={notifyMails}
+    Parameters: stms={stms}&number={number}&proxyUser={proxyUser}&queue={queueName}&notifyType={notifyType}&notifyMails={notifyMails}&udfs={udfs}
 
     Response:
     Status: 200 OK
@@ -248,6 +266,7 @@ logContent 说明：
 | number | int | 否 | 查询结果数| 默认为：1000 |
 | proxyUser | string | 是 | 执行的代理用户 | |
 | queue | string | 是 | 执行的队列 | |
+| udfs | jsonArray | 否 | 用到的用户自定义函数 | 参考: [[任务描述| node desc]] 中涉及的 udfs |
 
 # 8.获取即席查询日志
 
