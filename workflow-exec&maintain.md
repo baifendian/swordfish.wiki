@@ -148,7 +148,7 @@ executions 说明：
             "duration": 13, 
             "status": 1, 
             "logLinks": ["http://...", "http://..."],
-            "extends": {...}
+            "extras": {...}
           },
           {...}
         ],
@@ -159,7 +159,7 @@ executions 说明：
           },
           {...}
         ],
-        "extends": {...}
+        "extras": {...}
       }
     ]
 
