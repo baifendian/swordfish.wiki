@@ -25,7 +25,7 @@
             "desc": "run mapreduce task",
             "type": "mr",
             "parameter": {...},
-            "extends": {...}
+            "extras": {...}
           }
         ],
         "userDefParams": [{
@@ -33,7 +33,7 @@
             "value": "$[yyyy]"
           }
         ],
-        "extends": {...}
+        "extras": {...}
       },
       "proxyUser": "bdi",
       "queue": "myqueue",
@@ -64,7 +64,7 @@ data 描述了工作流的内容，是采用 json 描述的，如果不希望通
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | nodes | jsonArray | 是 | 工作流中的所有节点信息 | 为 json 数组，其中每项 node 的配置见：[[任务描述|node desc]] |
 | userDefParams | jsonArray | 否 | 自定义参数配置 | 为 json 数组，关于自定义参数相关内容，详见：[[参数说明|parameter desc]] |
-| extends | jsonObject | 否 | 工作流扩展信息 | 为 json 对象，实际运行不会解析该参数 |
+| extras | jsonObject | 否 | 工作流扩展信息 | 为 json 对象，实际运行不会解析该参数 |
 
 nodes 中每个结点参数描述如下：
 
@@ -75,7 +75,7 @@ nodes 中每个结点参数描述如下：
 | type | enum | 是 | 节点类型 | 节点类型参考：[[任务描述|node desc]] |
 | parameter | jsonObject | 是 | 参数配置 | json 的参数形式，不同任务类型的值不一样 jsonObject, 见：[[任务描述|node desc]] |
 | dep | jsonArray | 否 | 依赖节点 | 当前节点所依赖的前置节点名列表 |
-| extends | jsonObject | 否 | 结点扩展信息 | 为 json 对象，实际运行不会解析该参数 |
+| extras | jsonObject | 否 | 结点扩展信息 | 为 json 对象，实际运行不会解析该参数 |
 
 # 2.修改工作流
 
