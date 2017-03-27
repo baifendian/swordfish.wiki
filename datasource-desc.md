@@ -62,7 +62,17 @@
 
 >说明：这里主要描述了 hbase 的连接参数，为 hbase 的连接参数，当前支持版本是 1.1+。
 
-**待定**
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| zkQuorum | string | 是 | HBase的zookeeper地址 | `` |
+| zkZnodeParent | string | 否 | zk根路径 | /hbase |
+
+示例：
+
+    {
+      "zkQuorum": "zk-host1,zk-host2,zk-host3",
+      "zkZnodeParent": "/hbase"
+    }
 
 # 4.ftp 的数据源结构
 
