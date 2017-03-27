@@ -5,8 +5,7 @@
 * mysql
 * oracle
 * mongodb
-* hbase094x
-* hbase11x
+* hbase
 * ftp
 
 # 1.mysql/oracle 的数据源结构
