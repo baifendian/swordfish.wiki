@@ -72,7 +72,7 @@
           "queue": "myqueue",
           "status": 2,
           "owner": "the owner of the workflow",
-          "extends": {...}
+          "extras": {...}
         }
       ]
     }
@@ -114,7 +114,7 @@ executions 说明：
 | queue | string | 是 | 执行的队列 | |
 | status | int | 否 | 运行状态 | |
 | owner | string | 是 | 工作流的 owner | |
-| extends | jsonObject | 否 | 扩展信息 | 工作流上传的扩展信息 |
+| extras | jsonObject | 否 | 扩展信息 | 工作流上传的扩展信息 |
 
 # 4.查询具体某个任务的运行情况
 
@@ -174,7 +174,7 @@ nodes 说明：
 | duration | int | 否 | 持续时间 | |
 | status | int | 否 | 节点运行状态 | |
 | logLinks | jsonArray\<string\> | 否 | 对应 hadoop/spark 的日志链接 | |
-| extends | jsonObject | 否 | 扩展信息 | 节点上传的扩展信息 |
+| extras | jsonObject | 否 | 扩展信息 | 节点上传的扩展信息 |
 
 edges 说明：
 
