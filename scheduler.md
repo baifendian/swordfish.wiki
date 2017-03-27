@@ -57,7 +57,7 @@ schedule 参数说明：
 
 >说明：对该工作流所属项目 "有执行权限的用户和项目所有者" 可以修改调度配置。
  
-    PUT    /projects/:project-name/workflows/:workflow-name/schedules
+    PATCH    /projects/:project-name/workflows/:workflow-name/schedules
  
     Response:
     Status: 200 OK
