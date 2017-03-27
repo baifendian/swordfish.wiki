@@ -4,13 +4,12 @@
 
 * mysql
 * oracle
-* sqlServer
 * mongodb
 * hbase094x
 * hbase11x
 * ftp
 
-# 1.mysql/oracle/sqlServer 的数据源结构
+# 1.mysql/oracle 的数据源结构
 
 >说明：这里主要描述了关系型数据库的连接参数。
 
@@ -60,19 +59,13 @@
       "database": "test"
     }
 
-# 3.hbase094x 的数据源结构
+# 3.hbase 的数据源结构
 
->说明：这里主要描述了 hbase 的连接参数，为 hbase 0.94x 版本的连接参数。
-
-**待定**
-
-# 4.hbase11x 的数据源结构
-
->说明：这里主要描述了 hbase 的连接参数，为 hbase 1.1x 版本的连接参数。
+>说明：这里主要描述了 hbase 的连接参数，为 hbase 的连接参数，当前支持版本是 1.1+。
 
 **待定**
 
-# 5.ftp 的数据源结构
+# 4.ftp 的数据源结构
 
 >说明：这里主要描述了 ftp 的连接参数。
 
