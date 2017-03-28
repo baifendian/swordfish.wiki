@@ -39,7 +39,37 @@
 
 请求和返回同上。
 
-# 3.删除资源
+# 3.资源拷贝
+
+>说明：拷贝某资源信息到另外一个资源。
+
+    POST	/projects/:project-name/resource-copy
+
+    Parameters: srcResName={srcResName}&destResName={destResName}&desc={desc}
+    内容上传的 Content-Type 使用：multipart/form-data
+ 
+    Response:
+    Status: 201 Created
+    {
+      "name": "casbah",
+      "desc": "udf 自定义函数 jar",
+      "createTime": 1468391778000,
+      "modifyTime": 1468391778000,
+      "projectName": "the name of project",
+      "owner": "bdi_user",
+      "suffix": "jar",
+      "originFilename": "casbah-alldep_2.10-2.8.1.jar"
+    }
+
+请求参数：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| srcResName | string | 是 | 原资源名称 | |
+| destResName | string | 是 | 目标资源描述 | |
+| desc | string | 否 | 资源描述 | 长度为 [0,256] |
+
+# 4.删除资源
 
 >说明：项目有 "修改权限或项目所有者" 能够调用，同时会删除服务器上保存的资源文件。
 
@@ -48,7 +78,7 @@
     Response:
     Status: 204 No Content
 
-# 4.查看所有资源
+# 5.查看所有资源
 
 >说明：项目有 "查看权限或项目所有者" 能够查看资源，这里是所有资源。
 
@@ -69,7 +99,7 @@
       }
     ]
 
-# 5.查看具体某个资源
+# 6.查看具体某个资源
 
 >说明：项目有 "查看权限或项目所有者" 能够查看资源。
 
@@ -90,7 +120,7 @@
       }
     ]
 
-# 6.下载资源
+# 7.下载资源
 
 >说明：项目有 "查看权限或项目所有者" 能够下载资源。
 
