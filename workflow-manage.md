@@ -93,11 +93,18 @@ nodes 中每个结点参数描述如下：
 
 >说明：对应项目 "有修改权限的用户和项目所有者" 能够修改工作流。
 
-    PUT  /projects/:project-name/workflows/:queue-name
-    内容上传的 Content-Type 使用：multipart/form-data
+    PUT  /projects/:project-name/workflows-conf
+    Parameters: queue={queue}&proxyUser={proxyUser}
 
     Response:
     Status: 200 OK
+
+请求参数：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| proxyUser | string | 否 | 代理运行的用户 | 检查：查看该代理用户是否在提交用户配置的代理范围内 |
+| queue | string | 否 | 工作流运行的队列 |  |
 
 # 4.删除工作流
 
