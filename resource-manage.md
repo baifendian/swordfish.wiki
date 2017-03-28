@@ -33,11 +33,18 @@
 >说明：修改项目的资源信息，需对项目有 "修改权限或项目所有者" 才能调用。资源类型不能修改。
 
     PATCH	/projects/:project-name/resources/:resource-name
- 
+    Parameters: create={create-if-not-exist}&......
+
     Response:
     Status: 200 OK
 
-请求和返回同上。
+请求参数同上，但是多了额外的 create 参数，说明如下：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| create | bool | 否 | 如果资源不存在，是否创建 | 默认为 false |
+
+返回同上。
 
 # 3.资源拷贝
 
