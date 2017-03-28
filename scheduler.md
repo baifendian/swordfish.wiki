@@ -58,11 +58,18 @@ schedule 参数说明：
 >说明：对该工作流所属项目 "有执行权限的用户和项目所有者" 可以修改调度配置。
  
     PATCH    /projects/:project-name/workflows/:workflow-name/schedules
- 
+    Parameters: create={create-if-not-exist}&......
+
     Response:
     Status: 200 OK
 
-请求和返回同上。
+请求参数同上，但是多了额外的 create 参数，说明如下：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| create | bool | 否 | 如果工作流不存在，是否创建 | 默认为 false |
+
+返回同上。
 
 # 3.查询调度配置
 
