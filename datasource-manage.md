@@ -12,11 +12,11 @@
       "type": "mysql",
       "desc": "bdi 数据库",
       "parameter": {
-        "address":"jdbc:mysql://172.18.1.22:3306",
-        "database":"test",
-        "user":"root",
-        "password":"123456"
-      }, 
+          "address":"jdbc:mysql://172.18.1.22:3306",
+          "database":"test",
+          "user":"root",
+          "password":"123456"
+        }, 
       "createTime": 1468391778000,
       "modifyTime": 1468391778000,
       "projectName":"bdi",
@@ -90,11 +90,11 @@
           "database":"test",
           "user":"root",
           "password":"123456"
-      }, 
-      "createTime": 1468391778000,
-      "modifyTime": 1468391778000,
-      "projectName":"bdi",
-      "owner": "bdi_user"
+        }, 
+        "createTime": 1468391778000,
+        "modifyTime": 1468391778000,
+        "projectName":"bdi",
+        "owner": "bdi_user"
       }
     ]
 
@@ -116,10 +116,10 @@
           "database":"test",
           "user":"root",
           "password":"123456"
-      }, 
-      "createTime": 1468391778000,
-      "modifyTime": 1468391778000,
-      "projectName":"bdi",
-      "owner": "bdi_user"
+        }, 
+        "createTime": 1468391778000,
+        "modifyTime": 1468391778000,
+        "projectName":"bdi",
+        "owner": "bdi_user"
       }
     ]
