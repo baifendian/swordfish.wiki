@@ -25,6 +25,7 @@
             "desc": "run mapreduce task",
             "type": "mr",
             "parameter": {...},
+            "dep": ["nodex", "nodey"],
             "extras": {...}
           }
         ],
