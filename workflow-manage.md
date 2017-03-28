@@ -84,11 +84,18 @@ nodes 中每个结点参数描述如下：
 
     PATCH  /projects/:project-name/workflows/:workflow-name
     内容上传的 Content-Type 使用：multipart/form-data
-  
+    Parameters: create={create-if-not-exist}&......
+
     Response:
     Status: 200 OK
 
-请求和返回同上。
+请求参数同上，但是多了额外的 create 参数，说明如下：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| create | bool | 否 | 如果工作流不存在，是否创建 | 默认为 false |
+
+返回同上。
 
 # 3.修改项目的全局配置信息
 
