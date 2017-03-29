@@ -35,7 +35,9 @@
     Response:
     Status: 205 Reset Content
 
-请求和返回同上。
+请求说明：所有参数都是可选的。
+
+返回同上。
 
 # 3.删除项目
 
