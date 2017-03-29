@@ -93,6 +93,8 @@
 
 另外，我们定义获取 "+/-周期" 的方法：
 
+>注意：下面的 `yyyyMMdd`, `HHmmss` 都可以随意扩展，比如可以替换为 `yyyyMMddHHmmss`, `yyyy-MM-dd/HHmmss` 等等。
+
 * 后 N 年：`$[add_months(yyyyMMdd,12*N)]`
 * 前 N 年：`$[add_months(yyyyMMdd,-12*N)]`
 * 后 N 月：`$[add_months(yyyyMMdd,N)]`
@@ -116,7 +118,7 @@
 例如，自定义参数配置如下：
 
     thishour=$[yyyy-MM-dd/HH:mm:ss]
-    lasthour =$[yyyy-MM-dd/HH:mm:ss-1/24]
+    lasthour=$[yyyy-MM-dd/HH:mm:ss-1/24]
 
 `2017.03.08` 当天，工作流生成 24 个实例：
 
