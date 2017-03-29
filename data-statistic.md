@@ -4,7 +4,7 @@
 
 >说明：统计某时间段的所有工作流的状态信息, 所属项目 "有执行权限的用户和项目所有者可以查询"，这里按天进行了汇总。注意时间段不能超过 30 天。
 
-    GET  /executors/stats
+    GET  /statistic/stats
     Parameters: startTime={startTime}&endTime={endTime}
 
     Response:
@@ -55,3 +55,77 @@ info 结构说明：
 | running | int | 是 | 正在运行的任务数 | |
 | success | int | 是 | 成功的任务数 | |
 | failed | int | 是 | 失败的任务数 | |
+
+# 2.工作流耗时排行
+
+>说明：统计某天的工作流耗时排行信息, 所属项目 "有执行权限的用户和项目所有者可以查询"。
+
+    GET  /statistic/consumes
+    Parameters: projectName={projectName}&date={date}&num={num}
+
+    Response:
+    Status: 200 OK
+    [
+      {
+        "projectName": "project name",
+        "workflowName": "workflow name",
+        "owner": "owner of the workflow",
+        "startTime": 1468392778000,
+        "endTime": 1468392778000,
+        "consume": 1000 # mill seconds
+      }
+    ]
+
+参数说明：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| projectName | string | 是 | 项目名称 |  |
+| date | long | 是 | 查询的日期 |  |
+| num | int | 否 | 返回的结果数 | 默认为 10，最大为 100 |
+
+返回说明：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| projectName | string | 是 | 项目名称 |  |
+| workflowName | string | 是 | 工作流名称 |  |
+| owner | int | 是 | 工作流责任人|  |
+| startTime | long | 是 | 开始运行时间 |  |
+| endTime | long | 否 | 结束运行时间 |  |
+| consume | int | 是 | 当前的耗费时间，单位 "秒" | 3201 |
+
+# 3.工作流出错排行
+
+>说明：统计某天的工作流出错排行信息, 所属项目 "有执行权限的用户和项目所有者可以查询"。
+
+    GET  /statistic/errors
+    Parameters: projectName={projectName}&date={date}&num={num}
+
+    Response:
+    Status: 200 OK
+    [
+      {
+        "projectName": "project name",
+        "workflowName": "workflow name",
+        "owner": "owner of the workflow",
+        "times": 20
+      }
+    ]
+
+参数说明：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| projectName | string | 是 | 项目名称 |  |
+| date | long | 是 | 查询的日期 |  |
+| num | int | 否 | 返回的结果数 | 默认为 10，最大为 100 |
+
+返回说明：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| projectName | string | 是 | 项目名称 |  |
+| workflowName | string | 是 | 工作流名称 |  |
+| owner | int | 是 | 工作流责任人|  |
+| times | int | 是 | 出错的次数 |  |
