@@ -2,7 +2,7 @@
 
 # 1.增加调度配置
 
->说明：对该工作流所属项目 "有执行权限的用户和项目所有者" 可以配置调度信息。
+>说明：对该工作流所属项目 "有执行权限的用户和项目所有者" 可以配置调度信息。调度配置如果已经存在，则增加失败。
 
     POST    /projects/:project-name/workflows/:workflow-name/schedules
     Parameters: schedule={schedule}&notifyType={notifyType}&maxTryTimes={maxTryTimes}&failurePolicy={failurePolicy}&depWorkflows={depWorkflows}&depPolicy={depPolicy}&timeout={timeout}
@@ -53,25 +53,31 @@ schedule 参数说明：
 
 注意：**如果依赖的工作流不存在或被删除，不需要检测该前置条件**。
 
-# 2.修改调度配置
+# 2.修改并添加调度配置
 
->说明：对该工作流所属项目 "有执行权限的用户和项目所有者" 可以修改调度配置。
+>说明：对该工作流所属项目 "有执行权限的用户和项目所有者" 可以修改调度配置。调度配置如果不存在，则增加。
  
-    PATCH    /projects/:project-name/workflows/:workflow-name/schedules
-    Parameters: create={create-if-not-exist}&......
+    PUT    /projects/:project-name/workflows/:workflow-name/schedules
 
     Response:
     Status: 200 OK
 
-请求参数同上，但是多了额外的 create 参数，说明如下：
-
-| 参数 | 类型 | 是否必选 | 描述 | 说明 |
-| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| create | bool | 否 | 如果调度不存在，是否创建 | 默认为 false |
-
 返回同上。
 
-# 3.查询调度配置
+# 3.修改调度配置
+
+>说明：对该工作流所属项目 "有执行权限的用户和项目所有者" 可以修改调度配置。调度配置如果不存在，则修改失败。
+ 
+    PATCH    /projects/:project-name/workflows/:workflow-name/schedules
+
+    Response:
+    Status: 200 OK
+
+请求说明：所有参数都是可选的。
+
+请求和返回同上。
+
+# 4.查询调度配置
 
 >说明：对该工作流所属项目 "有查看权限的用户和项目所有者" 可以查看调度配置信息。
 
@@ -102,7 +108,7 @@ schedule 参数说明：
       }
     ]
     
-# 4.调度上线/下线
+# 5.调度上线/下线
 
 >说明：对该工作流所属项目 "有执行权限的用户和项目所有者" 可将工作流调度上线/下线，注意需配置了调度信息才能上线。工作流的调度默认是下线状态的。
 
