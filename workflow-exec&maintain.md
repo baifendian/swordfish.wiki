@@ -150,6 +150,7 @@ executions 说明：
             "duration": 13, 
             "status": 1, 
             "logLinks": ["http://...", "http://..."],
+            "jobId": "mr_12345",
             "extras": {...}
           },
           {...}
@@ -176,6 +177,7 @@ nodes 说明：
 | duration | int | 否 | 持续时间 | |
 | status | int | 否 | 节点运行状态 | |
 | logLinks | jsonArray\<string\> | 否 | 对应 hadoop/spark 的日志链接 | |
+| jobId | string | 否 | 日志 id | 用于查询日志 |
 | extras | jsonObject | 否 | 扩展信息 | 节点上传的扩展信息 |
 
 edges 说明：
@@ -189,7 +191,7 @@ edges 说明：
 
 >说明：查询节点的运行日志，所属项目 "有执行权限的用户和项目所有者可以查询"。
 
-    GET /executors/:execId/nodes/:nodeName/logs
+    GET /executors/:jobId/logs
     Parameters: from={from}&size={size}
 
     Response:
