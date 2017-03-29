@@ -28,7 +28,18 @@
 
 注意：上传的资源，会被命名为 name + suffix。
 
-# 2.修改资源
+# 2.修改并创建资源
+
+>说明：修改项目的资源信息，需对项目有 "修改权限或项目所有者" 才能调用。如果资源不存在，会创建。
+
+    PUT	/projects/:project-name/resources/:resource-name
+
+    Response:
+    Status: 200 OK
+
+请求和返回同上。
+
+# 3.修改资源
 
 >说明：修改项目的资源信息，需对项目有 "修改权限或项目所有者" 才能调用。如果资源不存在，则修改失败。
 
@@ -37,14 +48,9 @@
     Response:
     Status: 200 OK
 
-# 3.修改并创建资源
+请求说明：所有参数都是可选的。
 
->说明：修改项目的资源信息，需对项目有 "修改权限或项目所有者" 才能调用。如果资源不存在，会创建。
-
-    PUT	/projects/:project-name/resources/:resource-name
-
-    Response:
-    Status: 200 OK
+请求和返回同上。
 
 # 4.资源拷贝
 
