@@ -73,7 +73,7 @@ nodes 中每个结点参数描述如下：
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | name | string | 是 | 节点名称 | |
 | desc | string | 否 | 节点描述 | |
-| type | enum | 是 | 节点类型 | 节点类型参考：[[任务描述|node desc]] |
+| type | string | 是 | 节点类型 | 节点类型参考：[[任务描述|node desc]] |
 | parameter | jsonObject | 是 | 参数配置 | json 的参数形式，不同任务类型的值不一样 jsonObject, 见：[[任务描述|node desc]] |
 | dep | jsonArray | 否 | 依赖节点 | 当前节点所依赖的前置节点名列表 |
 | extras | jsonObject | 否 | 结点扩展信息 | 为 json 对象，实际运行不会解析该参数 |
