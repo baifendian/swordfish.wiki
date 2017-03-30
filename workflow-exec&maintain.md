@@ -221,7 +221,7 @@ logContent 说明：
 > 说明：直接执行一个即席查询，对项目 "有执行权限的用户和项目所有者" 可以直接运行。并可以获取结果。
 
     POST     /adHoc
-    Parameters: stms={stms}&number={number}&proxyUser={proxyUser}&queue={queueName}&notifyType={notifyType}&notifyMails={notifyMails}&udfs={udfs}
+    Parameters: stms={stms}&limit={limit}&proxyUser={proxyUser}&queue={queueName}&notifyType={notifyType}&notifyMails={notifyMails}&udfs={udfs}
 
     Response:
     Status: 200 OK
@@ -234,7 +234,7 @@ logContent 说明：
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | stms | string | 是 | 具体的执行语句，多个语句之间以 `;` 分隔 | |
-| number | int | 否 | 查询结果数| 默认为：1000 |
+| limit | int | 否 | 查询结果数| 默认为：1000, 最多 5000 |
 | proxyUser | string | 是 | 执行的代理用户 | |
 | queue | string | 是 | 执行的队列 | |
 | udfs | jsonArray | 否 | 用到的用户自定义函数 | 参考: [[任务描述| node desc]] 中涉及的 udfs |
