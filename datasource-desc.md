@@ -78,4 +78,18 @@
 
 >说明：这里主要描述了 ftp 的连接参数。
 
-**待定**
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| host | string | 是 | ftp地址 | 127.0.0.1 |
+| port | int | 否 | 端口号 | 21 |
+| user | string | 否 | 用户名 | ftpuser |
+| password | string | 否 | 密码 | ftppassword |
+
+示例：
+
+    {
+      "host": "127.0.0.1",
+      "port":21,
+      "user":"ftpuser",
+      "password":"ftppassword"
+    }
