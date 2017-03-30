@@ -66,12 +66,14 @@
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | zkQuorum | string | 是 | HBase的zookeeper地址 | `` |
 | zkZnodeParent | string | 否 | zk根路径 | /hbase |
+| zkPort | string | 否 | zk端口 | 2181 |
 
 示例：
 
     {
       "zkQuorum": "zk-host1,zk-host2,zk-host3",
-      "zkZnodeParent": "/hbase"
+      "zkZnodeParent": "/hbase",
+      "zkPort":2181
     }
 
 # 4.ftp 的数据源结构
