@@ -77,7 +77,18 @@ schedule 参数说明：
 
 请求和返回同上。
 
-# 4.查询调度配置
+# 4.调度上线/下线
+
+>说明：对该工作流所属项目 "有执行权限的用户和项目所有者" 可将工作流调度上线/下线，注意需配置了调度信息才能上线。工作流的调度默认是下线状态的。
+
+    POST    /projects/:project-name/workflows/:workflow-name/schedules/online?
+    POST    /projects/:project-name/workflows/:workflow-name/schedules/offline?
+
+    Response:
+    Status: 200 OK
+
+
+# 5.查询调度配置
 
 >说明：对该工作流所属项目 "有查看权限的用户和项目所有者" 可以查看调度配置信息。
 
@@ -104,16 +115,9 @@ schedule 参数说明：
         "timeout": 3600,
         "createTime": 1468391778000,
         "modifyTime": 1468391778000,
-        "owner": "bdi_user"
+        "owner": "bdi_user",
+        "status": 0 // 0 means offline, 1 means online
       }
     ]
-    
-# 5.调度上线/下线
 
->说明：对该工作流所属项目 "有执行权限的用户和项目所有者" 可将工作流调度上线/下线，注意需配置了调度信息才能上线。工作流的调度默认是下线状态的。
-
-    POST    /projects/:project-name/workflows/:workflow-name/schedules/online?
-    POST    /projects/:project-name/workflows/:workflow-name/schedules/offline?
-
-    Response:
-    Status: 200 OK
+注意：返回的 `status`，0 表示下线状态，1 表示上线状态。
