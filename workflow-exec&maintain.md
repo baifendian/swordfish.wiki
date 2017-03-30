@@ -106,7 +106,7 @@ executions 说明：
 | execId | int | 是 | 执行的 id |  |
 | projectName | string | 是 | 项目名称 | |
 | workflowName | string | 是 | 工作流名称 | |
-| execType | enum | 是 | 执行类型 | |
+| execType | string | 是 | 执行类型 | |
 | submitTime | long | 是 | 提交的起始时间 | |
 | startTime | long | 是 | 执行的起始时间 | |
 | endTime | long | 否 | 执行的结束时间 | |
@@ -171,7 +171,7 @@ nodes 说明：
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | name | string | 是 | 节点名称 |  |
-| jobType | enum | 是 | 节点的 job 类型 | 参见: [[任务描述| node desc]]  |
+| jobType | string | 是 | 节点的 job 类型 | 参见: [[任务描述| node desc]]  |
 | startTime | long | 否 | 起始时间 |  |
 | endTime | long | 否 | 结束时间 |  |
 | duration | int | 否 | 持续时间 | |
