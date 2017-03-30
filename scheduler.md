@@ -116,8 +116,8 @@ schedule 参数说明：
         "createTime": 1468391778000,
         "modifyTime": 1468391778000,
         "owner": "bdi_user",
-        "status": 0 // 0 means offline, 1 means online
+        "schedule_status": 0 // 0 means offline, 1 means online
       }
     ]
 
-注意：返回的 `status`，0 表示下线状态，1 表示上线状态。
+注意：返回的 `schedule_status`，0 表示下线状态，1 表示上线状态。
