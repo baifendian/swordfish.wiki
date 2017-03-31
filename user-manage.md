@@ -32,7 +32,7 @@
 >说明："系统管理员和用户自己" 有权限修改用户信息，另外用户自己无权限修改 proxyUsers 信息, 注意修改是部分修改，传什么修改什么。
 
     PATCH	 /users/:name
-    Parameters: email={email}&desc={desc}&password={password}&phone={phone}
+    Parameters: email={email}&desc={desc}&password={password}&phone={phone}&proxyUsers={proxyUsers}
 
     Response:
     Status: 200 OK
