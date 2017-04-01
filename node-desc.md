@@ -122,7 +122,7 @@ udfs 描述：
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | func | string | 是 | 函数名称 | |
 | className | string | 是 | 类名称 | |
-| libJar | jsonObject | 是 | 依赖的 jar 包 | 结构和上面的 `mainJar` 一致 |
+| libJars | jsonArray | 是 | 依赖的 jar 包 | 结构和上面的 `mainJar` 一致 |
 
 示例如下：
 
@@ -131,10 +131,10 @@ udfs 描述：
       "udfs": [{
           "func": "upper",
           "className": "com.baifendian.example.UpperUtils",
-          "libJar": {
+          "libJars": [{
             "scope": "project",
             "res": "upper-0.1.jar"
-          }
+          }]
         }]
     }
 
