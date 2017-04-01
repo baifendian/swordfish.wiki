@@ -57,9 +57,9 @@
 
 # 4.测试数据源的连接状态
 
->说明：测试某个数据源是否正常连接。
+>说明：测试某个数据源是否正常连接。注意，这里没有项目信息。
 
-    GET	/projects/:project-name/datasources/test
+    GET	/datasources/test
     Parameters: type={type}&parameter={parameter}
 
     Response:
