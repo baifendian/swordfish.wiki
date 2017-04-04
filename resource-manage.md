@@ -57,9 +57,7 @@
 >说明：拷贝某资源信息到另外一个资源。需对项目有 "修改权限或项目所有者" 才能调用。
 
     POST	/projects/:project-name/resource-copy
-
     Parameters: srcResName={srcResName}&destResName={destResName}&desc={desc}
-    内容上传的 Content-Type 使用：multipart/form-data
  
     Response:
     Status: 201 Created
