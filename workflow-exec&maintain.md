@@ -5,7 +5,7 @@
 >说明：手工执行一个工作流包括 "直接运行、补数据" 两种情况，对项目 "有执行权限的用户和项目所有者" 可以发起工作流的调度。这个工作流必须是配置过的。
 
     POST     /executors
-    Parameters: projectName={projectName}&workflowName={workflowName}&schedule={schedule}&nodeName={nodeName}&execType={execType}&notifyType={notifyType}&notifyMails={notifyMails}
+    Parameters: projectName={projectName}&workflowName={workflowName}&schedule={schedule}&nodeName={nodeName}&execType={execType}&notifyType={notifyType}&notifyMails={notifyMails}&timeout
 
     Response:
     Status: 200 OK
@@ -24,6 +24,7 @@
 | nodeDep | enum | 否 | 节点依赖类型 | `NODE_ONLY`-仅节点，`NODE_POST`-节点及后续，`NODE_PRE`-节点及前续 |
 | notifyType | enum | 否 | 报警类型 | |
 | notifyMails | jsonArray | 否 | 报警邮箱列表 | |
+| timeout | int | 否 | 超时时间 | 单位: 秒, 默认为: 1800 |
 
 返回说明：
 
@@ -221,7 +222,7 @@ logContent 说明：
 > 说明：直接执行一个即席查询，对项目 "有执行权限的用户和项目所有者" 可以直接运行。并可以获取结果。
 
     POST     /projects/:project-name/adHoc
-    Parameters: stms={stms}&limit={limit}&proxyUser={proxyUser}&queue={queueName}&notifyType={notifyType}&notifyMails={notifyMails}&udfs={udfs}
+    Parameters: stms={stms}&limit={limit}&proxyUser={proxyUser}&queue={queueName}&notifyType={notifyType}&notifyMails={notifyMails}&udfs={udfs}&timeout={timeout}
 
     Response:
     Status: 200 OK
@@ -238,6 +239,7 @@ logContent 说明：
 | proxyUser | string | 是 | 执行的代理用户 | |
 | queue | string | 是 | 执行的队列 | |
 | udfs | jsonArray | 否 | 用到的用户自定义函数 | 参考: [[任务描述| node desc]] 中涉及的 udfs |
+| timeout | int | 否 | 超时时间 | 单位: 秒, 默认为: 1800 |
 
 # 7.获取即席查询日志
 
