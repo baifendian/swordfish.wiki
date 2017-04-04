@@ -38,7 +38,7 @@
 
     POST     /executors/direct?
     Content-Type 使用：multipart/form-data
-    Parameters: projectName={projectName}&workflowName={workflowName}&proxyUser={proxyUser}&queue={queueName}&data={data}&file={zipfile}&notifyType={notifyType}&notifyMails={notifyMails}
+    Parameters: projectName={projectName}&workflowName={workflowName}&proxyUser={proxyUser}&queue={queueName}&data={data}&file={zipfile}&notifyType={notifyType}&notifyMails={notifyMails}&timeout={timeout}
 
     Response:
     Status: 200 OK
@@ -46,7 +46,7 @@
       "execId": 1379
     }
 
-**注意，data 和 file 必须至少存在一个，都存在则会 file 有效**
+**注意，data 和 file 必须至少存在一个，都存在则会 file 有效; timeout 有效值为 (0, 43200]**
 
 # 3.查询任务运行情况
 
@@ -90,7 +90,7 @@
 | workflowName | string | 否 | 工作流名称 | |
 | status | jsonArray\<int\> | 否 | 默认全部查询 |
 | from | int | 否 | 起始记录行 | 默认为 0 |
-| size | int | 否 | 请求记录数 | 默认为 100 |
+| size | int | 否 | 请求记录数 | 默认为 100, 有效值 (0,1000] |
 
 返回说明：
 
@@ -235,11 +235,11 @@ logContent 说明：
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | stms | string | 是 | 具体的执行语句，多个语句之间以 `;` 分隔 | |
-| limit | int | 否 | 查询结果数| 默认为：1000, 最多 5000 |
+| limit | int | 否 | 查询结果数| 默认为：1000, 有效值 (0,5000] |
 | proxyUser | string | 是 | 执行的代理用户 | |
 | queue | string | 是 | 执行的队列 | |
 | udfs | jsonArray | 否 | 用到的用户自定义函数 | 参考: [[任务描述| node desc]] 中涉及的 udfs |
-| timeout | int | 否 | 超时时间 | 单位: 秒, 默认为: 1800 |
+| timeout | int | 否 | 超时时间 | 单位: 秒, 默认为: 1800, 有效值 (0, 14400] |
 
 # 7.获取即席查询日志
 
@@ -262,8 +262,8 @@ logContent 说明：
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | index | int | 是 | sql 的序号 | |
-| from | int | 是 | 起始记录行（注意：不是页行）| |
-| size | int | 否 | 请求多少个日志 | 默认是：100, 最多 1000 |
+| from | int | 否 | 起始记录行（注意：不是页行）| 默认 0, 有效值 (0, max-int] |
+| size | int | 否 | 请求多少个日志 | 默认是：100, 有效值 (0,1000] |
 
 返回说明：
 
