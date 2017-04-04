@@ -5,7 +5,7 @@
 >说明：统计某时间段的所有工作流的状态信息, 所属项目 "有执行权限的用户和项目所有者可以查询"，这里按天进行了汇总。注意时间段不能超过 30 天。
 
     GET  /statistic/stats
-    Parameters: startTime={startTime}&endTime={endTime}
+    Parameters: projectName={projectName}&startTime={startTime}&endTime={endTime}
 
     Response:
     Status: 200 OK
@@ -36,6 +36,7 @@
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| projectName | string | 是 | 项目名称 |  |
 | startTime | long | 否 | 起始时间，毫秒时间戳 |  |
 | endTime | long | 否 | 结束时间，毫秒时间戳 |  |
 
