@@ -5,7 +5,7 @@
 >说明：对该工作流所属项目 "有执行权限的用户和项目所有者" 可以配置调度信息。调度配置如果已经存在，则增加失败。
 
     POST    /projects/:project-name/workflows/:workflow-name/schedules
-    Parameters: schedule={schedule}&notifyType={notifyType}&maxTryTimes={maxTryTimes}&failurePolicy={failurePolicy}&depWorkflows={depWorkflows}&depPolicy={depPolicy}&timeout={timeout}
+    Parameters: schedule={schedule}&notifyType={notifyType}&notifyMails={notifyMails}&maxTryTimes={maxTryTimes}&failurePolicy={failurePolicy}&depWorkflows={depWorkflows}&depPolicy={depPolicy}&timeout={timeout}
       
     Response:
     Status: 201 Created
