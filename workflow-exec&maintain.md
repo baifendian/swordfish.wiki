@@ -211,7 +211,7 @@ logContent 说明：
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | total | int | 是 | 总的日志数，行数 |  |
 | length | int | 是 | 日志长度 |  |
-| took | jsonObject | 是 | 查询时长，单位（ms），可以忽略 |  |
+| took | int | 是 | 查询时长，单位（ms），可以忽略 |  |
 | content | jsonArray\<string\> | 否 | 日志信息，每条记录是一个字符串 | |
 | notifyType | enum | 否 | 报警类型 | |
 | notifyMails | jsonArray | 否 | 报警邮箱列表 | |
