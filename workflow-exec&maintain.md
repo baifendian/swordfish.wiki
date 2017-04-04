@@ -24,7 +24,7 @@
 | nodeDep | enum | 否 | 节点依赖类型 | `NODE_ONLY`-仅节点，`NODE_POST`-节点及后续，`NODE_PRE`-节点及前续 |
 | notifyType | enum | 否 | 报警类型 | |
 | notifyMails | jsonArray | 否 | 报警邮箱列表 | |
-| timeout | int | 否 | 超时时间 | 单位: 秒, 默认为: 1800 |
+| timeout | int | 否 | 超时时间 | 单位: 秒, 默认为: 1800, 有效值 (0,14400] |
 
 返回说明：
 
