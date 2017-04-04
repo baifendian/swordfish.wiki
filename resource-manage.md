@@ -54,7 +54,7 @@
 
 # 4.资源拷贝
 
->说明：拷贝某资源信息到另外一个资源。需对项目有 "修改权限或项目所有者" 才能调用。
+>说明：拷贝某资源信息到另外一个资源，目标资源如果事先没有创建，会自动创建。需对项目有 "修改权限或项目所有者" 才能调用。
 
     POST	/projects/:project-name/resource-copy
     Parameters: srcResName={srcResName}&destResName={destResName}&desc={desc}
