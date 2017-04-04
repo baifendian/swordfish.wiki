@@ -243,7 +243,7 @@ logContent 说明：
 
 > 说明：获取即席查询的日志，对项目 "有执行权限的用户和项目所有者" 可以获取即席查询日志。
 
-    GET /projects/:project-name/adHoc/:execId/logs?
+    GET /adHoc/:execId/logs?
     Parameters: index={index}&from={from}&size={size}
 
     Response:
@@ -276,7 +276,7 @@ logContent 说明：
 
 > 说明：获取即席查询的日志，对项目 "有执行权限的用户和项目所有者" 可以获取即席查询日志。
 
-    GET /projects/:project-name/adHoc/:execId/result?
+    GET /adHoc/:execId/result?
     Parameters: index={index}
       
     Response:
