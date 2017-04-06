@@ -286,8 +286,8 @@ logContent 说明：
     {
       "startTime": 1468391778000,
       "endTime": 1468391778000,
+      "stm": "show tables",
       "results": {
-        "stm": "show tables",
         "titles": ["tab_name"],
         "values":[
           ["bdi_mid_app_error"],
@@ -308,13 +308,13 @@ logContent 说明：
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | startTime | long | 是 | 起始时间 |  |
 | endTime | long | 是 | 结束时间 |  |
+| stm | string | 是 | 具体的语句 |  |
 | results | jsonObject | 是 | 执行的返回结果 |  |
 
 results 说明：
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| stm | string | 是 | 具体的语句 |  |
 | titles | long | 否 | 查询出来的 title |  |
 | values | jsonObject | 否 | 查询出来的 title 对应 value |  |
 
