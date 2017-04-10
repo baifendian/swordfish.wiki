@@ -78,3 +78,68 @@ swordfish-daemon.sh stop master-server
 swordfish-daemon.sh start exec-server
 swordfish-daemon.sh stop exec-server
 ```
+
+5. 日志收集
+
+>说明：日志收集
+
+* filebeat(日志 -> logstash)
+
+```
+filebeat.prospectors:
+- input_type: log
+  multiline.timeout: 1s
+  paths:
+    - {swordfish_source_code_home}/target/swordfish-all-{version}-SNAPSHOT/swordfish-exec-server-{version}/logs/exec-server*.log
+  multiline:
+    pattern: '^\['
+    negate: true
+    match: after
+#  exclude_lines: ["^\\[DEBUG\\]"]
+
+output.logstash:
+  hosts: ["{logstash-ip}:{logstash-port}"]
+```
+
+* logstash(logstash -> elasticsearch)
+
+```
+input {
+  beats {
+    port => "{logstash-port}"
+  }
+}
+# The filter part of this file is commented out to indicate that it is
+# optional.
+# filter {
+#
+# }
+#
+
+filter {
+  grok {
+    match => { "message" => ["%{LOGLEVEL:logLevel}\]\[%{NUMBER:nanoTime:integer}\](?<V1>.*)\[jobId=(?<jobId>[\w\d\-_]+)\](?<V2>.*)", "%{LOGLEVEL:logLevel}\]\[%{NUMBER:nanoTime:integer}\](?<V1>.)(?<V2>.*)"] }
+    add_field => { "nest_msg" => "[%{logLevel}]%{V1}%{V2}" }
+    remove_field => [ "message", "V1", "V2" ]
+  }
+
+  if ![jobId] {
+  drop {}
+}
+
+mutate {
+  convert => { "nanoTime" => "integer" }
+}
+}
+
+output {
+  stdout {
+    codec => json
+  }
+  elasticsearch {
+    hosts => [ "{es-ip}:{es-port}", "{es-ip}:{es-port}", "{es-ip}:{es-port}" ]
+    codec => json
+    index => "scheduler-logstash-%{+YYYY.MM.dd}"
+  }
+}
+```
