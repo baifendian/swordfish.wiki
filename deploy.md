@@ -56,24 +56,24 @@ base_config.properties 中的重要配置：
 
 ```
 # 表示禁用用户列表，即任务不能以这些账号进行执行，一般列出具备 root 权限的用户
-prohibit.user.list=root,swordfish,bfd_hz
+prohibit.user.list=
 
 # 执行任务的环境变量文件
-sf.env.file=${project-basedir}/conf/env
+sf.env.file=
 ```
 
-hadoop/hadoop.properties 配置说明：需要将相关的 hadoop 访问地址改为正确的地址
+hadoop/hadoop.properties 配置说明：需要将相关的 hadoop 访问地址改为正确的地址。
 
-mail.properties 配置说明：邮件配置，修改相应的配置即可
+mail.properties 配置说明：邮件配置，修改相应的配置即可。
 
 search.properties 配置说明：
 
 ```
-# es 连接地址
-es.address = 172.18.1.22:9300
+# es 连接地址，注意这里是 es 的 node 连接地址，一般端口为 9300
+es.address =
 
 # es 集群的名称
-es.cluster.name = logging-dev
+es.cluster.name =
 ```
 
 2) 配置 dao
