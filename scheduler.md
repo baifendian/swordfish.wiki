@@ -120,4 +120,37 @@ schedule 参数说明：
       }
     ]
 
+# 6.查询一个项目下所有调度配置
+
+>说明：对所属项目 "有查看权限的用户和项目所有者" 可以查看所有调度配置信息。
+
+    GET /projects/:project-name/workflows/schedules
+      
+    Response:
+    Status: 200 OK
+    [
+      [{
+        "projectName": "bdi",
+        "workflowName": "bdi_base_workflow",
+        "schedule": {
+          "startDate": 1468391778000,
+          "endDate": null,
+          "crontab":"0 8 * * * * ?"
+        },
+        "desc":"schedule desc",
+        "notifyType": "FAILURE",
+        "notifyMails": ["ABC@baifendian.com"],
+        "maxTryTimes": 2,
+        "failurePolicy": "END",
+        "depWorkflows": [{"projectName":"xxx", "workflowName":"yyy"}, ...],
+        "depPolicy": "NO_DEP_PRE",
+        "timeout": 3600,
+        "createTime": 1468391778000,
+        "modifyTime": 1468391778000,
+        "owner": "bdi_user",
+        "schedule_status": 0 // 0 means offline, 1 means online
+      }]
+    ]
+
+
 注意：返回的 `schedule_status`，0 表示下线状态，1 表示上线状态。
