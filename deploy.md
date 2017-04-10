@@ -39,7 +39,7 @@ mysql -h {hostname} -u {db-user} -p{password} -D {db-name} < {swordfish_source_c
 
 # 服务部署
 
-## 1.配置
+## 配置
 
 ### 1) 配置 common
 
@@ -122,21 +122,22 @@ server.port=12345
 ```
 ```
 
-2. 启停 API
+## 启停
+### 1) 启停 API
 
 ```
 swordfish-daemon.sh start web-server
 swordfish-daemon.sh stop web-server
 ```
 
-3. 启停 Master
+### 2) 启停 Master
 
 ```
 swordfish-daemon.sh start master-server
 swordfish-daemon.sh stop master-server
 ```
 
-4. 启停 Worker
+### 3) 启停 Worker
 
 ```
 swordfish-daemon.sh start exec-server
