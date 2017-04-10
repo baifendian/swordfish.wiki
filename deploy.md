@@ -33,8 +33,10 @@ xxx
 
 * 运行
 
+```
     cd  {swordfish_source_code_home}/
     sh ./web-server/target/swordfish-web-server-{version}/bin/start.sh
+```
 
 # 后台调度服务部署
     
