@@ -20,7 +20,7 @@
 
 * 创建表
 
-> sql 为 `sql/create-table.sql`
+> 说明：sql 为 `{swordfish_source_code_home}/sql/create-table.sql`
 
     mysql -h {hostname} -u {db-user} -p{password}
     mysql < source {swordfish_source_code_home}/sql/create-table.sql
