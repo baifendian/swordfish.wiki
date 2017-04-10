@@ -41,30 +41,85 @@ mysql -h {hostname} -u {db-user} -p{password} -D {db-name} < {swordfish_source_c
 
 1. 配置
 
+** 1) 配置 common
+
 ```
-cd {swordfish_source_code_home}/target/swordfish-all-{version}/swordfish-{module}-{version}/conf
+.
+├── base_config.properties
+├── hadoop
+│   └── hadoop.properties
+├── mail.properties
+└── search.properties
+```
 
-// 配置 web-server
-├── application.properties     // 主配置文件, 包含端口号、链接超时等
+base_config.properties 中的重要配置：
 
-// 配置 common
-├── common
-│   ├── base_config.properties    // 基础配置，包含停用用户名、文件缓存路径、文件下载缓存路径、hdfs文件缓存路径、执行文件缓存路径等
-│   ├── hadoop
-│   │   └── hadoop.properties   // hadoop 环境配置文件
-│   ├── mail.properties      // 邮件服务器配置文件
-│   └── search.properties    // ES 搜索引擎配置文件
+```
+# 表示禁用用户列表，即任务不能以这些账号进行执行，一般列出具备 root 权限的用户
+prohibit.user.list=root,swordfish,bfd_hz
 
-// 配置 dao
-├── dao
-│   └── data_source.properties   // 数据源配置文件，包含 mysql 数据库与连接池的配置
+# 执行任务的环境变量文件
+sf.env.file=${project-basedir}/conf/env
+```
 
-// 配置 master-server
-├── master.properties     // 主配置文件
-└── quartz.properties     // 定时调度配置文件
+hadoop/hadoop.properties 配置说明：需要将相关的 hadoop 访问地址改为正确的地址
 
-// 配置 exec-server
+mail.properties 配置说明：邮件配置，修改相应的配置即可
 
+search.properties 配置说明：
+
+```
+# es 连接地址
+es.address = 172.18.1.22:9300
+
+# es 集群的名称
+es.cluster.name = logging-dev
+```
+
+** 2) 配置 dao
+
+```
+.
+└── dao
+    └── data_source.properties
+```
+
+dao/data_source.properties 配置说明：
+
+```
+# mysql 的连接信息，需要修改的
+spring.datasource.url=jdbc:mysql://localhost:3306/swordfish?autoReconnect=true
+
+# mysql 连接账号
+spring.datasource.username=root
+
+# mysql 连接密码
+spring.datasource.password=
+```
+
+** 3) 配置 web-server
+
+```
+.
+├── application.properties
+└── logback.xml
+```
+
+application.properties 配置说明：
+
+```
+# api 应用启动的端口
+server.port=12345
+```
+
+** 4) 配置 master-server
+
+```
+```
+
+** 5) 配置 exec-server
+
+```
 ```
 
 2. 启停 API
