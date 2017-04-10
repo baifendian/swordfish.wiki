@@ -79,9 +79,9 @@ swordfish-daemon.sh start exec-server
 swordfish-daemon.sh stop exec-server
 ```
 
-5. 日志收集
+# 日志收集
 
->说明：日志收集，采用的是 ELK 框架，即 elasticsearch，logstash，kibana，另外还有 filebeat 组件。其中 filebeat 用于扫描日志文件，将日志发送到 logstash 服务，logstash 服务则完成将日志切分，发送到 elasticsearch 服务。 
+日志收集，采用的是 ELK 框架，即 elasticsearch，logstash，kibana，另外还有 filebeat 组件。其中 filebeat 用于扫描日志文件，将日志发送到 logstash 服务，logstash 服务则完成将日志切分，发送到 elasticsearch 服务。 
 
 * filebeat(日志 -> logstash)
 
