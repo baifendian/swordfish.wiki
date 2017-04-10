@@ -7,6 +7,16 @@ cd  {swordfish_source_code_home}
 mvn -U clean package assembly:assembly -Dmaven.test.skip=true
 ```
 
+正常编译完后，会在当前目录生成 `target/swordfish-all-{version}`.
+
+查看该目录, 如下：
+
+```
+$ ll
+swordfish-exec-server-{version}
+swordfish-web-server-{version}
+```
+
 # 数据库初始化
 
 * 创建 db 和 账号
@@ -33,7 +43,7 @@ mysql < source {swordfish_source_code_home}/sql/create-table.sql
 
 * 配置
 ```
-cd  {swordfish_source_code_home}/
+cd {swordfish_source_code_home}/
 
 数据库配置：
 /home/baseline/swordfish/web-server/target/swordfish-web-server-1.0-SNAPSHOT/conf/dao
