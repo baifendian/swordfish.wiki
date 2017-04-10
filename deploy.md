@@ -86,6 +86,8 @@ swordfish-daemon.sh stop exec-server
 * filebeat(日志 -> logstash)
 
 ```
+# 配置文件如下(swordfish-filebeat.yml)：
+
 filebeat.prospectors:
 - input_type: log
   multiline.timeout: 1s
@@ -101,9 +103,17 @@ output.logstash:
   hosts: ["{logstash-ip}:{logstash-port}"]
 ```
 
+启动方式为：
+
+```
+./filebeat -e -c swordfish-filebeat.yml -d publish &
+```
+
 * logstash(logstash -> elasticsearch)
 
 ```
+# 配置文件如下：
+
 input {
   beats {
     port => "{logstash-port}"
@@ -139,7 +149,13 @@ output {
   elasticsearch {
     hosts => [ "{es-ip}:{es-port}", "{es-ip}:{es-port}", "{es-ip}:{es-port}" ]
     codec => json
-    index => "scheduler-logstash-%{+YYYY.MM.dd}"
+    index => "swordfish-logstash-%{+YYYY.MM.dd}"
   }
 }
+```
+
+启动方式为：
+
+```
+bin/logstash -f swordfish-pipeline.conf &
 ```
