@@ -106,8 +106,8 @@ spring.datasource.password=
 application.properties 配置说明：
 
 ```
-# api 应用启动的端口
-server.port=12345
+# api 应用启动的端口，默认为 12345
+server.port=
 ```
 
 * 4.配置 master-server
