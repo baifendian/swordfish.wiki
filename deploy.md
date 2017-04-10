@@ -48,13 +48,13 @@ cd {swordfish_source_code_home}/target/swordfish-all-{version}-SNAPSHOT/swordfis
 ├── common
 │   ├── base_config.properties    //common 基础配置，包含停用用户名、文件缓存路劲、文件下载缓存路径、hdfs文件缓存路径、执行文件缓存路径等。
 │   ├── hadoop
-│   │   └── hadoop.properties
-│   ├── mail.properties
-│   └── search.properties
+│   │   └── hadoop.properties   //hadoop环境配置文件。
+│   ├── mail.properties      //邮件服务器配置文件。
+│   └── search.properties    //ES搜索引擎配置文件。
 ├── dao
-│   └── data_source.properties
-├── logback.xml
-├── master.properties
+│   └── data_source.properties   //数据源配置文件，包含mysql数据库与连接池的配置。
+├── logback.xml          //日志配置文件。
+├── master.properties     //master-server 主配置文件。
 └── quartz.properties
 ```
 
