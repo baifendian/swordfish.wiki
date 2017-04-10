@@ -10,7 +10,7 @@
 * 创建 db 和 账号
 
     mysql -h {hostname} -u {admin-user} -p{password}
-
+    
     mysql> CREATE DATABASE {db-name};
     mysql> GRANT ALL PRIVILEGES ON {db-user}.* TO '{db-name}'@'%' IDENTIFIED BY '{password}';
     mysql> GRANT ALL PRIVILEGES ON {db-user}.* TO '{db-name}'@'localhost' IDENTIFIED BY '{password}';
