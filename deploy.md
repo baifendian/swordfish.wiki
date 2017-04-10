@@ -1,29 +1,33 @@
 # 编译
 
-    git clone https://github.com/baifendian/swordfish.git
+```
+git clone https://github.com/baifendian/swordfish.git
     
-    cd  {swordfish_source_code_home}
-    mvn -U clean package assembly:assembly -Dmaven.test.skip=true
+cd  {swordfish_source_code_home}
+mvn -U clean package assembly:assembly -Dmaven.test.skip=true
+```
 
 # 数据库初始化
 
 * 创建 db 和 账号
 
 ```
-    mysql -h {hostname} -u {admin-user} -p{password}
-    
-    mysql> CREATE DATABASE {db-name};
-    mysql> GRANT ALL PRIVILEGES ON {db-user}.* TO '{db-name}'@'%' IDENTIFIED BY '{password}';
-    mysql> GRANT ALL PRIVILEGES ON {db-user}.* TO '{db-name}'@'localhost' IDENTIFIED BY '{password}';
-    mysql> flush privileges;
+mysql -h {hostname} -u {admin-user} -p{password}
+
+mysql> CREATE DATABASE {db-name};
+mysql> GRANT ALL PRIVILEGES ON {db-user}.* TO '{db-name}'@'%' IDENTIFIED BY '{password}';
+mysql> GRANT ALL PRIVILEGES ON {db-user}.* TO '{db-name}'@'localhost' IDENTIFIED BY '{password}';
+mysql> flush privileges;
 ```
 
 * 创建表
 
 > 说明：sql 为 `{swordfish_source_code_home}/sql/create-table.sql`
 
-    mysql -h {hostname} -u {db-user} -p{password}
-    mysql < source {swordfish_source_code_home}/sql/create-table.sql
+```
+mysql -h {hostname} -u {db-user} -p{password}
+mysql < source {swordfish_source_code_home}/sql/create-table.sql
+```
 
 # api 服务部署
 
@@ -34,8 +38,8 @@ xxx
 * 运行
 
 ```
-    cd  {swordfish_source_code_home}/
-    sh ./web-server/target/swordfish-web-server-{version}/bin/start.sh
+cd  {swordfish_source_code_home}/
+sh ./web-server/target/swordfish-web-server-{version}/bin/start.sh
 ```
 
 # 后台调度服务部署
