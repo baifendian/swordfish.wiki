@@ -41,6 +41,10 @@ mysql -h {hostname} -u {db-user} -p{password} -D {db-name} < {swordfish_source_c
 
 1. 配置
 
+```
+cd {swordfish_source_code_home}/target/swordfish-all-{version}-SNAPSHOT/swordfish-{module}-{version}-SNAPSHOT/conf
+```
+
 2. 启停 API
 
 ```
