@@ -13,9 +13,9 @@ mvn -U clean package assembly:assembly -Dmaven.test.skip=true
 
 ```
 .
-├── swordfish-exec-server-1.0-SNAPSHOT
-├── swordfish-master-server-1.0-SNAPSHOT
-└── swordfish-web-server-1.0-SNAPSHOT
+├── swordfish-exec-server-{version}
+├── swordfish-master-server-{version}
+└── swordfish-web-server-{version}
 ```
 
 # 数据库初始化
