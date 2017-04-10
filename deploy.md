@@ -12,7 +12,6 @@ mvn -U clean package assembly:assembly -Dmaven.test.skip=true
 查看该目录, 如下：
 
 ```
-$ ll
 swordfish-exec-server-{version}
 swordfish-web-server-{version}
 ```
