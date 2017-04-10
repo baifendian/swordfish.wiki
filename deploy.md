@@ -46,7 +46,7 @@ cd {swordfish_source_code_home}/target/swordfish-all-{version}-SNAPSHOT/swordfis
 .
 ├── application.properties     //web-server 主配置文件,包含端口号、链接超时等。
 ├── common
-│   ├── base_config.properties    //common 基础配置，包含停用用户名、文件缓存路劲、文件下载缓存路径、hdfs文件缓存路径、执行文件缓存路径等。
+│   ├── base_config.properties    //common 基础配置，包含停用用户名、文件缓存路径、文件下载缓存路径、hdfs文件缓存路径、执行文件缓存路径等。
 │   ├── hadoop
 │   │   └── hadoop.properties   //hadoop环境配置文件。
 │   ├── mail.properties      //邮件服务器配置文件。
