@@ -32,23 +32,7 @@
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | execIds | jsonArray | 是 | 执行 ID，可能是多个 | |
 
-# 2.直接执行工作流
-
-> 说明：直接执行一个工作流，对项目 "有执行权限的用户和项目所有者" 可以直接运行。直接运行一个工作流的时候，直接传入工作流的 DAG 以及相关资源即可。直接运行的时候，不会覆盖已有的工作流，直接运行的任务是不需要建立工作流的，也不会做重复的工作流判断检测。
-
-    POST     /executors/direct?
-    Content-Type 使用：multipart/form-data
-    Parameters: projectName={projectName}&workflowName={workflowName}&proxyUser={proxyUser}&queue={queueName}&data={data}&file={zipfile}&notifyType={notifyType}&notifyMails={notifyMails}&timeout={timeout}
-
-    Response:
-    Status: 200 OK
-    {
-      "execId": 1379
-    }
-
-**注意，data 和 file 必须至少存在一个，都存在则会 file 有效; timeout 有效值为 (0, 43200]**
-
-# 3.查询任务运行情况
+# 2.查询任务运行情况
 
 >说明：查询任务的运行情况，所属项目 "有执行权限的用户和项目所有者可以查询"。
 
@@ -119,7 +103,7 @@ executions 说明：
 | owner | string | 是 | 工作流的 owner | |
 | extras | jsonObject | 否 | 扩展信息 | 工作流上传的扩展信息 |
 
-# 4.查询具体某个任务的运行情况
+# 3.查询具体某个任务的运行情况
 
 >说明：查询任务的运行情况，所属项目 "有执行权限的用户和项目所有者可以查询"。
 
@@ -188,7 +172,7 @@ edges 说明：
 | start | string | 是 | 边的起点，节点名称 |  |
 | end | string | 是 | 边的终点，节点名称 |  |
 
-# 5.查询日志信息
+# 4.查询日志信息
 
 >说明：查询节点的运行日志，所属项目 "有执行权限的用户和项目所有者可以查询"。
 
@@ -217,7 +201,7 @@ logContent 说明：
 | notifyType | enum | 否 | 报警类型 | |
 | notifyMails | jsonArray | 否 | 报警邮箱列表 | |
 
-# 6.执行即席查询
+# 5.执行即席查询
 
 > 说明：直接执行一个即席查询，对项目 "有执行权限的用户和项目所有者" 可以直接运行。并可以获取结果。
 
@@ -241,7 +225,7 @@ logContent 说明：
 | udfs | jsonArray | 否 | 用到的用户自定义函数 | 参考: [[任务描述| node desc]] 中涉及的 udfs |
 | timeout | int | 否 | 超时时间 | 单位: 秒, 默认为: 1800, 有效值 (0, 14400] |
 
-# 7.获取即席查询日志
+# 6.获取即席查询日志
 
 > 说明：获取即席查询的日志，对项目 "有执行权限的用户和项目所有者" 可以获取即席查询日志。
 
@@ -274,7 +258,7 @@ logContent 说明：
 | hasResult | bool | 是 | 是否已经有结果了 |  |
 | logContent | jsonObject | 否 | 日志信息 |  |
 
-# 8.获取即席查询结果
+# 7.获取即席查询结果
 
 > 说明：获取即席查询的日志，对项目 "有执行权限的用户和项目所有者" 可以获取即席查询日志。
 
@@ -318,7 +302,7 @@ results 说明：
 | titles | long | 否 | 查询出来的 title |  |
 | values | jsonObject | 否 | 查询出来的 title 对应 value |  |
 
-# 9.停止运行
+# 8.停止运行
 
 >说明：停止某个正在运行的任务，所属项目 "有执行权限的用户和项目所有者可以 `kill` 正在运行的任务"。
 
