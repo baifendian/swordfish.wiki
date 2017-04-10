@@ -42,7 +42,7 @@ mysql -h {hostname} -u {db-user} -p{password} -D {db-name} < {swordfish_source_c
 1. 配置
 
 ```
-cd {swordfish_source_code_home}/target/swordfish-all-{version}-SNAPSHOT/swordfish-{module}-{version}-SNAPSHOT/conf
+cd {swordfish_source_code_home}/target/swordfish-all-{version}/swordfish-{module}-{version}/conf
 .
 ├── application.properties     //web-server 主配置文件,包含端口号、链接超时等。
 ├── common
@@ -92,7 +92,7 @@ filebeat.prospectors:
 - input_type: log
   multiline.timeout: 1s
   paths:
-    - {swordfish_source_code_home}/target/swordfish-all-{version}-SNAPSHOT/swordfish-exec-server-{version}/logs/exec-server*.log
+    - {swordfish_source_code_home}/target/swordfish-all-{version}/swordfish-exec-server-{version}/logs/exec-server*.log
   multiline:
     pattern: '^\['
     negate: true
