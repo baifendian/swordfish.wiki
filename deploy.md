@@ -59,6 +59,16 @@ sh ./web-server/target/swordfish-web-server-{version}/bin/start.sh
     
 * 配置
 
-xxx
+webserver: 
+配置 master.properties
+execserver:
+配置 worker.properties
 
 * 运行
+webserver:
+swordfish-daemon.sh start webserver
+swordfish-daemon.sh stop webserver
+
+execserver:
+swordfish-daemon.sh start execserver
+swordfish-daemon.sh stop execserver
