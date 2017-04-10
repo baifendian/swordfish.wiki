@@ -32,8 +32,12 @@ mysql < source {swordfish_source_code_home}/sql/create-table.sql
 # api 服务部署
 
 * 配置
+```
+cd  {swordfish_source_code_home}/
 
-xxx
+数据库配置：
+/home/baseline/swordfish/web-server/target/swordfish-web-server-1.0-SNAPSHOT/conf/dao
+```
 
 * 运行
 
