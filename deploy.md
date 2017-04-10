@@ -24,8 +24,8 @@ swordfish-web-server-{version}
 mysql -h {hostname} -u {admin-user} -p{password}
 
 mysql> CREATE DATABASE {db-name};
-mysql> GRANT ALL PRIVILEGES ON {db-user}.* TO '{db-name}'@'%' IDENTIFIED BY '{password}';
-mysql> GRANT ALL PRIVILEGES ON {db-user}.* TO '{db-name}'@'localhost' IDENTIFIED BY '{password}';
+mysql> GRANT ALL PRIVILEGES ON {db-name}.* TO '{db-user}'@'%' IDENTIFIED BY '{password}';
+mysql> GRANT ALL PRIVILEGES ON {db-name}.* TO '{db-user}'@'localhost' IDENTIFIED BY '{password}';
 mysql> flush privileges;
 ```
 
@@ -34,8 +34,7 @@ mysql> flush privileges;
 > 说明：sql 为 `{swordfish_source_code_home}/sql/create-table.sql`
 
 ```
-mysql -h {hostname} -u {db-user} -p{password}
-mysql < source {swordfish_source_code_home}/sql/create-table.sql
+mysql -h {hostname} -u {db-user} -p{password} -D {db-name} < {swordfish_source_code_home}/sql/create-table.sql
 ```
 
 # api 服务部署
@@ -59,12 +58,16 @@ sh ./web-server/target/swordfish-web-server-{version}/bin/start.sh
     
 * 配置
 
+```
 webserver: 
 配置 master.properties
 execserver:
 配置 worker.properties
+```
 
 * 运行
+
+```
 webserver:
 swordfish-daemon.sh start webserver
 swordfish-daemon.sh stop webserver
@@ -72,3 +75,4 @@ swordfish-daemon.sh stop webserver
 execserver:
 swordfish-daemon.sh start execserver
 swordfish-daemon.sh stop execserver
+```
