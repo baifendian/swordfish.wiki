@@ -12,8 +12,10 @@ mvn -U clean package assembly:assembly -Dmaven.test.skip=true
 查看该目录, 如下：
 
 ```
-swordfish-exec-server-{version}
-swordfish-web-server-{version}
+.
+├── swordfish-exec-server-1.0-SNAPSHOT
+├── swordfish-master-server-1.0-SNAPSHOT
+└── swordfish-web-server-1.0-SNAPSHOT
 ```
 
 # 数据库初始化
