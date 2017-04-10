@@ -7,24 +7,37 @@
 
 # 数据库初始化
 
-* 创建 db
-	进入数据库执行
-```sql
-CREATE DATABASE swordfish
-```
-* 建表
-    进入数据库执行
-```sql
-USE swordfish
-```
-     执行源码目录下的sql目录内脚本中的sql
+* 创建 db 和 账号
+
+    mysql -h {hostname} -u {admin-user} -p{password}
+
+    mysql> CREATE DATABASE {db-name};
+    mysql> GRANT ALL PRIVILEGES ON {db-user}.* TO '{db-name}'@'%' IDENTIFIED BY '{password}';
+    mysql> GRANT ALL PRIVILEGES ON {db-user}.* TO '{db-name}'@'localhost' IDENTIFIED BY '{password}';
+    mysql>flush privileges
+
+* 创建表
+
+> sql 为 `sql/create-table.sql`
+
+    mysql -h {hostname} -u {db-user} -p{password}
+    mysql < source {swordfish_source_code_home}/sql/create-table.sql
 
 # api 服务部署
 
-    // 下面描述运行方式
+* 配置
+
+xxx
+
+* 运行
+
     cd  {swordfish_source_code_home}/
-	sh ./web-server/target/swordfish-web-server-1.0-SNAPSHOT/bin/start.sh
+    sh ./web-server/target/swordfish-web-server-{version}/bin/start.sh
 
 # 后台调度服务部署
     
-    // 下面描述运行方式
+* 配置
+
+xxx
+
+* 运行
