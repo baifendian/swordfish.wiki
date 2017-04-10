@@ -55,7 +55,7 @@ cd {swordfish_source_code_home}/target/swordfish-all-{version}-SNAPSHOT/swordfis
 │   └── data_source.properties   //数据源配置文件，包含mysql数据库与连接池的配置。
 ├── logback.xml          //日志配置文件。
 ├── master.properties     //master-server 主配置文件。
-└── quartz.properties
+└── quartz.properties     //定时调度配置文件。
 ```
 
 2. 启停 API
