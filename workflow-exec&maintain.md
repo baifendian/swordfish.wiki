@@ -5,7 +5,7 @@
 >说明：手工执行一个工作流包括 "直接运行、补数据" 两种情况，对项目 "有执行权限的用户和项目所有者" 可以发起工作流的调度。这个工作流必须是配置过的。
 
     POST     /executors
-    Parameters: projectName={projectName}&workflowName={workflowName}&schedule={schedule}&nodeName={nodeName}&execType={execType}&notifyType={notifyType}&notifyMails={notifyMails}&timeout
+    Parameters: projectName={projectName}&workflowName={workflowName}&schedule={schedule}&execType={execType}&nodeName={nodeName}&nodeDep={nodeDep}&notifyType={notifyType}&notifyMails={notifyMails}&timeout={timeout}
 
     Response:
     Status: 200 OK
@@ -20,6 +20,7 @@
 | projectName | string | 是 | 项目名称 | |
 | workflowName | string | 是 | 工作流名称 | |
 | schedule | jsonObject | 否 | 调度周期信息 | 补数据场景使用，见: [[调度参数说明|scheduler#toc0]] |
+| execType | enum | 是 | 运行类型 | `DIRECT`-直接运行, `COMPLEMENT_DATA`-补数据 |
 | nodeName | string | 否 | 节点名称 | 表示执行的节点名称 |
 | nodeDep | enum | 否 | 节点依赖类型 | `NODE_ONLY`-仅节点，`NODE_POST`-节点及后续，`NODE_PRE`-节点及前续 |
 | notifyType | enum | 否 | 报警类型 | |
