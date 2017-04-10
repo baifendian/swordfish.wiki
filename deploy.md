@@ -44,8 +44,8 @@ mysql -h {hostname} -u {db-user} -p{password} -D {db-name} < {swordfish_source_c
 2. 启停 API
 
 ```
-swordfish-daemon.sh start webserver
-swordfish-daemon.sh stop webserver
+swordfish-daemon.sh start web-server
+swordfish-daemon.sh stop web-server
 ```
 
 3. 启停 Master
