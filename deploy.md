@@ -14,7 +14,7 @@
     mysql> CREATE DATABASE {db-name};
     mysql> GRANT ALL PRIVILEGES ON {db-user}.* TO '{db-name}'@'%' IDENTIFIED BY '{password}';
     mysql> GRANT ALL PRIVILEGES ON {db-user}.* TO '{db-name}'@'localhost' IDENTIFIED BY '{password}';
-    mysql>flush privileges
+    mysql> flush privileges;
 
 * 创建表
 
