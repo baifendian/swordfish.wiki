@@ -39,9 +39,9 @@ mysql -h {hostname} -u {db-user} -p{password} -D {db-name} < {swordfish_source_c
 
 # 服务部署
 
-1. 配置
+## 1.配置
 
-1) 配置 common
+### 1) 配置 common
 
 ```
 .
@@ -76,7 +76,7 @@ es.address =
 es.cluster.name =
 ```
 
-2) 配置 dao
+### 2) 配置 dao
 
 ```
 .
@@ -97,7 +97,7 @@ spring.datasource.username=root
 spring.datasource.password=
 ```
 
-3) 配置 web-server
+### 3) 配置 web-server
 
 ```
 .
@@ -112,12 +112,12 @@ application.properties 配置说明：
 server.port=12345
 ```
 
-4) 配置 master-server
+### 4) 配置 master-server
 
 ```
 ```
 
-5) 配置 exec-server
+### 5) 配置 exec-server
 
 ```
 ```
