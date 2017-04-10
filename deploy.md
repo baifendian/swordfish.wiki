@@ -86,10 +86,10 @@ dao/data_source.properties 配置说明：
 
 ```
 # mysql 的连接信息，需要修改的
-spring.datasource.url=jdbc:mysql://localhost:3306/swordfish?autoReconnect=true
+spring.datasource.url=
 
 # mysql 连接账号
-spring.datasource.username=root
+spring.datasource.username=
 
 # mysql 连接密码
 spring.datasource.password=
