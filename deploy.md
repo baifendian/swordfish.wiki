@@ -112,7 +112,7 @@ output.logstash:
 * logstash(logstash -> elasticsearch)
 
 ```
-# 配置文件如下：
+# 配置文件如下(swordfish-pipeline.conf)：
 
 input {
   beats {
