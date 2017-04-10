@@ -43,19 +43,28 @@ mysql -h {hostname} -u {db-user} -p{password} -D {db-name} < {swordfish_source_c
 
 ```
 cd {swordfish_source_code_home}/target/swordfish-all-{version}/swordfish-{module}-{version}/conf
-.
-├── application.properties     //web-server 主配置文件,包含端口号、链接超时等。
+
+// 配置 web-server
+├── application.properties     // 主配置文件, 包含端口号、链接超时等
+
+// 配置 common
 ├── common
-│   ├── base_config.properties    //common 基础配置，包含停用用户名、文件缓存路径、文件下载缓存路径、hdfs文件缓存路径、执行文件缓存路径等。
+│   ├── base_config.properties    // 基础配置，包含停用用户名、文件缓存路径、文件下载缓存路径、hdfs文件缓存路径、执行文件缓存路径等
 │   ├── hadoop
-│   │   └── hadoop.properties   //hadoop环境配置文件。
-│   ├── mail.properties      //邮件服务器配置文件。
-│   └── search.properties    //ES搜索引擎配置文件。
+│   │   └── hadoop.properties   // hadoop 环境配置文件
+│   ├── mail.properties      // 邮件服务器配置文件
+│   └── search.properties    // ES 搜索引擎配置文件
+
+// 配置 dao
 ├── dao
-│   └── data_source.properties   //数据源配置文件，包含mysql数据库与连接池的配置。
-├── logback.xml          //日志配置文件。
-├── master.properties     //master-server 主配置文件。
-└── quartz.properties     //定时调度配置文件。
+│   └── data_source.properties   // 数据源配置文件，包含 mysql 数据库与连接池的配置
+
+// 配置 master-server
+├── master.properties     // 主配置文件
+└── quartz.properties     // 定时调度配置文件
+
+// 配置 exec-server
+
 ```
 
 2. 启停 API
