@@ -37,42 +37,27 @@ mysql> flush privileges;
 mysql -h {hostname} -u {db-user} -p{password} -D {db-name} < {swordfish_source_code_home}/sql/create-table.sql
 ```
 
-# api 服务部署
+# 服务部署
 
-* 配置
-```
-cd {swordfish_source_code_home}/
+1. 配置
 
-数据库配置：
-/home/baseline/swordfish/web-server/target/swordfish-web-server-1.0-SNAPSHOT/conf/dao
-```
-
-* 运行
+2. 启停 API
 
 ```
-cd  {swordfish_source_code_home}/
-sh ./web-server/target/swordfish-web-server-{version}/bin/start.sh
-```
-
-# 后台调度服务部署
-    
-* 配置
-
-```
-webserver: 
-配置 master.properties
-execserver:
-配置 worker.properties
-```
-
-* 运行
-
-```
-webserver:
 swordfish-daemon.sh start webserver
 swordfish-daemon.sh stop webserver
+```
 
-execserver:
-swordfish-daemon.sh start execserver
-swordfish-daemon.sh stop execserver
+3. 启停 Master
+
+```
+swordfish-daemon.sh start master-server
+swordfish-daemon.sh stop master-server
+```
+
+4. 启停 Worker
+
+```
+swordfish-daemon.sh start exec-server
+swordfish-daemon.sh stop exec-server
 ```
