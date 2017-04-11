@@ -21,7 +21,7 @@
 | workflowName | string | 是 | 工作流名称 | |
 | schedule | jsonObject | 否 | 调度周期信息 | 补数据场景使用，见: [[调度参数说明|scheduler#toc0]] |
 | execType | enum | 是 | 运行类型 | `DIRECT`-直接运行, `COMPLEMENT_DATA`-补数据 |
-| nodeName | string | 否 | 节点名称 | 表示执行的节点名称 |
+| nodeName | string | 否 | 节点名称 | 表示执行的节点名称, 为空表示执行所有的工作流 |
 | nodeDep | enum | 否 | 节点依赖类型 | `NODE_ONLY`-仅节点，`NODE_POST`-节点及后续，`NODE_PRE`-节点及前续，默认是 `NODE_ONLY` |
 | notifyType | enum | 否 | 报警类型 | |
 | notifyMails | jsonArray | 否 | 报警邮箱列表 | |
