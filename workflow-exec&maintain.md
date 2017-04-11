@@ -183,15 +183,13 @@ edges 说明：
     Response:
     Status: 200 OK
     {
-      "logContent": {
-        "total": 121,
-        "length": 10,
-        "took": 15,
-        "content": ["[INFO]...", "[ERROR]..."]
-      }
+      "total": 121,
+      "length": 10,
+      "took": 15,
+      "content": ["[INFO]...", "[ERROR]..."]
     }
 
-logContent 说明：
+返回参数说明：
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
@@ -199,8 +197,6 @@ logContent 说明：
 | length | int | 是 | 日志长度 |  |
 | took | int | 是 | 查询时长，单位（ms），可以忽略 |  |
 | content | jsonArray\<string\> | 否 | 日志信息，每条记录是一个字符串 | |
-| notifyType | enum | 否 | 报警类型 | |
-| notifyMails | jsonArray | 否 | 报警邮箱列表 | |
 
 # 5.执行即席查询
 
