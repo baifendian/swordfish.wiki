@@ -58,7 +58,7 @@ base_config.properties 中的重要配置：
 # 表示禁用用户列表，即任务不能以这些账号进行执行，一般列出具备 root 权限的用户
 prohibit.user.list=
 
-# 执行任务的环境变量文件
+# 执行任务的环境变量文件，由于各workflow的执行用户是不一样的，这里配置全局的环境变量信息，如HADOOP_HOME，PATH等。另注意该文件存放路径需保证各执行用户有访问权限
 sf.env.file=
 ```
 
@@ -137,33 +137,14 @@ master.port=10000
 
 quartz.properties 配置说明：定时调度相关配置
 ```
-# threadPool
-org.quartz.scheduler.instanceName=QuartzScheduler
-org.quartz.threadPool.threadCount=10
-org.quartz.threadPool.class=org.quartz.simpl.SimpleThreadPool
+## quartz jdbc连接url
+org.quartz.dataSource.myDS.URL=jdbc:mysql://127.0.0.1:3306/swordfish?autoReconnect=true
 
-# jobStore
-org.quartz.jobStore.class=org.quartz.impl.jdbcjobstore.JobStoreTX
-org.quartz.jobStore.driverDelegateClass=org.quartz.impl.jdbcjobstore.StdJDBCDelegate
-org.quartz.jobStore.tablePrefix=QRTZ_
-org.quartz.jobStore.dataSource=myDS
-
-# datasoure
-org.quartz.dataSource.myDS.driver=com.mysql.jdbc.Driver
-
-## [!!部署的时候, 这个是要替换的!!]
-org.quartz.dataSource.myDS.URL=jdbc:mysql://172.18.1.22:3306/swordfish?autoReconnect=true
-
-##  [!!部署的时候, 这个是要替换的!!], 开发环境是 admin, 测试环境是 root
+## quartz jdbc 用户
 org.quartz.dataSource.myDS.user=swordfish
 
-##  [!!部署的时候, 这个是要替换的!!], 开发环境是 admin@daydayup, 测试环境是 root
+## quartz jdbc 连接密码
 org.quartz.dataSource.myDS.password=myswordfish
-org.quartz.dataSource.myDS.maxConnections=5
-org.quartz.dataSource.myDS.validationQuery=select 1
-org.quartz.dataSource.myDS.idleConnectionValidationSeconds=50
-org.quartz.dataSource.myDS.validateOnCheckout=true
-org.quartz.jobStore.txIsolationLevelSerializable=false
 ```
 
 * 5.配置 exec-server
@@ -179,43 +160,19 @@ org.quartz.jobStore.txIsolationLevelSerializable=false
 
 common/hive/hive.properties 配置说明，配置hive连接池相关信息：
 ```
-# hive metastore 地址 [!!部署的时候, 这个是要替换的!!]
+# hive metastore 地址 
 hive.metastore.uris=thrift://172.18.1.22:9083
-# hive thrift 地址 [!!部署的时候, 这个是要替换的!!]
+# hive thrift 地址 
 hive.thrift.uris=jdbc:hive2://localhost:10000/%s
-# hive uri [!!部署的时候, 这个是要替换的!!]
-hive.uris=jdbc:hive2://localhost:10000
-hive.driverClass=org.apache.hive.jdbc.HiveDriver
-# hive user [!!部署的时候, 这个是要替换的!!], 开发环境是 bfd_hz, 测试环境是 hadoop
-hive.root.user=user
-# hive password [!!部署的时候, 这个是要替换的!!], 开发环境是 12345, 测试环境是 12345
-hive.root.password=password
-# [!!部署的时候, 这个是要替换的!!]
+
+# hive元数据连接url
 javax.jdo.option.ConnectionURL=jdbc:mysql://localhost:3306/hive
-# [!!部署的时候, 这个是要替换的!!], 开发环境是 admin, 测试环境是 root
+# hive元数据连接用户名
 javax.jdo.option.ConnectionUserName=user
-# [!!部署的时候, 这个是要替换的!!], 开发环境是 admin@daydayup, 测试环境是 root
+# hive元数据连接密码
 javax.jdo.option.ConnectionPassword=password
 # driver class name
 javax.jdo.option.ConnectionDriverName=com.mysql.jdbc.Driver
-#超时时间，单位为ms，默认为3s
-hivemeta.pool.timeout=3000
-#最大活跃连接数
-hivemeta.pool.maxActive=1024
-#链接池中最大空闲的连接数,默认为100
-hivemeta.pool.maxIdle=100
-#连接池中最少空闲的连接数,默认为0
-hivemeta.pool.minIdle=0
-#当连接池资源耗尽时，调用者最大阻塞的时间
-hivemeta.pool.maxWait=2000
-#空闲链接”检测线程，检测的周期，毫秒数，默认位3min，-1表示关闭空闲检测
-hivemeta.pool.timeBetweenEvictionRunsMillis=180000
-#空闲时是否进行连接有效性验证，如果验证失败则移除，默认为false
-hivemeta.pool.testWhileIdle=false
-#database 的组织规则
-hive.db.name=#orgName_#projectName
-#database 的用户规则
-hive.user.name=#orgName_#projectName
 ```
 
 job/hive.properties 配置说明，配置hive类作业附属配置信息：
