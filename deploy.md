@@ -113,7 +113,14 @@ server.port=
 ```
 
 * 4.配置 master-server
+```
+.
+├── master.properties
+├── quartz.properties
+└── logback.xml
+```
 
+master.properties 配置说明：master相关配置。
 ```
 ```
 
