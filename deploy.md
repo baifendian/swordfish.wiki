@@ -191,8 +191,8 @@ hive.metastore.uris=
 # hive thrift 地址 
 hive.thrift.uris=
 
-# hive元数据连接配置信息，不实用metastore server时配置
-# hive 元数据连接url
+# hive 元数据连接配置信息，不使用 metastore server 时配置
+# hive 元数据连接 url
 javax.jdo.option.ConnectionURL=
 # hive 元数据连接用户名
 javax.jdo.option.ConnectionUserName=
