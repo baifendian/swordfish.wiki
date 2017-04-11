@@ -130,6 +130,7 @@ masterToWorker.executionFlow.queueSize=10000
 # master 心跳检查间隔,配置的要小于等于master.heartbeat.timeout.interval
 master.heartbeat.check.interval=10
 # master 心跳超时间隔, 注意要配置的比executor.heartbeat.interval 稍长点
+master.heartbeat.timeout.interval=10
 # master 启动端口
 master.port=10000
 ```
