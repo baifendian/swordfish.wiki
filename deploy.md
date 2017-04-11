@@ -41,6 +41,8 @@ mysql -h {hostname} -u {db-user} -p{password} -D {db-name} < {swordfish_source_c
 
 # 服务配置
 
+> 说明：配置文件位于 {swordfish_source_code_home}/target/swordfish-all-{version}/swordfish-{module}-1.0-SNAPSHOT/conf 下面。
+
 * 1.配置 common
 
 ```
