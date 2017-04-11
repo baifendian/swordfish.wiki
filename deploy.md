@@ -218,10 +218,37 @@ hive.db.name=#orgName_#projectName
 hive.user.name=#orgName_#projectName
 ```
 
-job/hive.properties 配置说明，配置hive连接池相关信息：
+job/hive.properties 配置说明，配置hive类作业附属配置信息：
+```
+#有自定义udf函数时，jar包存放的hdfs根路径，下面再按jobId分目录
+job.hive.udfjar.hdfs.basepath=/tmp/swordfish/hiveJars
 ```
 
+worker.properties 配置说明，配置executor节点相关配置信息
 ```
+# executor 端口
+executor.port=7777
+# executor心跳汇报间隔
+executor.heartbeat.interval=10
+## adhoc运行线程池大小
+executor.adhocrunner.threads=20
+## flow运行线程池大小
+executor.flowrunner.threads=20
+## node运行线程池大小
+executor.noderunner.threads=100
+```
+
+plugin_jobs.xml 配置说明，作业插件配置信息，包括作业类型名及对应的class类名：
+```
+<pluginJobs>
+    <pluginJob>
+        <name>UPLOAD</name>
+        <className>com.baifendian.swordfish.execserver.job.upload.UploadJob</className>
+        <isLongJob>false</isLongJob>
+    </pluginJob>
+</pluginJobs>
+```
+
 
 # 启停
 * 1.启停 API
