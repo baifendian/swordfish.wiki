@@ -125,8 +125,8 @@ master.properties 配置说明：master相关配置。
 # master 请求 worker 第一次失败后的，重试次数（0表示不重试）
 masterToWorker.failRetry.count=2
 
-# master 请求 worker 失败重试的队列大小的最大值
-masterToWorker.failRetry.queueSize=10000
+# master 请求 worker 的executionFlow队列大小的最大值
+masterToWorker.executionFlow.queueSize=10000
 # master 心跳检查间隔
 master.heartbeat.check.interval=10
 # master 心跳超时间隔
