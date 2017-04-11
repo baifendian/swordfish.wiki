@@ -241,6 +241,7 @@ plugin_jobs.xml 配置说明，作业插件配置信息，包括作业类型名�
 * 1.启停 API
 
 ```
+cd {swordfish_source_code_home}/target/swordfish-all-{version}/swordfish-web-server-{version}
 swordfish-daemon.sh start web-server
 swordfish-daemon.sh stop web-server
 ```
@@ -248,6 +249,7 @@ swordfish-daemon.sh stop web-server
 * 2.启停 Master
 
 ```
+cd {swordfish_source_code_home}/target/swordfish-all-{version}/swordfish-master-server-{version}
 swordfish-daemon.sh start master-server
 swordfish-daemon.sh stop master-server
 ```
@@ -255,9 +257,12 @@ swordfish-daemon.sh stop master-server
 * 3.启停 Worker
 
 ```
+cd {swordfish_source_code_home}/target/swordfish-all-{version}/swordfish-exec-server-{version}
 swordfish-daemon.sh start exec-server
 swordfish-daemon.sh stop exec-server
 ```
+
+上面操作，注意启动之后查看进程是否存在，停止之后进程是否关闭。
 
 # 日志收集
 
