@@ -173,26 +173,24 @@ common/hive/hive.properties 重要配置说明：
 
 ```
 # hive metastore 地址 
-hive.metastore.uris=thrift://172.18.1.22:9083
+hive.metastore.uris=
 
 # hive thrift 地址 
-hive.thrift.uris=jdbc:hive2://localhost:10000/%s
+hive.thrift.uris=
 
-# hive元数据连接url
-javax.jdo.option.ConnectionURL=jdbc:mysql://localhost:3306/hive
-# hive元数据连接用户名
-javax.jdo.option.ConnectionUserName=user
-# hive元数据连接密码
-javax.jdo.option.ConnectionPassword=password
-# driver class name
-javax.jdo.option.ConnectionDriverName=com.mysql.jdbc.Driver
+# hive 元数据连接url
+javax.jdo.option.ConnectionURL=
+# hive 元数据连接用户名
+javax.jdo.option.ConnectionUserName=
+# hive 元数据连接密码
+javax.jdo.option.ConnectionPassword=
 ```
 
 job/hive.properties 重要配置说明：
 
 ```
 # 有自定义udf函数时，jar 包存放的 hdfs 根路径，下面再按 jobId 分目录
-job.hive.udfjar.hdfs.basepath=/tmp/swordfish/hiveJars
+job.hive.udfjar.hdfs.basepath=
 ```
 
 worker.properties 重要配置说明（配置 executor 节点相关配置信息）：
