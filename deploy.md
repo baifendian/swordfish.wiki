@@ -126,31 +126,36 @@ server.port=
 └── logback.xml
 ```
 
-master.properties 配置说明：master相关配置。
+master.properties 重要配置说明：
+
 ```
-# master 请求 worker 第一次失败后的，重试次数（0表示不重试）
+# master 请求 worker 第一次失败后的，默认的重试次数（0 表示不重试）
 masterToWorker.failRetry.count=2
 
-# master 请求 worker 的executionFlow队列大小的最大值
+# master 请求 worker 的 executionFlow 队列大小的最大值
 masterToWorker.executionFlow.queueSize=10000
-# master 心跳检查间隔,配置的要小于等于master.heartbeat.timeout.interval
+
+# master 心跳检查间隔, 配置的要小于等于 master.heartbeat.timeout.interval
 master.heartbeat.check.interval=10
+
 # master 心跳超时间隔, 注意要配置的比executor.heartbeat.interval 稍长点
 master.heartbeat.timeout.interval=10
+
 # master 启动端口
 master.port=10000
 ```
 
-quartz.properties 配置说明：定时调度相关配置
+quartz.properties 重要配置说明：
+
 ```
-## quartz jdbc连接url
-org.quartz.dataSource.myDS.URL=jdbc:mysql://127.0.0.1:3306/swordfish?autoReconnect=true
+# quartz jdbc连接url
+org.quartz.dataSource.myDS.URL=
 
-## quartz jdbc 用户
-org.quartz.dataSource.myDS.user=swordfish
+# quartz jdbc 用户
+org.quartz.dataSource.myDS.user=
 
-## quartz jdbc 连接密码
-org.quartz.dataSource.myDS.password=myswordfish
+# quartz jdbc 连接密码
+org.quartz.dataSource.myDS.password=
 ```
 
 * 5.配置 exec-server
@@ -164,10 +169,12 @@ org.quartz.dataSource.myDS.password=myswordfish
 └── logback.xml
 ```
 
-common/hive/hive.properties 配置说明，配置hive连接池相关信息：
+common/hive/hive.properties 重要配置说明：
+
 ```
 # hive metastore 地址 
 hive.metastore.uris=thrift://172.18.1.22:9083
+
 # hive thrift 地址 
 hive.thrift.uris=jdbc:hive2://localhost:10000/%s
 
@@ -181,23 +188,28 @@ javax.jdo.option.ConnectionPassword=password
 javax.jdo.option.ConnectionDriverName=com.mysql.jdbc.Driver
 ```
 
-job/hive.properties 配置说明，配置hive类作业附属配置信息：
+job/hive.properties 重要配置说明：
+
 ```
-#有自定义udf函数时，jar包存放的hdfs根路径，下面再按jobId分目录
+# 有自定义udf函数时，jar 包存放的 hdfs 根路径，下面再按 jobId 分目录
 job.hive.udfjar.hdfs.basepath=/tmp/swordfish/hiveJars
 ```
 
-worker.properties 配置说明，配置executor节点相关配置信息
+worker.properties 重要配置说明（配置 executor 节点相关配置信息）：
 ```
 # executor 端口
 executor.port=7777
+
 # executor心跳汇报间隔
 executor.heartbeat.interval=10
-## adhoc运行线程池大小
+
+# adhoc运行线程池大小
 executor.adhocrunner.threads=20
-## flow运行线程池大小
+
+# flow运行线程池大小
 executor.flowrunner.threads=20
-## node运行线程池大小
+
+# node运行线程池大小
 executor.noderunner.threads=100
 ```
 
