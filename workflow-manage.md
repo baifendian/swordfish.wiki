@@ -10,7 +10,7 @@
 >说明：对应项目 "有修改权限的用户和项目所有者" 可以创建。新增一个工作流到调度系统，不包含调度周期的配置。
 
     POST    /projects/:project-name/workflows/:workflow-name
-    Parameters: desc={desc}&proxyUser={proxyUser}&queue={queueName}&data={data}&file={zipfile}
+    Parameters: desc={desc}&proxyUser={proxyUser}&queue={queueName}&data={data}&file={zipfile}&extras={extras}
     内容上传的 Content-Type 使用：multipart/form-data
      
     Response:
@@ -33,14 +33,14 @@
             "prop": "year",
             "value": "$[yyyy]"
           }
-        ],
-        "extras": {...}
+        ]
       },
       "proxyUser": "bdi",
       "queue": "myqueue",
       "createTime": 1468391778000,
       "modifyTime": 1468391778000,
-      "owner": "bdi_user"
+      "owner": "bdi_user",
+      "extras": {...}
     }
  
 请求参数：
@@ -52,6 +52,7 @@
 | queue | string | 是 | 工作流运行的队列 |  |
 | data | jsonObject | 否 | 描述工作流的 json 结构 | |
 | file | binary | 否 | 压缩文件 | 里面存放工作流相关的定义文件 workflow.json 和资源文件，**仅支持 zip 格式** |
+| extras | jsonObject | 否 | 工作流扩展信息 | 为 json 对象，实际运行不会解析该参数 |
 
 **注意 data 和 file 必须有一个存在，都存在则会 file 有效**。
 
@@ -65,7 +66,6 @@ data 描述了工作流的内容，是采用 json 描述的，如果不希望通
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | nodes | jsonArray | 是 | 工作流中的所有节点信息 | 为 json 数组，其中每项 node 的配置见：[[任务描述|node desc]] |
 | userDefParams | jsonArray | 否 | 自定义参数配置 | 为 json 数组，关于自定义参数相关内容，详见：[[参数说明|parameter desc]] |
-| extras | jsonObject | 否 | 工作流扩展信息 | 为 json 对象，实际运行不会解析该参数 |
 
 nodes 中每个结点参数描述如下：
 
@@ -151,7 +151,8 @@ nodes 中每个结点参数描述如下：
         "modifyTime": 1468391778000,
         "proxyUser": "bdi",
         "queue": "myqueue",
-        "owner": "bdi_user"
+        "owner": "bdi_user",
+        "extras": {...}
       }
     ]
 
@@ -173,7 +174,8 @@ nodes 中每个结点参数描述如下：
         "modifyTime": 1468391778000,
         "proxyUser": "bdi",
         "queue": "myqueue",
-        "owner": "bdi_user"
+        "owner": "bdi_user",
+        "extras": {...}
       }
     ]
 
