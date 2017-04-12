@@ -127,51 +127,45 @@ executions 说明：
         "queue": "myqueue",
         "status": 2,
         "owner": "the owner of the workflow",
-        "nodes": [
-          {
-            "name": "mapreduce-test1", 
-            "jobType": "MR", 
-            "startTime": 1468391778000, 
-            "endTime": 1468391791000, 
-            "duration": 13, 
-            "status": 1, 
-            "logLinks": ["http://...", "http://..."],
-            "jobId": "mr_12345",
-            "extras": {...}
-          },
-          {...}
-        ],
-        "edges": [
-          {
-            "start": "mapreduce-test1",
-            "end": "mapreduce-test2"
-          },
-          {...}
-        ],
+        "data": {
+            "nodes": [{
+                "name": "node1",
+                "desc": "run mapreduce task",
+                "type": "mr",
+                "startTime": 1468391778000, 
+                "endTime": 1468391791000, 
+                "parameter": {...},
+                "duration": 13, 
+                "status": 1, 
+                "logLinks": ["http://...", "http://..."],
+                "jobId": "mr_12345",
+                "dep": ["nodex", "nodey"],
+                "extras": {...}
+              }
+            ],
+            "userDefParams": [{
+                "prop": "year",
+                "value": "$[yyyy]"
+              }]
+        },
         "extras": {...}
       }
     ]
 
-nodes 说明：
+data/nodes 说明：
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | name | string | 是 | 节点名称 |  |
-| jobType | string | 是 | 节点的 job 类型 | 参见: [[任务描述| node desc]]  |
+| type | string | 是 | 节点的 job 类型 | 参见: [[任务描述| node desc]]  |
 | startTime | long | 否 | 起始时间 |  |
 | endTime | long | 否 | 结束时间 |  |
 | duration | int | 否 | 持续时间 | |
 | status | int | 否 | 节点运行状态 | |
 | logLinks | jsonArray\<string\> | 否 | 对应 hadoop/spark 的日志链接 | |
 | jobId | string | 否 | 日志 id | 用于查询日志 |
+| parameter |jsonObject | 否 | 节点详细参数| 节点详细参数 |
 | extras | jsonObject | 否 | 扩展信息 | 节点上传的扩展信息 |
-
-edges 说明：
-
-| 参数 | 类型 | 是否必选 | 描述 | 说明 |
-| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| start | string | 是 | 边的起点，节点名称 |  |
-| end | string | 是 | 边的终点，节点名称 |  |
 
 # 4.查询日志信息
 
