@@ -38,6 +38,10 @@ mysql> flush privileges;
 ```
 mysql -h {hostname} -u {db-user} -p{password} -D {db-name} < {swordfish_source_code_home}/sql/create-table.sql
 ```
+> 创建quartz相关表，sql为 `{swordfish_source_code_home/sql/CreateQuartTables.sql`
+```
+mysql -h {hostname} -u {db-user} -p{password} -D {db-name} < {swordfish_source_code_home}/sql/CreateQuartTables.sql
+```
 
 # 服务配置
 
