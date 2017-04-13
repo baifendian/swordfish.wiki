@@ -242,6 +242,14 @@ plugin_jobs.xml 配置说明，作业插件配置信息，包括作业类型名�
 </pluginJobs>
 ```
 
+由于exec-server通过sudo方式来实现作业由指定用户执行，这里启动exec-server服务的用户需要开通sudo权限，另为避免以下错误“sudo: sorry, you must have a tty to run sudo” 需做如下修改：
+```
+vi /etc/sudoers (最好用visudo命令)
+
+注释掉 Default requiretty 一行
+
+#Default requiretty
+```
 
 # 启停
 * 1.启停 API
