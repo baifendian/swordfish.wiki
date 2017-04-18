@@ -104,16 +104,24 @@ nodes 中每个结点参数描述如下：
 
 请求和返回同上。
 
-# 4.复制工作流
+# 4.工作流拷贝
 
->说明：对应项目 "有修改权限的用户和项目所有者" 能够复制工作流。
+>说明：对应项目 "有修改权限的用户和项目所有者" 能够拷贝工作流。目标工作流必须是不存在的，不然拷贝出现异常。
 
-    POST  /projects/:project-name/workflows/:source-workflow-name/copy/:target-workflow-name
+    POST  /projects/:project-name/workflow-copy
+    Parameter: srcWorkflowName={srcWorkflowName}&destWorkflowName={destWorkflowName}
 
     Response:
-    Status: 200 OK
+    Status: 201 Created
 
-返回参考创建工作流。
+返回拷贝的新的工作流。
+
+请求参数：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| srcWorkflowName | string | 是 | 原工作流名称 | |
+| destWorkflowName | string | 是 | 目标工作流名称 | |
 
 # 5.修改项目的全局配置信息
 
