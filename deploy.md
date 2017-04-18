@@ -25,7 +25,7 @@ mvn -U clean package assembly:assembly -Dmaven.test.skip=true
 ```
 mysql -h {hostname} -u {admin-user} -p{password}
 
-mysql> CREATE DATABASE {db-name};
+mysql> CREATE DATABASE {db-name} DEFAULT CHARACTER SET utf8 DEFAULT COLLATE utf8_general_ci;
 mysql> GRANT ALL PRIVILEGES ON {db-name}.* TO '{db-user}'@'%' IDENTIFIED BY '{password}';
 mysql> GRANT ALL PRIVILEGES ON {db-name}.* TO '{db-user}'@'localhost' IDENTIFIED BY '{password}';
 mysql> flush privileges;
