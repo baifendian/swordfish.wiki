@@ -84,7 +84,6 @@ export HIVE_HOME=/home/bfd_hz/hive
 export HBASE_HOME=/home/bfd_hz/hbase
 
 export PATH=$HIVE_HOME/bin:$HADOOP_HOME/bin:$SPARK_HOME/bin:$JAVA_HOME/bin:$SCALA_HOME/bin:$HBASE_HOME/bin:$PATH
-
 ```
 
 hadoop/hadoop.properties 配置说明：需要将相关的 hadoop 访问地址改为正确的地址。
@@ -109,7 +108,7 @@ es.cluster.name =
     └── data_source.properties
 ```
 
-dao/data_source.properties 配置说明：
+dao/data_source.properties 配置说明（注意下面的配置需要和上面数据库初始化中的 {db-name}, {db-user}, {password} 保存一致）：
 
 ```
 # mysql 的连接信息，需要修改的
