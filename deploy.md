@@ -68,7 +68,7 @@ prohibit.user.list=
 # HADOOP_HOME，PATH 等。另注意该文件存放路径需保证各执行用户有访问权限
 sf.env.file=
 ```
-具体 sf.env.file 文件的示例：
+具体 sf.env.file 文件的示例(该文件需要具备 0777 权限)：
 
 ```
 export HADOOP_HOME=/home/bfd_hz/hadoop
