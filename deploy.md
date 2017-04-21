@@ -250,6 +250,8 @@ vi /etc/sudoers (最好用 visudo 命令)
 ./install.sh
 ```
 
+另外，关于 sf.env.file 文件参见上面说明。
+
 # 启停
 * 1.启停 API
 
