@@ -43,7 +43,7 @@ mysql -h {hostname} -u {db-user} -p{password} -D {db-name} < {swordfish_source_c
 mysql -h {hostname} -u {db-user} -p{password} -D {db-name} < {swordfish_source_code_home}/sql/CreateQuartTables.sql
 ```
 
-# 服务配置
+# 服务配置-方案一
 
 > 说明：配置文件位于 {swordfish_source_code_home}/target/swordfish-all-{version}/swordfish-{module}-1.0-SNAPSHOT/conf 下面。
 
@@ -195,14 +195,6 @@ hive.metastore.uris=
 
 # hive thrift 地址 
 hive.thrift.uris=
-
-# hive 元数据连接配置信息，不使用 metastore server 时配置
-# hive 元数据连接 url
-javax.jdo.option.ConnectionURL=
-# hive 元数据连接用户名
-javax.jdo.option.ConnectionUserName=
-# hive 元数据连接密码
-javax.jdo.option.ConnectionPassword=
 ```
 
 job/hive.properties 重要配置说明：
@@ -241,13 +233,21 @@ plugin_jobs.xml 配置说明，作业插件配置信息，包括作业类型名�
 </pluginJobs>
 ```
 
-由于exec-server通过sudo方式来实现作业由指定用户执行，这里启动exec-server服务的用户需要开通sudo权限，另为避免以下错误“sudo: sorry, you must have a tty to run sudo” 需做如下修改：
+由于 exec-server 通过 sudo 方式来实现作业由指定用户执行，这里启动 exec-server 服务的用户需要开通 sudo 权限，另为避免以下错误 "sudo: sorry, you must have a tty to run sudo" 需做如下修改：
 ```
-vi /etc/sudoers (最好用visudo命令)
+vi /etc/sudoers (最好用 visudo 命令)
 
 注释掉 Default requiretty 一行
 
 #Default requiretty
+```
+
+# 服务配置-方案二
+
+采用 install.sh 脚本，修改其中的变量信息，替换为正确的值。然后运行 install.sh:
+
+```
+./install.sh
 ```
 
 # 启停
