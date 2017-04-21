@@ -359,3 +359,13 @@ output {
 ```
 bin/logstash -f swordfish-pipeline.conf &
 ```
+
+# FAQ
+
+* 服务启动失败
+
+可能是端口重复导致，请检测一下端口是否被占用。
+
+* master-server 启动失败
+
+检查一下数据库中的表 `master_server`，看是否具有记录，如果记录中的 ip:port 和当前启动的 `master_server` 不一致，则需要删除数据库中的记录，或者修改为一致的。
