@@ -73,7 +73,10 @@ info 结构说明：
         "owner": "owner of the workflow",
         "startTime": 1468392778000,
         "endTime": 1468392778000,
-        "consume": 1000 # mill seconds
+        "consume": 1000 # mill seconds,
+        "execId": "xxx",
+        "proxyUser": "abc",
+        "status": 0
       }
     ]
 
@@ -95,6 +98,9 @@ info 结构说明：
 | startTime | long | 是 | 开始运行时间 |  |
 | endTime | long | 否 | 结束运行时间 |  |
 | consume | int | 是 | 当前的耗费时间，单位 "秒" | 3201 |
+| execId | string | 是 | 执行 id |  |
+| proxyUser | string | 是 | 执行的代理用户 |  |
+| status | int | 是 | 执行状态 | |
 
 # 3.工作流出错排行
 
@@ -128,5 +134,5 @@ info 结构说明：
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | projectName | string | 是 | 项目名称 |  |
 | workflowName | string | 是 | 工作流名称 |  |
-| owner | int | 是 | 工作流责任人|  |
+| owner | int | 是 | 工作流责任人 |  |
 | times | int | 是 | 出错的次数 |  |
