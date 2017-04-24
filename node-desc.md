@@ -258,7 +258,7 @@ udfs 描述：
 
 ## 7.2.导出到 mongodb
 
-## 7.3.导出到 hbase094x/hbase11x
+## 7.3.导出到 hbase
 
 # 8.upload 任务的参数信息
 
@@ -279,7 +279,8 @@ mappingRelation 中每个元素说明如下：
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| originFieldIndex | int | 是 | 源字段下标，从 0 开始| 例如为 `0, 1, 2` |
+| originField | string | 是 | 源字段名称 | 例如为 `col_0` |
+| originFieldType | string | 否 | 源字段类型，如 "VARIANT", "CONST", "NULL", "OTHERS" | 默认为 "OTHERS" |
 | targetField | string | 是 | 目标字段名称 | 例如为 `f1` |
 
 配置示例：
@@ -292,10 +293,11 @@ mappingRelation 中每个元素说明如下：
       "targetDB": "test",
       "targetTable": "country",
       "mappingRelation": [ {
-          "originFieldIndex": 0,
+          "originField": "${DATE}",
+          "originFieldType": "VARIANT",
           "targetField": "name"
         }, {
-          "originFieldIndex": 1,
+          "originField": "col_2",
           "targetField": "province"
         }
       ],
