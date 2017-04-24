@@ -37,7 +37,7 @@
 
 >说明：直接执行一个工作流，运行的时候，会提交工作流的信息，如果工作流名称已经存在，则会报错，必须是不存在的。对项目 "有执行权限的用户和项目所有者" 可以发起工作流的运行。**需要特别注意的是，这种方式执行的工作流，后面是没有办法对其进行修改的，另外其日志在超过 24 小时后不保证有效**
 
-    POST     /executors/
+    POST     /executors/direct
     Content-Type 使用：multipart/form-data
     Parameters: projectName={projectName}&workflowName={workflowName}&proxyUser={proxyUser}&queue={queueName}&data={data}&file={zipfile}&notifyType={notifyType}&notifyMails={notifyMails}&timeout={timeout}&extras={extras}
 
