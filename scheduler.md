@@ -17,7 +17,7 @@
         "endDate": null,
         "crontab":"0 8 * * * * ?"
       },
-      "desc":"schedule desc",
+      "desc":"workflow desc",
       "notifyType": "FAILURE",
       "notifyMails": ["ABC@baifendian.com"],
       "maxTryTimes": 2,
