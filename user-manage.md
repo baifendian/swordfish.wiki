@@ -1,6 +1,6 @@
 # 1.新增用户
 
->说明："系统管理员" 才有权限增加用户。代理用户列表支持 "*"，来匹配所有用户。
+>说明："系统管理员" 才有权限增加用户。代理用户列表支持 "*"，来匹配所有用户。注意，代理用户不能为 root 等用户，具体可以参见配置 `common/base_config.properties` 中的 `prohibit.user.list`。
 
     POST  /users/:name
     Parameters: email={email}&desc={desc}&password={password}&phone={phone}&proxyUsers={proxyUsers}
