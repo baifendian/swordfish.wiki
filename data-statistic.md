@@ -129,7 +129,7 @@ info 结构说明：
         "owner": "owner of the workflow",
         "startTime": 1468392778000,
         "endTime": 1468392778000,
-        "consume": 1000 # mill seconds,
+        "consume": 13,
         "execId": "xxx",
         "proxyUser": "abc",
         "status": 0
