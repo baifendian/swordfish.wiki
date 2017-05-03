@@ -129,7 +129,7 @@ info 结构说明：
         "owner": "owner of the workflow",
         "startTime": 1468392778000,
         "endTime": 1468392778000,
-        "consume": 13,
+        "duration": 13,
         "execId": "xxx",
         "proxyUser": "abc",
         "status": 0
@@ -153,7 +153,7 @@ info 结构说明：
 | owner | int | 是 | 工作流责任人|  |
 | startTime | long | 是 | 开始运行时间 |  |
 | endTime | long | 否 | 结束运行时间 |  |
-| consume | int | 是 | 当前的耗费时间，单位 "秒" | 3201 |
+| duration | int | 是 | 当前的耗费时间，单位 "秒" | 3201 |
 | execId | string | 是 | 执行 id |  |
 | proxyUser | string | 是 | 执行的代理用户 |  |
 | status | int | 是 | 执行状态 | |
