@@ -247,7 +247,8 @@ vi /etc/sudoers (最好用 visudo 命令)
 采用 install.sh 脚本，修改其中的变量信息，替换为正确的值。然后运行 install.sh:
 
 ```
-./install.sh
+# 其中 -r true 表示会执行配置文件的变量替换，-r false 表示不会执行替换
+./install.sh -r <true|false>
 ```
 
 另外，关于 sf.env.file 文件参见上面说明。
