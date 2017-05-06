@@ -19,7 +19,6 @@
           "running":10,
           "success":1,
           "kill":1,
-          "success":10,
           "failed": 0,
           "total":15
         }
@@ -33,7 +32,6 @@
           "running":10,
           "success":1,
           "kill":1,
-          "success":10,
           "failed": 0,
           "total":15
         }
@@ -84,7 +82,6 @@ info 结构说明：
           "running":10,
           "success":1,
           "kill":1,
-          "success":10,
           "failed": 0,
           "total":15
         }
@@ -98,7 +95,6 @@ info 结构说明：
           "running":10,
           "success":1,
           "kill":1,
-          "success":10,
           "failed": 0,
           "total":15
         }
