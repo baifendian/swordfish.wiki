@@ -57,11 +57,15 @@ info 结构说明：
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| total | int | 是 | 总的任务数 | 为下面所有数目之和 |
-| wait | int | 是 | 未运行的任务数 | |
-| running | int | 是 | 正在运行的任务数 | |
+| init | int | 是 | 初始化中的任务数 |  |
+| waiting_dep | int | 是 | 调度依赖任务中 | |
+| waiting_res | int | 是 | 调度依赖资源中 | |
+| running | int | 是 | 运行中的任务数 | |
 | success | int | 是 | 成功的任务数 | |
+| kill | int | 是 | kill的任务数 | |
 | failed | int | 是 | 失败的任务数 | |
+| dep_failed | int | 是 | 依赖失败的任务数 | |
+| total | int | 是 | 总任务数 | |
 
 # 2.统计某天的分小时级别的任务运行状态
 
@@ -119,11 +123,15 @@ info 结构说明：
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| total | int | 是 | 总的任务数 | 为下面所有数目之和 |
-| wait | int | 是 | 未运行的任务数 | |
-| running | int | 是 | 正在运行的任务数 | |
+| init | int | 是 | 初始化中的任务数 |  |
+| waiting_dep | int | 是 | 调度依赖任务中 | |
+| waiting_res | int | 是 | 调度依赖资源中 | |
+| running | int | 是 | 运行中的任务数 | |
 | success | int | 是 | 成功的任务数 | |
+| kill | int | 是 | kill的任务数 | |
 | failed | int | 是 | 失败的任务数 | |
+| dep_failed | int | 是 | 依赖失败的任务数 | |
+| total | int | 是 | 总任务数 | |
 
 # 3.工作流耗时排行
 
@@ -184,6 +192,7 @@ info 结构说明：
         "projectName": "project name",
         "workflowName": "workflow name",
         "owner": "owner of the workflow",
+        "proxyUser":test
         "times": 20
       }
     ]
@@ -203,4 +212,5 @@ info 结构说明：
 | projectName | string | 是 | 项目名称 |  |
 | workflowName | string | 是 | 工作流名称 |  |
 | owner | int | 是 | 工作流责任人 |  |
+| proxyUser | string | 是 | 工作流执行代理用户 |  |
 | times | int | 是 | 出错的次数 |  |
