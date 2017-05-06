@@ -1,0 +1,121 @@
+# 系统架构设计
+
+# 容错方案
+1.架构
+分为几个组件：
+web-server：web 服务，包括 controller、service等服务
+exec-server：主要是包括调度服务
+common：公共组件
+dao：数据访问层
+rpc：web-server 和 exec-server 的接口层
+依赖关系如下：
+
+2.调度
+2.1方案
+2.2容错处理
+目前调度系统有2个角色ExecServer和WebServer，WebServer一个实例，ExecServer有一个或多个实例。为解决服务挂掉导致状态丢失的问题。这里做如下容错设计
+1、WebServer
+WebServer端的状态数据实时更新到数据库，这块不考虑做冗余处理，如果服务挂掉，直接重启服务，然后根据数据库中的信息来构建状态数据
+WebServer端会存在如下状态数据：
+1) workflow定时调度和依赖数据，此部分数据根据数据库表来恢复
+2) workflow运行execId与运行所在execServer数据，此部分数据记录在execution_flows表，根据表中状态为运行态的数据来恢复
+WebServer启动后，会将host和端口信息写入数据库。（如果存在记录且host和端口不一致会报错，服务不能启动）
+启动时会根据execution_flows表中状态为running的execId和worker信息来重建调度运行信息。
+ExecServer管理：
+提供服务：注册ExecServer和ExecServer心跳上报。
+单独的线程检查心跳超时情况，如果有超时，将该ExecServer的workflow重新提交到其他正常的ExecServer上运行。
+2、ExecServer
+ExecServer为运行各workflow任务的服务， 各workflow执行的进度情况在数据库中有存储.
+ExecServer启动时会到数据库查找WebServer的host和端口，然后向WebServer注册。另有单独的心跳线程定时会向WebServer汇报状态信息，状态信息包括：cpu使用率，内存使用率和在执行execId列表
+execServer服务挂掉后，可通过如下方案来恢复：
+1) 如果心跳汇报失败，会启动停止服务处理，将在运行workflow全部停止，然后停止ExecServer服务。
+ 
+通信过程如下：
+
+ 
+针对一些可能出现的情况，我们分析一下：
+1.web-server 异常挂掉：挂掉之前，尽可能记录状态。但不保证。
+   运行的workflow信息在数据库中有保存，恢复时根据数据库中的信息进行恢复。 
+2.web-server 重启：重新接收到 exec-server 的信息，这里关键在于如何处理尚没有调度的服务？比如任务 A，在 9:30 需要调度，但是因为 web-server 重启时间是 9:40，该如何处理？
+被错过的调度目前不能恢复。(quartz中有保存当前调度到的时间点，应该是可以恢复，要研究quartz内部的机制)。 
+3.exec-server 挂掉：挂掉之前尽量保证任务运行完。但不保证。
+挂掉时不会尽量保证任务运行完。这块是通过web-server来保证，将挂掉exec-server上正在运行的workflow调度到其他exec-server运行。 
+4.exec-server 重启：重启之后，已经跑过的任务，如果有没有运行完的怎么办？比如，任务 A，运行了一般，有的 node 还没有开始运行，这个时候应该不运行了。
+重启后exec-server做为一个新的节点加入， （注意：这里重启时要等待web-server上该exec-server超时后才能加入，否则不让加入）。原来运行的任务会被web-server分配到其他节点，运行时会做判断，运行成功了的node不会再被运行。
+5.web-server 获悉 exec-server 心跳失败：这个时候，有两种情况，1是 exec-server 真的挂了，2是 exec-server 可能没有挂。
+web-server判断exec-server心跳超时后，会将该exec-server上的任务分配给其他exec-server运行，然后将该exec-server从exec-server列表中清除。 
+6.exec-server 获悉自己的心跳失败：这个时候，显然 exec-server 是没有挂的，但是 web-server 可能是认为 exec-server 挂了，有可能 exec-server 接收到心跳了。
+exec-server心跳失败后将自身正在运行的任务全部kill掉，然后停止自身的服务。 
+ 
+3.运行分析
+对于一个项目资源，我们定义一个变量为：
+${localfile.cache}
+
+在上传的时候，需要临时存放一下：
+项目资源是放在 ${localfile.cache}/${project-id}/resources/${resource-id}/文件
+项目的工作流资源是放在 ${localfile.cache}/${project-id}/workflows/${workflow-id}/文件
+如果 push 到了 hdfs，本地立即会进行清空。
+ 
+这里主要探讨如何实际运行一个任务的过程，我们具体的过程如下：
+1. 准备环境和目录结构:
+通过变量local.exec.base.path来定义本地运行的基本目录，后续用localExecBasePath表示
+2. 当运行一个workflow时，首先将相关的资源放到对应每个exec workflow的执行目录下，目录规则为$localExecBasePath/$projectId/$workflowId/$execId
+projectId：项目ID workflowId: workflow id execId：workflow exec ID
+    2.1）将workflow的zip文件下载到exec workflow目录下，然后解压
+    2.2) 解析对应的workflow的定义，分析出需要的项目级资源文件列表，然后将项目级资源文件下载到exec workflow目录下
+3. 然后，我们的任务就可以运行了，这里按照类型举例：
+    3.1) shell: 可能会用到 jar，以及一些配置文件，这个都是在命令里面直接指定就行了，比如命令可能是 java -classpath a.jar class-name conf/abc.properties, 那么直接用就可以了。
+    3.2) mr: 这里任务也是类似的，比如提交一个 mapreduce，为 "bin/hadoop jar hadoop-mapreduce-examples-<ver>.jar wordcount -files dir1/dict.txt#dict1,dir2/dict.txt#dict2 -archives mytar.tgz#tgzdir input output"
+    3.3) spark/java: 这里任务也是类似的，不再详述
+那么我们如何去描述一个任务是需要一些资源的？以及如何去表达一个 nodes？
+比如我描述一个 node 为：
+# shell
+{
+    "script":"ls -l; echo $[yyyy-MM-dd/HH:mm:ss-1/24]; echo $[month_begin(yyyyMMdd,1)]",
+    "resources":[{ "res": "ABC.conf", "scope": "project" }]
+}
+这样我们就知道，ABC.conf是我们需要下载的项目资源了。
+如果不是项目级别的资源，不需要放到 resources 这个 key 里面来，因为在代码中直接引用就行了。比如：
+# shell
+{
+  "command": "#!/bin/bash\njava -classpath test.jar com.baifendian.test.QuickSort"
+}
+因为上传的压缩文件一起解压了，会包含 test.jar，所以是没有问题的。
+ 
+目录结构可能是这样：
+localExecBasePath/
+   project-id/
+     workflow-id/
+       exec-id-1/    // 定期清理
+         该执行 id 的解压文件，shell 脚本
+         使用的项目级资源文件
+       exec-id-2/   // 定期清理
+         该执行 id 的解压文件，shell 脚本
+对于每个执行，首先会将相应的 workflow zip 解压到里面来，并且生成一个 shell 脚本。
+
+# 相关目录说明
+
+* 上传 "工作流/资源" 目录
+用途：上传的时候使用，先放在本地，然后上传到 HDFS 中。
+1.1资源文件
+${local-resource-root-dir}/:projectId/resources/
+资源文件放在上面的目录下，一般来说，一个资源 "id/name" 对应了一个资源文件。
+资源的命名是用资源名称命名的。
+1.2工作流文件
+${local-resource-root-dir}/:projectId/workflows/
+工作流文件放在上面的目录下，一般来说，一个工作流 "id/name" 对应了一个文件。
+工作流的命名是用 工作流名称+".zip" 命名的。
+
+* 下载 "工作流/资源" 目录
+用途：上传的资源都会放到 HDFS 上。
+1.1资源文件
+${hdfs-resource-root-dir}/:projectId/resources/
+1.2工作流文件
+${hdfs-resource-root-dir}/:projectId/workflows/
+
+* 本地的执行目录
+用途：本地执行的工作目录。
+${local-exec-root-dir}/:projectId/:workflowId/:execId
+ 
+注意：${local-resource-root-dir} 和 ${exec-root-dir} 一般是不同的。
+
