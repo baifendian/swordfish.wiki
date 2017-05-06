@@ -13,21 +13,29 @@
       {
         "date": 1468391778000, # 注意是某天的，可以格式化为 yyyy-MM-dd
         "info": {
+          "init":1,
+          "waiting_dep":1,
+          "waiting_res":1,
           "running":10,
-          "total":50,
-          "wait": 30,
+          "success":1,
+          "kill":1,
           "success":10,
-          "failed": 0
+          "failed": 0,
+          "total":15
         }
       },
       {
         "date": 1468392778000,
         "info": {
+          "init":1,
+          "waiting_dep":1,
+          "waiting_res":1,
           "running":10,
-          "total":50,
-          "wait": 30,
+          "success":1,
+          "kill":1,
           "success":10,
-          "failed": 0
+          "failed": 0,
+          "total":15
         }
       }
     ]
@@ -70,21 +78,29 @@ info 结构说明：
       {
         "hour": 0, # 0 ~23
         "info": {
+          "init":1,
+          "waiting_dep":1,
+          "waiting_res":1,
           "running":10,
-          "total":50,
-          "wait": 30,
+          "success":1,
+          "kill":1,
           "success":10,
-          "failed": 0
+          "failed": 0,
+          "total":15
         }
       },
       {
         "hour": 1,
         "info": {
+          "init":1,
+          "waiting_dep":1,
+          "waiting_res":1,
           "running":10,
-          "total":50,
-          "wait": 30,
+          "success":1,
+          "kill":1,
           "success":10,
-          "failed": 0
+          "failed": 0,
+          "total":15
         }
       }
     ]
