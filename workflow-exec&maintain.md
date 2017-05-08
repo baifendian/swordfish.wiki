@@ -108,7 +108,7 @@ executions 说明：
 | execId | int | 是 | 执行的 id |  |
 | projectName | string | 是 | 项目名称 | |
 | workflowName | string | 是 | 工作流名称 | |
-| execType | string | 是 | 执行类型 | |
+| execType | enum | 是 | 执行类型 | |
 | submitTime | long | 是 | 提交的起始时间 | |
 | startTime | long | 是 | 执行的起始时间 | |
 | endTime | long | 否 | 执行的结束时间 | |
