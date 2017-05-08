@@ -9,7 +9,7 @@
     Status: 201 Created
     {
       "name": "bdi_db",
-      "type": "mysql",
+      "type": "MYSQL",
       "desc": "bdi 数据库",
       "parameter": {
           "address":"jdbc:mysql://172.18.1.22:3306",
@@ -96,7 +96,7 @@
     [
       {
         "name": "bdi_db",
-        "type": "mysql",
+        "type": "MYSQL",
         "desc": "bdi 数据库",
         "parameter": {
           "address":"jdbc:mysql://172.18.1.22:3306",
@@ -122,7 +122,7 @@
     [
       {
         "name": "bdi_db",
-        "type": "mysql",
+        "type": "MYSQL",
         "desc": "bdi 数据库",
         "parameter": {
           "address":"jdbc:mysql://172.18.1.22:3306",
