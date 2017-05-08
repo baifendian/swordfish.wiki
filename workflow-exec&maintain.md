@@ -147,7 +147,7 @@ executions 说明：
             "nodes": [{
                 "name": "node1",
                 "desc": "run mapreduce task",
-                "type": "mr",
+                "type": "MR",
                 "startTime": 1468391778000, 
                 "endTime": 1468391791000, 
                 "parameter": {...},
