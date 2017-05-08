@@ -40,7 +40,7 @@
 | maxTryTimes | int | 否 | 失败重试次数 | 如果为 1 表示就运行一次, 默认为 1, 不重试 |
 | failurePolicy | enum | 否 | 失败之后的策略 | `END` 停止所有的 node 运行，`CONTINUE`-尽量执行，默认为 `END` |
 | depWorkflows | jsonArray | 否 | 工作流的依赖关系 | 默认没有依赖，示例：`[{"projectName":"xxx", "workflowName":"yyy"}, ...]` |
-| depPolicy | string | 否 | 工作流依赖执行的策略 | 默认是 `NO_DEP_PRE`，不依赖上一调度周期，`DEP_PRE` 表示依赖 |
+| depPolicy | enum | 否 | 工作流依赖执行的策略 | 默认是 `NO_DEP_PRE`，不依赖上一调度周期，`DEP_PRE` 表示依赖 |
 | timeout | int | 否 | 超时时间，超时则发邮件 | 单位: 秒, 默认为: 1800, 有效值 (0,43200] |
 
 schedule 参数说明：
