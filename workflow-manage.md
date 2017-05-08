@@ -23,7 +23,7 @@
         "nodes": [{
             "name": "node1",
             "desc": "run mapreduce task",
-            "type": "mr",
+            "type": "MR",
             "parameter": {...},
             "dep": ["nodex", "nodey"],
             "extras": {...}
