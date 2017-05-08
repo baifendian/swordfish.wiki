@@ -148,13 +148,13 @@ udfs 描述：
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| mainClass | string | 是 | 同 `mr` | |
-| mainJar | jsonObject | 是 | 同 `mr` |
-| args | string | 否 | 同 `mr` | **这里支持变量替换** |
-| properties | jsonObject | 否 | 同 `mr` | 这里对应 --conf |
-| files | jsonArray | 否 | 同 `mr` | 这里对应 --files |
-| archives | jsonArray | 否 | 同 `mr` | 这里对应 --archives |
-| libJars | jsonArray | 否 | 同 `mr` | 这里对应 --jars |
+| mainClass | string | 是 | 同 `MR` | |
+| mainJar | jsonObject | 是 | 同 `MR` |
+| args | string | 否 | 同 `MR` | **这里支持变量替换** |
+| properties | jsonObject | 否 | 同 `MR` | 这里对应 --conf |
+| files | jsonArray | 否 | 同 `MR` | 这里对应 --files |
+| archives | jsonArray | 否 | 同 `MR` | 这里对应 --archives |
+| libJars | jsonArray | 否 | 同 `MR` | 这里对应 --jars |
 | deployMode | enum | 否 | 部署模式 | 可选值只有 `cluster`，默认也是 `cluster` |
 | driverMemory | int | 否 | 单位 M, driver 的内存大小 | 默认为：512，对应 --driver-memory |
 | driverCores | int | 否 | driver 的 cores 数目 | 默认为：1，对应 --driver-cores |
