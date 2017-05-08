@@ -31,8 +31,8 @@ mainJar 及 libJars 数组中每个元素说明：
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| scope | enum | 否 | 资源域 | 可取值有 `project`-表示项目级别的资源，`workflow`-表示工作流级别的资源，默认为 `project` |
-| res | string | 是 | 资源名称 | 如果 `scope` 是 `project`, 会根据 `res` 取项目级别的资源，如果是 `workflow`，直接引用的是本地的文件 |
+| scope | enum | 否 | 资源域 | 可取值有 `PROJECT`-表示项目级别的资源，`WORKFLOW`-表示工作流级别的资源，默认为 `PROJECT` |
+| res | string | 是 | 资源名称 | 如果 `scope` 是 `PROJECT`, 会根据 `res` 取项目级别的资源，如果是 `WORKFLOW`，直接引用的是本地的文件 |
 
 properties 说明：
 
@@ -61,7 +61,7 @@ files/archives 说明：
     {
       "mainClass": "com.baifendian.mr.WordCount",
       "mainJar": {
-          "scope": "project", // project level
+          "scope": "PROJECT", // project level
           "res": "wordcount-examples.jar"
       },
       "args": "/user/joe/wordcount/input /user/joe/wordcount/output",
@@ -77,7 +77,7 @@ files/archives 说明：
           "res": "ABC.conf",
           "alias": "aa"
         }, {
-          "scope": "workflow", // workflow level
+          "scope": "WORKFLOW", // workflow level
           "res": "conf/HEL.conf",
           "alias": "hh"
         }
@@ -88,7 +88,7 @@ files/archives 说明：
         }
       ],
       "libJars": [{
-          "scope": "workflow", 
+          "scope": "WORKFLOW", 
           "res": "lib/tokenizer-0.1.jar"
         }
       ]
@@ -132,7 +132,7 @@ udfs 描述：
           "func": "upper",
           "className": "com.baifendian.example.UpperUtils",
           "libJars": [{
-            "scope": "project",
+            "scope": "PROJECT",
             "res": "upper-0.1.jar"
           }]
         }]
@@ -167,7 +167,7 @@ udfs 描述：
     {
       "mainClass": "com.baifendian.spark.WordCount",
       "mainJar": {
-          "scope": "project", // project level
+          "scope": "PROJECT", // project level
           "res": "spark-wc-examples.jar"
       },
       "args": "/user/joe/wordcount/input /user/joe/wordcount/output",
@@ -183,7 +183,7 @@ udfs 描述：
           "res": "ABC.conf",
           "alias": "aa"
         }, {
-          "scope": "workflow", // workflow level
+          "scope": "WORKFLOW", // workflow level
           "res": "conf/HEL.conf",
           "alias": "hh"
         }
@@ -194,7 +194,7 @@ udfs 描述：
         }
       ],
       "libJars": [{
-          "scope": "workflow", 
+          "scope": "WORKFLOW", 
           "res": "lib/tokenizer-0.1.jar"
         }
       ],
@@ -236,7 +236,7 @@ udfs 描述：
     {
       "script": "#!/bin/bash\npwd\njava -classpath examples.jar com.baifendian.example.HelloWorld",
       "resources": [{
-          "scope": "project", // project level
+          "scope": "PROJECT", // project level
           "res": "examples.jar"
         }
       ]
