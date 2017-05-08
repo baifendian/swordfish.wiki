@@ -2,42 +2,13 @@
 
 当前支持的数据源类型包括：
 
-* mysql
-* oracle
-* mongodb
-* hbase
-* ftp
+* MYSQL
+* ORACLE
+* MONGODB
+* HBASE
+* FTP
 
-# 1.mysql/oracle 的数据源结构
-
->说明：这里主要描述了关系型数据库的连接参数。
-
-| 参数 | 类型 | 是否必选 | 描述 | 说明 |
-| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| address | string | 是 | 数据源的 jdbc 地址 | jdbc:mysql://{ip-address}:{port} |
-| database | string | 是 | 该数据源对应的数据库名 | test |
-| user | string | 是 | 数据库对应的用户名 | root |
-| password | string | 是 | 数据库对应的密码 | 123456 |
-| autoReconnect | bool | 否 | 当数据库连接丢失时是否自动连接 | 默认为 false |
-| maxReconnect | int | 否 | 如果 autoReconnect 为 true, 此参数为重试次数 | 默认为 3 |
-| initialTimeout | int | 否 | 如果 autoReconnect 为 true, 此参数为重新连接前等待的秒数 | 默认为 3 |
-| useUnicode | bool | 否 | 是否使用 unicode 输出 | 默认为 false |
-| characterEncoding | string | 否 | 如果 useUnicode 为 true, 该参数指定 encoding 类型 | 默认为 UTF-8 |
-
-示例：
-
-    {
-      "address": "jdbc:mysql://host:3306",
-      "database": "test",
-      "user": "root",
-      "password": "123456",
-      "autoReconnect": true,
-      "maxReconnect": 3,
-      "useUnicode": true,
-      "characterEncoding": "UTF-8"
-    }
-
-# 2.oracle 的数据源结构
+# 1.MYSQL 的数据源结构
 
 >说明：这里主要描述了关系型数据库的连接参数。
 
@@ -66,7 +37,36 @@
       "characterEncoding": "UTF-8"
     }
 
-# 3.mongodb 的数据源结构
+# 2.ORACLE 的数据源结构
+
+>说明：这里主要描述了关系型数据库的连接参数。
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| address | string | 是 | 数据源的 jdbc 地址 | jdbc:mysql://{ip-address}:{port} |
+| database | string | 是 | 该数据源对应的数据库名 | test |
+| user | string | 是 | 数据库对应的用户名 | root |
+| password | string | 是 | 数据库对应的密码 | 123456 |
+| autoReconnect | bool | 否 | 当数据库连接丢失时是否自动连接 | 默认为 false |
+| maxReconnect | int | 否 | 如果 autoReconnect 为 true, 此参数为重试次数 | 默认为 3 |
+| initialTimeout | int | 否 | 如果 autoReconnect 为 true, 此参数为重新连接前等待的秒数 | 默认为 3 |
+| useUnicode | bool | 否 | 是否使用 unicode 输出 | 默认为 false |
+| characterEncoding | string | 否 | 如果 useUnicode 为 true, 该参数指定 encoding 类型 | 默认为 UTF-8 |
+
+示例：
+
+    {
+      "address": "jdbc:oracle://host:3306",
+      "database": "test",
+      "user": "root",
+      "password": "123456",
+      "autoReconnect": true,
+      "maxReconnect": 3,
+      "useUnicode": true,
+      "characterEncoding": "UTF-8"
+    }
+
+# 3.MONGODB 的数据源结构
 
 >说明：这里主要描述了 mongodb 的连接参数。
 
@@ -87,7 +87,7 @@
       "database": "test"
     }
 
-# 4.hbase 的数据源结构
+# 4.HBASE 的数据源结构
 
 >说明：这里主要描述了 hbase 的连接参数，为 hbase 的连接参数，当前支持版本是 1.1+。
 
@@ -105,7 +105,7 @@
       "zkPort":2181
     }
 
-# 5.ftp 的数据源结构
+# 5.FTP 的数据源结构
 
 >说明：这里主要描述了 ftp 的连接参数。
 
