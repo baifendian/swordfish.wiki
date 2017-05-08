@@ -2,18 +2,18 @@
 
 当前支持的任务类型包括：
 
-* mr: map-reduce
-* hql: hive-sql
-* presto
-* spark: spark 批任务
-* spark-streaming: spark 流任务
-* shell
-* import: 指的是将 关系型/Nosql 数据库导入到 Hive/HDFS 的过程
-* export: 与 `import` 相反
-* upload: 本地文件上传到 Hive/HDFS 中
-* virtual: 无实际意义，用于做节点间的依赖同步
+* MR: map-reduce
+* HQL: hive-sql
+* PRESTO
+* SPARK: spark 批任务
+* SPARK_STREAMING: spark 流任务
+* SHELL
+* IMPORT: 指的是将 关系型/Nosql 数据库导入到 Hive/HDFS 的过程
+* EXPORT: 与 `import` 相反
+* UPLOAD: 本地文件上传到 Hive/HDFS 中
+* VIRTUAL: 无实际意义，用于做节点间的依赖同步
 
-# 1.mr 任务的参数信息
+# 1.MR 任务的参数信息
 
 >说明：这里描述了 map-reduce 对应的配置参数信息。
 
@@ -105,7 +105,7 @@ files/archives 说明：
 
     hadoop jar wordcount-examples.jar com.baifendian.mr.WordCount -Dwordcount.case.sensitive=true -Dstopwords=the,who,a,then -files ABC.conf#aa,conf/HEL.conf#hh -libjars lib/tokenizer-0.1.jar -archives JOB.zip#jj /user/joe/wordcount/input /user/joe/wordcount/output
 
-# 2.hql 任务的参数信息
+# 2.HQL 任务的参数信息
 
 >说明：描述一个 hive-sql 的参数信息。
 
@@ -138,11 +138,11 @@ udfs 描述：
         }]
     }
 
-# 3.presto 任务的参数信息
+# 3.PRESTO 任务的参数信息
 
 **待定**
 
-# 4.spark/spark-streaming 任务的参数信息
+# 4.SPARK/SPARK_STREAMING 任务的参数信息
 
 >说明：spark 是完成批处理任务的，spark-streaming 是完成流式任务的，它们的参数配置信息是一样的。
 
@@ -222,7 +222,7 @@ udfs 描述：
                  --conf "stopwords=the,who,a,then" \
                  spark-wc-examples.jar /user/joe/wordcount/input /user/joe/wordcount/output
 
-# 5.shell 任务的参数信息
+# 5.SHELL 任务的参数信息
 
 >说明：shell 任务是一种非常灵活的任务类型，用户可以在 shell 中完成完成很多原生没有提供的工作，比如运行一个 java/python 查询，甚至是完成一个 mr 或者 spark 任务的提交。
 
@@ -242,25 +242,19 @@ udfs 描述：
       ]
     }
 
-# 6.import 任务的参数信息
+# 6.IMPORT 任务的参数信息
 
->当前支持的导入方式为： mysql/oracle/sql-server => hive/hdfs，ftp => hdfs。
+## 6.1.导入到 HIVE
 
-## 6.1.导入到 hive
+## 6.2.导入到 HDFS
 
-## 6.2.导入到 hdfs
+# 7.EXPORT 任务的参数信息
 
-# 7.export 任务的参数信息
+## 7.1.导出到 MYSQL
 
->当前支持的导出方式为： hive => mysql/oracle/sql-server/mongodb/hbase094x/hbase11x。
+## 7.2.导出到 MONGODB
 
-## 7.1.导出到 mysql/oracle/sql-server
-
-## 7.2.导出到 mongodb
-
-## 7.3.导出到 hbase
-
-# 8.upload 任务的参数信息
+# 8.UPLOAD 任务的参数信息
 
 >说明：指的是将文件上传到 HIVE 表中。
 
@@ -304,7 +298,7 @@ mappingRelation 中每个元素说明如下：
       "writerMode": "insert"
     }
 
-# 9.virtual 任务的参数信息
+# 9.VIRTUAL 任务的参数信息
 
 >说明：该任务类型实际上是作为依赖使用，比如在一个 DAG 中，任务 `D、E` 需要依赖 `A、B、C` 完成，这个时候可以配置一个虚拟结点 `V` 依赖 `A、B、C`，而 `D、E` 只需要依赖 `V` 即可。
 
