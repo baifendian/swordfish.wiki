@@ -222,17 +222,6 @@ executor.flowrunner.threads=20
 executor.noderunner.threads=100
 ```
 
-plugin_jobs.xml 配置说明，作业插件配置信息，包括作业类型名及对应的class类名：
-```
-<pluginJobs>
-    <pluginJob>
-        <name>UPLOAD</name>
-        <className>com.baifendian.swordfish.execserver.job.upload.UploadJob</className>
-        <isLongJob>false</isLongJob>
-    </pluginJob>
-</pluginJobs>
-```
-
 由于 exec-server 通过 sudo 方式来实现作业由指定用户执行，这里启动 exec-server 服务的用户需要开通 sudo 权限，另为避免以下错误 "sudo: sorry, you must have a tty to run sudo" 需做如下修改：
 ```
 vi /etc/sudoers (最好用 visudo 命令)
