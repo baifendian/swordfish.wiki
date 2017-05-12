@@ -4,7 +4,7 @@
 
 对于上面的 ETL，我在 `20170308` 号去运行它是没有问题的，但是，后面每天调度之前都需要修改时间，这显然是不可取的，合理的做法是改为这样：
 
-    SELECT product_id, avg(price) FROM tb_order WHERE dt='{date-variant}' GROUP BY product_id;
+    SELECT product_id, avg(price) FROM tb_order WHERE dt='${date-variant}' GROUP BY product_id;
 
 实际调度的时候，这个 `date-variant` 会根据调度的日期来进行替换，是一个动态的值。
 
