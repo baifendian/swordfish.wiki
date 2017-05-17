@@ -65,8 +65,9 @@ base_config.properties 中的重要配置：
 prohibit.user.list=
 
 # 执行任务的环境变量文件，由于各工作流的执行用户是不一样的，这里配置全局的环境变量信息，如 
-# HADOOP_HOME，PATH 等。另注意该文件存放路径需保证各执行用户有访问权限
-sf.env.file=~/.sf_env.sh
+# HADOOP_HOME，PATH 等。
+# 另注意该文件存放路径需保证各执行用户有访问权限，且需要是绝对路径。
+sf.env.file=/home/swordfish/.sf_env.sh
 ```
 具体 sf.env.file 文件的示例(该文件需要具备 0777 权限)：
 
