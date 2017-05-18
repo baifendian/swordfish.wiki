@@ -7,7 +7,7 @@
 
 # 1.创建工作流
 
->说明：对应项目 "有修改权限的用户和项目所有者" 可以创建。新增一个工作流到调度系统，不包含调度周期的配置。**另外长任务类型不能混合其它类型的任务，并且如果是长任务，则只有有一个工作节点**。
+>说明：对应项目 "有修改权限的用户和项目所有者" 可以创建。新增一个工作流到调度系统，不包含调度周期的配置。**当前工作流不支持长任务**。
 
     POST    /projects/:project-name/workflows/:workflow-name
     Parameters: desc={desc}&proxyUser={proxyUser}&queue={queueName}&data={data}&file={zipfile}&extras={extras}
@@ -80,7 +80,7 @@ nodes 中每个结点参数描述如下：
 
 # 2.修改并创建工作流
 
->说明：对应项目 "有修改权限的用户和项目所有者" 能够修改工作流。**另外长任务类型不能混合其它类型的任务，并且如果是长任务，则只有有一个工作节点**。
+>说明：对应项目 "有修改权限的用户和项目所有者" 能够修改工作流。**当前工作流不支持长任务**。
 
     PUT  /projects/:project-name/workflows/:workflow-name
     内容上传的 Content-Type 使用：multipart/form-data
@@ -92,7 +92,7 @@ nodes 中每个结点参数描述如下：
 
 # 3.修改工作流
 
->说明：对应项目 "有修改权限的用户和项目所有者" 能够修改工作流。**另外长任务类型不能混合其它类型的任务，并且如果是长任务，则只有有一个工作节点**。
+>说明：对应项目 "有修改权限的用户和项目所有者" 能够修改工作流。**当前工作流不支持长任务**。
 
     PATCH  /projects/:project-name/workflows/:workflow-name
     内容上传的 Content-Type 使用：multipart/form-data
