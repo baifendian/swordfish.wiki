@@ -135,7 +135,7 @@ node 描述如下：
       }
     ]
 
-# 8.查询具体当个流任务运行详情
+# 8.查询具体某个流任务运行详情
 
     GET /projects/:project-name/streaming/:name
       
