@@ -125,7 +125,7 @@ nodes 中每个结点参数描述如下：
 
 # 5.修改项目的全局配置信息
 
->说明：对应项目 "有修改权限的用户和项目所有者" 能够修改工作流。
+>说明：对应项目 "有修改权限的用户和项目所有者" 能够修改工作流。**注意，这个修改对流任务也有效**。
 
     PUT  /projects/:project-name/workflows-conf
     Parameters: queue={queue}&proxyUser={proxyUser}
