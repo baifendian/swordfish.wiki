@@ -1,57 +1,159 @@
 # 1.创建流任务
 
-> 说明：直接执行一个流任务，对项目 "有写和执行权限的用户和项目所有者" 可以直接运行。注意运行的时候，流任务必须是没有运行的才可以，需要先停止。如果流任务不存在
+> 说明：创建一个流任务，对项目 "有写和执行权限的用户和项目所有者" 可以直接运行。
 
-    POST  /executor/streaming/:name
-    Parameters: projectName={projectName}&proxyUser={proxyUser}&queue={queueName}&node={node}&userDefParams={userDefParams}&notifyType={notifyType}&notifyMails={notifyMails}&extras={extras}
-
+    POST  /projects/:project-name/streaming/:name
+    Parameters: desc={desc}&node={node}&userDefParams={userDefParams}&extras={extras}
+     
     Response:
-    Status: 200 OK
-
-参数说明：
+    Status: 201 Created
+    {
+      "name": "user_stat",
+      "desc": "统计用户信息的流任务",
+      "projectName": "bdi",
+      "node": {
+        "name": "node1",
+        "desc": "run spark task",
+        "type": "SPARK_STREAMING",
+        "parameter": {...},
+        "extras": {...}
+      },
+      "userDefParams": [{
+        "prop": "year",
+        "value": "$[yyyy]"
+        }
+      ]
+      "createTime": 1468391778000,
+      "modifyTime": 1468391778000,
+      "owner": "bdi_user",
+      "extras": {...}
+    }
+ 
+请求参数：
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| projectName | string | 是 | 项目名称 | |
-| proxyUser | string | 是 | 代理用户名称 | |
-| queue | string | 是 | 执行队列 | |
-| node | string | 是 | 流任务节点信息 | node 的配置见：[[任务描述|node desc]] |
+| desc | string | 是 | 流任务的描述 | 长度为 [0,256] |
+| node | jsonObject | 是 | 流任务节点信息 | 为 json 对象，详见：[[任务描述|node desc]] |
 | userDefParams | jsonArray | 否 | 自定义参数配置 | 为 json 数组，关于自定义参数相关内容，详见：[[参数说明|parameter desc]] |
-| notifyType | enum | 否 | 报警类型 | |
-| notifyMails | jsonArray | 否 | 报警邮箱列表 | |
+| extras | jsonObject | 否 | 流任务扩展信息 | 为 json 对象，实际运行不会解析该参数 |
+
+node 描述如下：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| name | string | 是 | 节点名称 | |
+| desc | string | 否 | 节点描述 | |
+| type | string | 是 | 节点类型 | 节点类型参考：[[任务描述|node desc]] |
+| parameter | jsonObject | 是 | 参数配置 | json 的参数形式，不同任务类型的值不一样 jsonObject, 见：[[任务描述|node desc]] |
+| dep | jsonArray | 否 | 依赖节点 | 当前节点所依赖的前置节点名列表 |
 | extras | jsonObject | 否 | 结点扩展信息 | 为 json 对象，实际运行不会解析该参数 |
 
 # 2.修改并创建流任务
 
+>说明：对应项目 "有修改权限的用户和项目所有者" 能够修改流任务。
+
+    PUT  /projects/:project-name/streaming/:name
+    Parameters: desc={desc}&node={node}&userDefParams={userDefParams}&extras={extras}
+
+    Response:
+    Status: 200 OK
+
+请求和返回同上。
+
 # 3.修改流任务
 
-# 4.查询流任务信息
+>说明：对应项目 "有修改权限的用户和项目所有者" 能够修改流任务。
 
-> 说明：查询一个流任务的执行，对项目 "有读权限的用户和项目所有者" 可以查询流任务的运行。
+    PUT  /projects/:project-name/streaming/:name
+    Parameters: desc={desc}&node={node}&userDefParams={userDefParams}&extras={extras}
 
-    GET /streaming/:name
+    Response:
+    Status: 200 OK
+
+请求说明：所有参数都是可选的。
+
+请求和返回同上。
+
+# 4.删除流任务
+
+>说明：对应项目 "有修改权限的用户和项目所有者" 能够删除流任务，只有停止的流任务才能删除。
+
+    DELETE  /projects/:project-name/streaming/:name
+  
+    Response:
+    Status: 204 No Content
+
+# 5.执行流任务
+
+>说明：对项目 "有执行权限的用户和项目所有者" 可以发起流任务的运行。
+
+    POST /projects/:project-name/streaming/:name
+    Parameters: proxyUser={proxyUser}&queue={queueName}
 
     Response:
     Status: 200 OK
     {
-      "logLink": "application_1494488429167_0036"
+      "execId": 1379
     }
-
-# 5.删除流任务
-
-# 6.执行流任务
 
 # 7.停止流任务
 
-> 说明：停止一个流任务的执行，对项目 "有写和执行权限的用户和项目所有者" 可以停止流任务的运行。
+>说明：停止某个正在运行的任务，所属项目 "有执行权限的用户和项目所有者可以 `kill` 正在运行的任务"。
 
-    POST /streamg/:name/kill
+    POST    /executors/:execId/kill
 
     Response:
     Status: 200 OK
 
 # 8.查看流任务
 ## 8.1.查询项目下所有流任务
+>说明：对应项目 "有查看权限的用户和项目所有者" 能够查询。
+
+## 7.1.查询项目下所有工作流
+
+>该 API 不会返回工作流的配置详情。
+
+    GET /projects/:project-name/workflows
+  
+    Response:
+    Status: 200 OK
+    [
+      {
+        "name": "bdi_base_workflow",
+        "desc": "bdi基础数据加工工作流",
+        "projectName": "bdi",
+        "createTime": 1468391778000,
+        "modifyTime": 1468391778000,
+        "proxyUser": "bdi",
+        "queue": "myqueue",
+        "owner": "bdi_user",
+        "extras": {...}
+      }
+    ]
+
+## 7.2.查询工作流详情
+
+    GET /projects/:project-name/workflows/:workflow-name
+      
+    Response:
+    Status: 200 OK
+    [
+      {
+        "name": "bdi_base_workflow",
+        "desc": "bdi基础数据加工工作流",
+        "data": {
+          ...
+        },
+        "projectName": "bdi",
+        "createTime": 1468391778000,
+        "modifyTime": 1468391778000,
+        "proxyUser": "bdi",
+        "queue": "myqueue",
+        "owner": "bdi_user",
+        "extras": {...}
+      }
+    ]
 
 ## 8.2.查询项目下单个流任务详情
 
