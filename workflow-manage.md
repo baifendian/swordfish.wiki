@@ -80,7 +80,7 @@ nodes 中每个结点参数描述如下：
 
 # 2.修改并创建工作流
 
->说明：对应项目 "有修改权限的用户和项目所有者" 能够修改工作流。**当前工作流不支持长任务**。
+>说明：对应项目 "有修改权限的用户和项目所有者" 能够修改工作流。工作流若不存在，则会新增。**当前工作流不支持长任务**。
 
     PUT  /projects/:project-name/workflows/:workflow-name
     内容上传的 Content-Type 使用：multipart/form-data
