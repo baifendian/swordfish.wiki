@@ -22,7 +22,7 @@
         "prop": "year",
         "value": "$[yyyy]"
         }
-      ]
+      ],
       "createTime": 1468391778000,
       "modifyTime": 1468391778000,
       "owner": "bdi_user",
@@ -86,7 +86,7 @@ node 描述如下：
 
 # 5.执行流任务
 
->说明：对项目 "有执行权限的用户和项目所有者" 可以发起流任务的运行。
+>说明：对项目 "有执行权限的用户和项目所有者" 可以发起流任务的运行。必须是停止的任务才能继续执行，否则会报错。
 
     POST /projects/:project-name/streaming/:name
     Parameters: proxyUser={proxyUser}&queue={queueName}
@@ -94,32 +94,29 @@ node 描述如下：
     Response:
     Status: 200 OK
     {
-      "execId": 1379
+      "execId": 111
     }
 
-# 7.停止流任务
+# 6.停止流任务
 
 >说明：停止某个正在运行的任务，所属项目 "有执行权限的用户和项目所有者可以 `kill` 正在运行的任务"。
 
-    POST    /executors/:execId/kill
+    POST  /streaming/:execId/kill
 
     Response:
     Status: 200 OK
 
-# 8.查看流任务
-## 8.1.查询项目下所有流任务
+# 7.查看项目下所有流任务及其运行详情
+
 >说明：对应项目 "有查看权限的用户和项目所有者" 能够查询。
 
-## 7.1.查询项目下所有工作流
-
->该 API 不会返回工作流的配置详情。
-
-    GET /projects/:project-name/workflows
+    GET /projects/:project-name/streaming
   
     Response:
     Status: 200 OK
     [
       {
+        "execId": 111,
         "name": "bdi_base_workflow",
         "desc": "bdi基础数据加工工作流",
         "projectName": "bdi",
@@ -128,40 +125,39 @@ node 描述如下：
         "proxyUser": "bdi",
         "queue": "myqueue",
         "owner": "bdi_user",
-        "extras": {...}
+        "extras": {...},
+        "submitTime": 1468391778000,
+        "startTime": 1468391778000,
+        "submitUser": "the user of submit workflow",
+        "proxyUser": "bdi",
+        "queue": "myqueue",
+        "status": 2
       }
     ]
 
-## 7.2.查询工作流详情
+# 8.查询具体当个流任务运行详情
 
-    GET /projects/:project-name/workflows/:workflow-name
+    GET /projects/:project-name/streaming/:name
       
     Response:
     Status: 200 OK
     [
       {
+        "execId": 111,
         "name": "bdi_base_workflow",
         "desc": "bdi基础数据加工工作流",
-        "data": {
-          ...
-        },
         "projectName": "bdi",
         "createTime": 1468391778000,
         "modifyTime": 1468391778000,
         "proxyUser": "bdi",
         "queue": "myqueue",
         "owner": "bdi_user",
-        "extras": {...}
+        "extras": {...},
+        "submitTime": 1468391778000,
+        "startTime": 1468391778000,
+        "submitUser": "the user of submit workflow",
+        "proxyUser": "bdi",
+        "queue": "myqueue",
+        "status": 2,
       }
     ]
-
-## 8.2.查询项目下单个流任务详情
-
-
-
-> 说明：删除一个流任务的执行，对项目 "有写和执行权限的用户和项目所有者" 可以删除流任务的运行，删除前需要确保任务已经停止。
-
-    DELETE /streaming/:name
-
-    Response:
-    Status: 200 OK
