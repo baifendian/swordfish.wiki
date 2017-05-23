@@ -239,6 +239,8 @@ vi /etc/sudoers (最好用 visudo 命令)
 ```
 # 其中 -r true 表示会执行配置文件的变量替换，-r false 表示不会执行替换
 ./install.sh -r <true|false>
+
+# 需要注意的是，这种方案不仅会完成配置，还会启停服务
 ```
 
 另外，关于 sf.env.file 文件参见上面说明。
@@ -261,6 +263,8 @@ cd {swordfish_source_code_home}/target/swordfish-all-{version}/swordfish-master-
 ```
 
 * 3.启停 Worker
+
+> 说明：启动 Worker 的用户，必须具有 sudo 权限，且是免密码方式。
 
 ```
 cd {swordfish_source_code_home}/target/swordfish-all-{version}/swordfish-exec-server-{version}
