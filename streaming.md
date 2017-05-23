@@ -51,7 +51,7 @@ node 描述如下：
 
 # 2.修改并创建流任务
 
->说明：对应项目 "有修改权限的用户和项目所有者" 能够修改流任务。
+>说明：对应项目 "有修改权限的用户和项目所有者" 能够修改流任务。工作流若不存在，则会新增。
 
     PUT  /projects/:project-name/streaming/:name
     Parameters: desc={desc}&node={node}&userDefParams={userDefParams}&extras={extras}
