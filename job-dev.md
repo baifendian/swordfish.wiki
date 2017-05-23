@@ -64,6 +64,8 @@ public interface Job {
 该类提供的主要方法如下：
 
 ```
+public abstract class BaseParam {
+
   /**
    * 校验参数是否合法 (需要校验的子类 @Override 该方法)
    *
@@ -74,4 +76,5 @@ public interface Job {
   }
 
   ......
+}
 ```
