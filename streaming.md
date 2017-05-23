@@ -1,6 +1,6 @@
-# 1.执行流任务
+# 1.创建流任务
 
-> 说明：直接执行一个流任务，对项目 "有写和执行权限的用户和项目所有者" 可以直接运行。注意运行的时候，流任务必须是没有运行的才可以，需要先停止。
+> 说明：直接执行一个流任务，对项目 "有写和执行权限的用户和项目所有者" 可以直接运行。注意运行的时候，流任务必须是没有运行的才可以，需要先停止。如果流任务不存在
 
     POST  /executor/streaming/:name
     Parameters: projectName={projectName}&proxyUser={proxyUser}&queue={queueName}&node={node}&userDefParams={userDefParams}&notifyType={notifyType}&notifyMails={notifyMails}&extras={extras}
@@ -21,7 +21,11 @@
 | notifyMails | jsonArray | 否 | 报警邮箱列表 | |
 | extras | jsonObject | 否 | 结点扩展信息 | 为 json 对象，实际运行不会解析该参数 |
 
-# 2.查询流任务
+# 2.修改并创建流任务
+
+# 3.修改流任务
+
+# 4.查询流任务信息
 
 > 说明：查询一个流任务的执行，对项目 "有读权限的用户和项目所有者" 可以查询流任务的运行。
 
@@ -33,16 +37,25 @@
       "logLink": "application_1494488429167_0036"
     }
 
-# 3.停止流任务
+# 5.删除流任务
+
+# 6.执行流任务
+
+# 7.停止流任务
 
 > 说明：停止一个流任务的执行，对项目 "有写和执行权限的用户和项目所有者" 可以停止流任务的运行。
 
-    POST /streaming/:name/kill
+    POST /streamg/:name/kill
 
     Response:
     Status: 200 OK
 
-# 4.删除流任务
+# 8.查看流任务
+## 8.1.查询项目下所有流任务
+
+## 8.2.查询项目下单个流任务详情
+
+
 
 > 说明：删除一个流任务的执行，对项目 "有写和执行权限的用户和项目所有者" 可以删除流任务的运行，删除前需要确保任务已经停止。
 
