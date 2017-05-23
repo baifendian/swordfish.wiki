@@ -1,57 +1,62 @@
-修改中...
+当前我们支持的任务类型有 [[任务描述|node desc]]，后面要支持新的类型，需要自行开发。
 
-插件开发需实现com.baifendian.swordfish.common.job.Job接口
+当前我们所有的任务都放在 `com.baifendian.swordfish.execserver.job` 包下面，这里主要介绍如何开发一个任务。
 
-## Job接口
-Job接口通过以下方法来实现对应的作业逻辑。 
-   
-    // 作业前处理
-    void before() throws Exception;
-    // 作业处理
-    void process() throws Exception;
-    // 作业后处理
-    void after() throws Exception;
+# Job 接口
 
-作业实例化时通过带以下参数的构造方法来实例化处理：
+>说明：描述了一个具体的任务接口。
 
-    protected AbstractJob(String jobIdLog, JobProps props, Logger logger) 
-    jobIdLog  生成的作业idLog
-    props  作业配置信息,各类作业根据此配置信息生成具体的作业
-    logger 日志实例
+```
+public interface Job {
+  /**
+   * 作业前处理
+   */
+  void before() throws Exception;
 
-如果插件需要使用到项目级别的资源信息，需要实现如下接口方法
+  /**
+   * 作业处理
+   */
+  void process() throws Exception;
 
-    BaseParam getParam();
+  /**
+   * 作业后处理
+   */
+  void after() throws Exception;
 
-为支持取消作业处理，需实现如下接口方法
+  /**
+   * 取消执行
+   */
+  void cancel() throws Exception;
 
-    void cancel() throws Exception;
-    boolean isCanceled();
+  /**
+   * 作业是否已经启动
+   *
+   * @return
+   */
+  boolean isStarted();
 
+  /**
+   * 作业是否执行完成
+   *
+   * @return 是否已完成
+   */
+  boolean isCompleted();
 
-## JobProps类
-JobProps类保存了作业的上下文信息以及作业的配置参数信息，如项目Id、workflowId、nodeId、作业执行用户、作业配置参数(JSON字符串)，作业执行目录、自定义参数等信息。
+  /**
+   * 获取返回码
+   *
+   * @return 0 表示成功，其他值表示失败
+   */
+  int getExitCode();
 
-## BaseParam类
-BaseParam抽象类有2个方法
+  ......
+}
+```
 
-    // 获取插件需要的项目级资源文件清单，用于调度系统获取对应的资源文件到执行目录
-    public abstract List<String> getResourceFiles(); 
-    // 校验参数的合法性。目前没用到
-    public boolean checkValid()
+大部分任务都可以使用 `AbstractProcessJob` 的功能，这个类主要实现了一个 `process` 接口，这个接口会得到任务的一个 shell 命令，然后自己生成相关的语句，以 shell 脚本方式执行。当前，大部分的任务都直接继承了该接口。
 
-## AbstractProcessJob类
-为了简化插件的开发，提供了AbstractProcessJob抽象类，用于简化命令行类插件的开发，不用实现process()方法，实现
-abstract ProcessBuilder createProcessBuilder() 返回一个ProcessBuilder类即可，AbstractProcessJob封装了环境变量处理、代理用户切换执行等逻辑。
-具体插件开发时可以参考现有的插件
+# BaseParam
 
-## 插件部署
-将插件的jar包放入exec-server的lib目录下，然后修改conf目录下的配置文件plugin_jobs.xml,参考示例如下：
+>说明：描述任务的参数信息，每个任务都有自己的参数。
 
-    <pluginJobs>
-        <pluginJob>
-            <name>FILE_IMPORT_SQL</name>
-            <className>com.baifendian.swordfish.execserver.job.upload.UploadJob</className>
-            <isLongJob>false</isLongJob>
-        </pluginJob>
-    </pluginJobs>
+当前任务相关的参数在 `com.baifendian.swordfish.common.job.struct` 包中。
