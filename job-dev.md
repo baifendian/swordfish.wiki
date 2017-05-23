@@ -60,3 +60,18 @@ public interface Job {
 >说明：描述任务的参数信息，每个任务都有自己的参数。
 
 当前任务相关的参数在 `com.baifendian.swordfish.common.job.struct` 包中。
+
+该类提供的主要方法如下：
+
+```
+  /**
+   * 校验参数是否合法 (需要校验的子类 @Override 该方法)
+   *
+   * @return 是否合法
+   */
+  public boolean checkValid() {
+    return true;
+  }
+
+  ......
+```
