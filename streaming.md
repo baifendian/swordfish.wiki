@@ -158,6 +158,6 @@ node 描述如下：
         "submitUser": "the user of submit workflow",
         "proxyUser": "bdi",
         "queue": "myqueue",
-        "status": 2,
+        "status": 2
       }
     ]
