@@ -73,8 +73,8 @@
 
 >说明：对项目 "有执行权限的用户和项目所有者" 可以发起流任务的运行。必须是停止的任务才能继续执行，否则会报错。
 
-    POST /projects/:project-name/streaming/:name
-    Parameters: proxyUser={proxyUser}&queue={queueName}
+    POST /executors/streaming
+    Parameters: projectName={projectName}&name={name}&proxyUser={proxyUser}&queue={queueName}
 
     Response:
     Status: 200 OK
@@ -86,7 +86,7 @@
 
 >说明：停止某个正在运行的任务，所属项目 "有执行权限的用户和项目所有者可以 `kill` 正在运行的任务"。
 
-    POST  /streaming/:execId/kill
+    POST  /executors/streaming/:execId/kill
 
     Response:
     Status: 200 OK
@@ -126,7 +126,7 @@
 
 说明：对应项目 "有查看权限的用户和项目所有者" 能够查询。
 
-    GET /streaming/:execId
+    GET /executors/streaming/:execId
       
     Response:
     Status: 200 OK
@@ -163,7 +163,7 @@
 
 说明：获取流任务的日志，对项目 "有执行权限的用户和项目所有者" 可以获取流任务日志。
 
-    GET /streaming/:execId/logs
+    GET /executors/streaming/:execId/logs
     Parameters: from={from}&size={size}
 
     Response:
