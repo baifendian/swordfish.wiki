@@ -11,13 +11,8 @@
       "name": "user_stat",
       "desc": "统计用户信息的流任务",
       "projectName": "bdi",
-      "node": {
-        "name": "node1",
-        "desc": "run spark task",
-        "type": "SPARK_STREAMING",
-        "parameter": {...},
-        "extras": {...}
-      },
+      "type": "SPARK_STREAMING",
+      "parameter": {...},
       "userDefParams": [{
         "prop": "year",
         "value": "$[yyyy]"
@@ -34,20 +29,10 @@
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | desc | string | 是 | 流任务的描述 | 长度为 [0,256] |
-| node | jsonObject | 是 | 流任务节点信息 | 为 json 对象，详见：[[任务描述|node desc]] |
-| userDefParams | jsonArray | 否 | 自定义参数配置 | 为 json 数组，关于自定义参数相关内容，详见：[[参数说明|parameter desc]] |
-| extras | jsonObject | 否 | 流任务扩展信息 | 为 json 对象，实际运行不会解析该参数 |
-
-node 描述如下：
-
-| 参数 | 类型 | 是否必选 | 描述 | 说明 |
-| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| name | string | 是 | 节点名称 | |
-| desc | string | 否 | 节点描述 | |
 | type | string | 是 | 节点类型 | 节点类型参考：[[任务描述|node desc]] |
 | parameter | jsonObject | 是 | 参数配置 | json 的参数形式，不同任务类型的值不一样 jsonObject, 见：[[任务描述|node desc]] |
-| dep | jsonArray | 否 | 依赖节点 | 当前节点所依赖的前置节点名列表 |
-| extras | jsonObject | 否 | 结点扩展信息 | 为 json 对象，实际运行不会解析该参数 |
+| userDefParams | jsonArray | 否 | 自定义参数配置 | 为 json 数组，关于自定义参数相关内容，详见：[[参数说明|parameter desc]] |
+| extras | jsonObject | 否 | 流任务扩展信息 | 为 json 对象，实际运行不会解析该参数 |
 
 # 2.修改并创建流任务
 
@@ -126,6 +111,8 @@ node 描述如下：
         "queue": "myqueue",
         "owner": "bdi_user",
         "extras": {...},
+        "type": "SPARK_STREAMING",
+        "parameter": {...},
         "submitTime": 1468391778000,
         "startTime": 1468391778000,
         "submitUser": "the user of submit workflow",
@@ -155,6 +142,8 @@ node 描述如下：
         "queue": "myqueue",
         "owner": "bdi_user",
         "extras": {...},
+        "type": "SPARK_STREAMING",
+        "parameter": {...},
         "submitTime": 1468391778000,
         "startTime": 1468391778000,
         "submitUser": "the user of submit workflow",
@@ -162,13 +151,6 @@ node 描述如下：
         "queue": "myqueue",
         "status": 2,
         "logLinks": ["http://...", "http://..."],
-        "node": {
-          "name": "node1",
-          "desc": "run spark task",
-          "type": "SPARK_STREAMING",
-          "parameter": {...},
-          "extras": {...}
-        },
         "userDefParams": [{
           "prop": "year",
           "value": "$[yyyy]"
