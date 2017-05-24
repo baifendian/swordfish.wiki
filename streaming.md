@@ -137,7 +137,7 @@ node 描述如下：
 
 # 8.查询具体某个流任务运行详情
 
-    GET /projects/:project-name/streaming/:name
+    GET /streaming/:execId
       
     Response:
     Status: 200 OK
@@ -158,6 +158,36 @@ node 描述如下：
         "submitUser": "the user of submit workflow",
         "proxyUser": "bdi",
         "queue": "myqueue",
-        "status": 2
+        "status": 2,
+        "node": {
+          "name": "node1",
+          "desc": "run spark task",
+          "type": "SPARK_STREAMING",
+          "parameter": {...},
+          "extras": {...}
+        },
+        "userDefParams": [{
+          "prop": "year",
+          "value": "$[yyyy]"
+          }
+        ]
       }
     ]
+
+9.获取即席查询日志
+
+说明：获取流任务的日志，对项目 "有执行权限的用户和项目所有者" 可以获取流任务日志。
+
+    GET /streaming/:execId/logs
+    Parameters: index={index}&from={from}&size={size}
+
+    Response:
+    Status: 200 OK
+    {
+      "status": 0,
+      "lastSql": false,
+      "hasResult": false,
+      "logContent": null
+    }
+
+请求和返回参数参见: [[运行和运维|workflow exec&maintain]]
