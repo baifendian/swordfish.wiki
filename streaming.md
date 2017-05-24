@@ -3,7 +3,7 @@
 > 说明：创建一个流任务，对项目 "有写和执行权限的用户和项目所有者" 可以直接运行。
 
     POST  /projects/:project-name/streaming/:name
-    Parameters: desc={desc}&node={node}&userDefParams={userDefParams}&extras={extras}
+    Parameters: desc={desc}&type={type}&parameter={parameter}&userDefParams={userDefParams}&extras={extras}
      
     Response:
     Status: 201 Created
@@ -39,7 +39,7 @@
 >说明：对应项目 "有修改权限的用户和项目所有者" 能够修改流任务。工作流若不存在，则会新增。
 
     PUT  /projects/:project-name/streaming/:name
-    Parameters: desc={desc}&node={node}&userDefParams={userDefParams}&extras={extras}
+    Parameters: desc={desc}&type={type}&parameter={parameter}&userDefParams={userDefParams}&extras={extras}
 
     Response:
     Status: 200 OK
@@ -51,7 +51,7 @@
 >说明：对应项目 "有修改权限的用户和项目所有者" 能够修改流任务。
 
     PUT  /projects/:project-name/streaming/:name
-    Parameters: desc={desc}&node={node}&userDefParams={userDefParams}&extras={extras}
+    Parameters: desc={desc}&type={type}&parameter={parameter}&userDefParams={userDefParams}&extras={extras}
 
     Response:
     Status: 200 OK
