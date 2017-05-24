@@ -124,8 +124,7 @@
           "prop": "year",
           "value": "$[yyyy]"
           }
-        ],
-        "jobId": "xxx"
+        ]
       }
     ]
 
@@ -162,8 +161,7 @@
           "prop": "year",
           "value": "$[yyyy]"
           }
-        ],
-        "jobId": "xxx"
+        ]
       }
     ]
 
@@ -171,7 +169,7 @@
 
 说明：获取流任务的日志，对项目 "有执行权限的用户和项目所有者" 可以获取流任务日志。
 
-    GET /executors/streaming/:jobId/logs
+    GET /executors/streaming/:execId/logs
     Parameters: from={from}&size={size}
 
     Response:
