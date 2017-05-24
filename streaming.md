@@ -118,7 +118,14 @@
         "submitUser": "the user of submit workflow",
         "proxyUser": "bdi",
         "queue": "myqueue",
-        "status": 2
+        "status": 2,
+        "logLinks": ["http://...", "http://..."],
+        "userDefParams": [{
+          "prop": "year",
+          "value": "$[yyyy]"
+          }
+        ],
+        "jobId": "xxx"
       }
     ]
 
@@ -155,7 +162,8 @@
           "prop": "year",
           "value": "$[yyyy]"
           }
-        ]
+        ],
+        "jobId": "xxx"
       }
     ]
 
@@ -163,7 +171,7 @@
 
 说明：获取流任务的日志，对项目 "有执行权限的用户和项目所有者" 可以获取流任务日志。
 
-    GET /executors/streaming/:execId/logs
+    GET /executors/streaming/:jobId/logs
     Parameters: from={from}&size={size}
 
     Response:
