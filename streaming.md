@@ -110,7 +110,7 @@ node 描述如下：
 
 >说明：对应项目 "有查看权限的用户和项目所有者" 能够查询。
 
-    GET /projects/:project-name/streaming
+    GET /projects/:project-name/streamings
   
     Response:
     Status: 200 OK
