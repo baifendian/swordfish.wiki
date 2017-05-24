@@ -48,10 +48,10 @@
 
 # 3.修改流任务
 
->说明：对应项目 "有修改权限的用户和项目所有者" 能够修改流任务。
+>说明：对应项目 "有修改权限的用户和项目所有者" 能够修改流任务。注意类型是不能修改的。
 
     PUT  /projects/:project-name/streaming/:name
-    Parameters: desc={desc}&type={type}&parameter={parameter}&userDefParams={userDefParams}&extras={extras}
+    Parameters: desc={desc}&parameter={parameter}&userDefParams={userDefParams}&extras={extras}
 
     Response:
     Status: 200 OK
