@@ -159,6 +159,7 @@ node 描述如下：
         "proxyUser": "bdi",
         "queue": "myqueue",
         "status": 2,
+        "logLinks": ["http://...", "http://..."],
         "node": {
           "name": "node1",
           "desc": "run spark task",
@@ -179,15 +180,15 @@ node 描述如下：
 说明：获取流任务的日志，对项目 "有执行权限的用户和项目所有者" 可以获取流任务日志。
 
     GET /streaming/:execId/logs
-    Parameters: index={index}&from={from}&size={size}
+    Parameters: from={from}&size={size}
 
     Response:
     Status: 200 OK
     {
-      "status": 0,
-      "lastSql": false,
-      "hasResult": false,
-      "logContent": null
+      "total": 121,
+      "length": 10,
+      "took": 15,
+      "content": ["[INFO]...", "[ERROR]..."]
     }
 
 请求和返回参数参见: [[运行和运维|workflow exec&maintain]]
