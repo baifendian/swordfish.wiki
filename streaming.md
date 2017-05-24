@@ -117,8 +117,8 @@ node 描述如下：
     [
       {
         "execId": 111,
-        "name": "bdi_base_workflow",
-        "desc": "bdi基础数据加工工作流",
+        "name": "user_stat",
+        "desc": "统计用户信息的流任务",
         "projectName": "bdi",
         "createTime": 1468391778000,
         "modifyTime": 1468391778000,
@@ -144,8 +144,8 @@ node 描述如下：
     [
       {
         "execId": 111,
-        "name": "bdi_base_workflow",
-        "desc": "bdi基础数据加工工作流",
+        "name": "user_stat",
+        "desc": "统计用户信息的流任务",
         "projectName": "bdi",
         "createTime": 1468391778000,
         "modifyTime": 1468391778000,
