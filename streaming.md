@@ -119,7 +119,7 @@
         "proxyUser": "bdi",
         "queue": "myqueue",
         "status": 2,
-        "logLinks": ["http://...", "http://..."],
+        "appLinks": ["http://...", "http://..."],
         "userDefParams": [{
           "prop": "year",
           "value": "$[yyyy]"
@@ -156,7 +156,7 @@
         "proxyUser": "bdi",
         "queue": "myqueue",
         "status": 2,
-        "logLinks": ["http://...", "http://..."],
+        "appLinks": ["http://...", "http://..."],
         "userDefParams": [{
           "prop": "year",
           "value": "$[yyyy]"
