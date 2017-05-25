@@ -245,6 +245,87 @@ udfs 描述：
 # 6.IMPORT 任务的参数信息
 
 ## 6.1.导入到 HIVE
+>说明：从mysql导入到 HIVE 表中。
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| originName| string| 是 |源数据源名称|  |
+| originTablename| string| 是 | 源表名称|支持动态规则 test_$[yyyyMMdd]，关于自定义参数相关内容，详见：[[参数说明|parameter desc]] |
+| originColumns| jsonArray| 是 | 源字段列表|  |
+| mappingRelation| jsonArray| 是 | 字段映射关系 |  |
+| filter | string| 否 | 过滤条件,不传，则表示不过滤 |添加where语句来过滤你想要的信息，不包含where单词，例如id > 10 and name = 'bfs' |
+| targetType | ENUM |是| 目标类型，HDFS / HIVE|此处固定为HIVE|
+| targetDB | string | 是 | 目标数据库 | |
+| targetTable | string | 是 | 目标表名 | |
+| targetColumns| jsonArray| 是 | 目标字段列表|  |
+| writerMode | enum | 是 | 写入模式 | `INSERT`-表示插入，`OVERWRITE`-表示覆盖 |
+| splitBy |string | 根据指定列在map过程中对任务进行切分 | |
+| mapNum |string | 实现并发数控制，默认是4，不要大于系统分布数 | |
+
+originColumnData结构说明：
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| name| string| 是 | 字段名称|  |
+| type| string| 是 | 字段类型 | |
+| partition| boolean | 是 | 是否分区| 默认 false |
+| pk |	boolean	| 否| |默认 false|
+
+mappingRelation 中每个元素说明如下：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| originField | string | 是 | 源字段名称 | 例如为 `col_0` |
+| originFieldType | string | 否 | 源字段类型，如 "VARIANT", "CONST", "NULL", "OTHERS" | 默认为 "OTHERS" |
+| targetField | string | 是 | 目标字段名称 | 例如为 `f1` |
+
+配置示例：
+
+    {
+    "originName": "MYSQL",
+    "originTablename": "test_$[yyyyMMdd]",
+    "mappingRelation": [
+        {
+         "originField": "name",
+         "originType": "VARCHAR",
+         "targetField": "name1",
+         "targetType": "STRING"
+        },
+        {
+         "originField": "'12'",
+         "originType": "CONST",
+         "targetField": "hr",
+         "targetType": "INT"},
+        {
+         "originField": "${DATE}",
+         "originType": "VARIANT",
+         "targetField": "dt",
+         "targetType": "STRING",
+        },
+        {
+         "originField": "count()",
+         "originType": "EXPRESSION",
+         "targetField": "count",
+         "targetType": "STRING",
+        }
+    ],
+    "sourceColumnData": [
+       {"name": "name", "type": "VARCHAR"},
+       {"name": "l_date", "type": "VARCHAR", "partition": true}
+    ],
+    "targetDB":"bdi",
+    "targetTable":"user_new",
+    "targetType":"HIVE",
+    "targetColumnData": [
+       {"name": "hr", "type": "INT"},
+       {"name": "dt", "type": "VARCHAR", "partition": true}
+       {"name": "count", "type": "VARCHAR"},
+       {"name": "name1", "type": "VARCHAR"}
+    ],
+    
+    "filter": "dt = '2016-08-27'",
+    "writerMode": "INSERT",
+    "splitBy": "id",
+    "mapNum": 4
+   }
 
 ## 6.2.导入到 HDFS
 
