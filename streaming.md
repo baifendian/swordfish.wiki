@@ -95,12 +95,15 @@
 
 >说明：对应项目 "有查看权限的用户和项目所有者" 能够查询。
 
-    GET /projects/:project-name/streamings
-  
+    GET /executors/streamings
+    Parameters: startDate={startDate}&endDate={endDate}&projectName={projectName}&name={name}&status={status}&from={from}&size={size}
+
     Response:
     Status: 200 OK
     [
-      {
+      "total": 123,
+      "length": 10,
+      "executions": [{
         "execId": 111,
         "name": "user_stat",
         "desc": "统计用户信息的流任务",
@@ -112,19 +115,13 @@
         "owner": "bdi_user",
         "extras": {...},
         "type": "SPARK_STREAMING",
-        "parameter": {...},
         "submitTime": 1468391778000,
         "startTime": 1468391778000,
+        "endTime": 1468391778000,
         "submitUser": "the user of submit workflow",
         "proxyUser": "bdi",
         "queue": "myqueue",
-        "status": 2,
-        "appLinks": ["http://...", "http://..."],
-        "userDefParams": [{
-          "prop": "year",
-          "value": "$[yyyy]"
-          }
-        ]
+        "status": 2
       }
     ]
 
