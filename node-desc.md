@@ -381,8 +381,7 @@ mappingRelation 中每个元素说明如下：
           "targetField": "province"
         }
       ],
-      "writerMode": "insert"
-    }
+      "writerMode": "insert" }
 
 # 9.VIRTUAL 任务的参数信息
 
