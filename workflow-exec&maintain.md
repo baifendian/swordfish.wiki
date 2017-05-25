@@ -153,7 +153,7 @@ executions 说明：
                 "parameter": {...},
                 "duration": 13, 
                 "status": 1, 
-                "logLinks": ["http://...", "http://..."],
+                "appLinks": ["http://...", "http://..."],
                 "jobId": "mr_12345",
                 "dep": ["nodex", "nodey"],
                 "extras": {...}
@@ -178,7 +178,7 @@ data/nodes 说明：
 | endTime | long | 否 | 结束时间 |  |
 | duration | int | 否 | 持续时间 | |
 | status | int | 否 | 节点运行状态 | |
-| logLinks | jsonArray\<string\> | 否 | 对应 hadoop/spark 的日志链接 | |
+| appLinks | jsonArray\<string\> | 否 | 对应 hadoop/spark 的日志链接 | |
 | jobId | string | 否 | 日志 id | 用于查询日志 |
 | parameter |jsonObject | 否 | 节点详细参数| 节点详细参数 |
 | extras | jsonObject | 否 | 扩展信息 | 节点上传的扩展信息 |
