@@ -246,9 +246,10 @@ udfs 描述：
 
 ## 6.1.导入到 HIVE
 >说明：从mysql导入到 HIVE 表中。
+
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| originName| string| 是 |源数据源名称|  |
+| originName | string| 是 |源数据源名称|  |
 | originTablename| string| 是 | 源表名称|支持动态规则 test_$[yyyyMMdd]，关于自定义参数相关内容，详见：[[参数说明|parameter desc]] |
 | originColumns| jsonArray| 是 | 源字段列表|  |
 | mappingRelation| jsonArray| 是 | 字段映射关系 |  |
@@ -261,13 +262,16 @@ udfs 描述：
 | splitBy |string | 根据指定列在map过程中对任务进行切分 | |
 | mapNum |string | 实现并发数控制，默认是4，不要大于系统分布数 | |
 
+
 originColumnData结构说明：
+
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | name| string| 是 | 字段名称|  |
 | type| string| 是 | 字段类型 | |
 | partition| boolean | 是 | 是否分区| 默认 false |
-| pk |	boolean	| 否| |默认 false|
+| pk |	boolean	| 否| pk |默认 false|
+
 
 mappingRelation 中每个元素说明如下：
 
@@ -276,6 +280,7 @@ mappingRelation 中每个元素说明如下：
 | originField | string | 是 | 源字段名称 | 例如为 `col_0` |
 | originFieldType | string | 否 | 源字段类型，如 "VARIANT", "CONST", "NULL", "OTHERS" | 默认为 "OTHERS" |
 | targetField | string | 是 | 目标字段名称 | 例如为 `f1` |
+
 
 配置示例：
 
