@@ -119,7 +119,7 @@
       }
     ]
 
-# 5.执行流任务
+# 6.执行流任务
 
 >说明：对项目 "有执行权限的用户和项目所有者" 可以发起流任务的运行。必须是停止的任务才能继续执行，否则会报错。
 
@@ -132,7 +132,7 @@
       "execId": 111
     }
 
-# 6.停止流任务
+# 7.停止流任务
 
 >说明：停止某个正在运行的任务，所属项目 "有执行权限的用户和项目所有者可以 `kill` 正在运行的任务"。
 
@@ -141,7 +141,7 @@
     Response:
     Status: 200 OK
 
-# 7.查看流任务及其运行详情
+# 8.查看流任务及其运行详情
 
 >说明：对应项目 "有查看权限的用户和项目所有者" 能够查询。
 
@@ -160,8 +160,6 @@
         "projectName": "bdi",
         "createTime": 1468391778000,
         "modifyTime": 1468391778000,
-        "proxyUser": "bdi",
-        "queue": "myqueue",
         "owner": "bdi_user",
         "extras": {...},
         "type": "SPARK_STREAMING",
@@ -187,7 +185,7 @@
 | from | int | 否 | 起始记录行 | 默认为 0 |
 | size | int | 否 | 请求记录数 | 默认为 100, 有效值 (0,1000] |
 
-# 8.查看流任务最新的运行详情
+# 9.查看流任务最新的运行详情
 
 >说明：对应项目 "有查看权限的用户和项目所有者" 能够查询。
 
@@ -206,10 +204,14 @@
         "projectName": "bdi",
         "createTime": 1468391778000,
         "modifyTime": 1468391778000,
-        "proxyUser": "bdi",
-        "queue": "myqueue",
         "owner": "bdi_user",
         "extras": {...},
+        "parameter": {...},
+        "userDefParams": [{
+          "prop": "year",
+          "value": "$[yyyy]"
+          }
+        ],
         "type": "SPARK_STREAMING",
         "submitTime": 1468391778000,
         "startTime": 1468391778000,
@@ -217,7 +219,8 @@
         "submitUser": "the user of submit workflow",
         "proxyUser": "bdi",
         "queue": "myqueue",
-        "status": 2
+        "status": 2,
+        "appLinks": ["http://...", "http://..."]
       }
     ]
 
