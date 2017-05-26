@@ -251,6 +251,7 @@
         ],
         "submitTime": 1468391778000,
         "startTime": 1468391778000,
+        "endTime": 1468391778000,
         "submitUser": "the user of submit workflow",
         "proxyUser": "bdi",
         "queue": "myqueue",
