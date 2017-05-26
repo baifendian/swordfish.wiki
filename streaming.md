@@ -111,8 +111,7 @@
         ],
         "createTime": 1468391778000,
         "modifyTime": 1468391778000,
-        "owner": "bdi_user",
-        "extras": {...}
+        "owner": "bdi_user"
       }
     ]
 
