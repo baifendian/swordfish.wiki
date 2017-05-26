@@ -137,7 +137,53 @@
 | from | int | 否 | 起始记录行 | 默认为 0 |
 | size | int | 否 | 请求记录数 | 默认为 100, 有效值 (0,1000] |
 
-# 8.查询具体某个流任务运行详情
+# 8.查看流任务最新的运行详情
+
+>说明：对应项目 "有查看权限的用户和项目所有者" 能够查询。
+
+    GET /executors/streamings
+    Parameters: &projectName={projectName}&name={name}
+
+    Response:
+    Status: 200 OK
+    [
+      "total": 123,
+      "length": 10,
+      "executions": [{
+        "execId": 111,
+        "name": "user_stat",
+        "desc": "统计用户信息的流任务",
+        "projectName": "bdi",
+        "createTime": 1468391778000,
+        "modifyTime": 1468391778000,
+        "proxyUser": "bdi",
+        "queue": "myqueue",
+        "owner": "bdi_user",
+        "extras": {...},
+        "type": "SPARK_STREAMING",
+        "submitTime": 1468391778000,
+        "startTime": 1468391778000,
+        "endTime": 1468391778000,
+        "submitUser": "the user of submit workflow",
+        "proxyUser": "bdi",
+        "queue": "myqueue",
+        "status": 2
+      }
+    ]
+
+参数说明：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| startDate | long | 是 | 起始时间 | 按照任务的提交时间计算 |
+| endDate | long | 是 | 结束时间 | 按照任务的结束时间计算, 时间跨度有效取值范围为 (0, 30] |
+| projectName | string | 是 | 项目名称 | |
+| name | string | 否 | 流任务名称 | |
+| status | enum | 否 | 默认查询 RUNNING 的任务 |
+| from | int | 否 | 起始记录行 | 默认为 0 |
+| size | int | 否 | 请求记录数 | 默认为 100, 有效值 (0,1000] |
+
+# 9.查询具体某个流任务运行详情
 
 说明：对应项目 "有查看权限的用户和项目所有者" 能够查询。
 
@@ -174,7 +220,7 @@
       }
     ]
 
-# 9.获取流任务日志
+# 10.获取流任务日志
 
 说明：获取流任务的日志，对项目 "有执行权限的用户和项目所有者" 可以获取流任务日志。
 
