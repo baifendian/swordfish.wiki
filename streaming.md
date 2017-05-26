@@ -185,7 +185,7 @@
 >说明：对应项目 "有查看权限的用户和项目所有者" 能够查询。
 
     GET /executors/streaming/latest
-    Parameters: projectName={projectName}&name={name}
+    Parameters: projectName={projectName}&names={names}
 
     Response:
     Status: 200 OK
@@ -221,7 +221,7 @@
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | projectName | string | 是 | 项目名称 | |
-| name | string | 是 | 流任务名称 | |
+| names | jsonArray | 是 | 流任务名称列表 | |
 
 # 9.查询具体某个流任务运行详情
 
