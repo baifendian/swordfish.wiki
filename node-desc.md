@@ -251,27 +251,13 @@ udfs 描述：
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | originName | string| 是 |源数据源名称|  |
 | originTablename| string| 是 | 源表名称|支持动态规则 test_$[yyyyMMdd]，关于自定义参数相关内容，详见：[[参数说明|parameter desc]] |
-| originColumns| jsonArray| 是 | 源字段列表|  |
 | mappingRelation| jsonArray| 是 | 字段映射关系 |  |
 | filter | string| 否 | 过滤条件,不传，则表示不过滤 |添加where语句来过滤你想要的信息，不包含where单词，例如id > 10 and name = 'bfs' |
-| targetType | ENUM |是| 目标类型，HDFS / HIVE|此处固定为HIVE|
 | targetDB | string | 是 | 目标数据库 | |
 | targetTable | string | 是 | 目标表名 | |
-| targetColumns| jsonArray| 是 | 目标字段列表|  |
 | writerMode | enum | 是 | 写入模式 | `INSERT`-表示插入，`OVERWRITE`-表示覆盖 |
-| splitBy |string | 根据指定列在map过程中对任务进行切分 | |
-| mapNum |string | 实现并发数控制，默认是4，不要大于系统分布数 | |
-
-
-originColumnData结构说明：
-
-| 参数 | 类型 | 是否必选 | 描述 | 说明 |
-| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| name| string| 是 | 字段名称|  |
-| type| string| 是 | 字段类型 | |
-| partition| boolean | 是 | 是否分区| 默认 false |
-| pk |	boolean	| 否| pk |默认 false|
-
+| splitBy |string | 否 |根据指定列在map过程中对任务进行切分 | |
+| mapNum |string | 否 |实现并发数控制，默认是4，不要大于系统分布数 | |
 
 mappingRelation 中每个元素说明如下：
 
@@ -312,20 +298,8 @@ mappingRelation 中每个元素说明如下：
          "targetType": "STRING",
         }
     ],
-    "sourceColumnData": [
-       {"name": "name", "type": "VARCHAR"},
-       {"name": "l_date", "type": "VARCHAR", "partition": true}
-    ],
     "targetDB":"bdi",
-    "targetTable":"user_new",
-    "targetType":"HIVE",
-    "targetColumnData": [
-       {"name": "hr", "type": "INT"},
-       {"name": "dt", "type": "VARCHAR", "partition": true}
-       {"name": "count", "type": "VARCHAR"},
-       {"name": "name1", "type": "VARCHAR"}
-    ],
-    
+    "targetTable":"user_new",    
     "filter": "dt = '2016-08-27'",
     "writerMode": "INSERT",
     "splitBy": "id",
@@ -334,11 +308,168 @@ mappingRelation 中每个元素说明如下：
 
 ## 6.2.导入到 HDFS
 
+>说明：从 mysql导出到HDFS。
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| originName | string| 是 |源数据源名称|  |
+| originTablename| string| 是 | 源表名称|支持动态规则 test_$[yyyyMMdd]，关于自定义参数相关内容，详见：[[参数说明|parameter desc]] |
+| mappingRelation| jsonArray| 是 | 字段映射关系 |  |
+| filter | string| 否 | 过滤条件,不传，则表示不过滤 |添加where语句来过滤你想要的信息，不包含where单词，例如id > 10 and name = 'bfs' |
+| targetPath | string | 是 | 目标HDFS路径 | |
+|fileType| string| 是 | 目录HDFS文件格式|暂支持"text"或"orc"，text表示textfile文件格式，orc表示orcfile文件格式|
+| separator| string | 否 | 目标文件分割符 | |
+| writerMode | enum | 是 | 写入模式 | `INSERT`-表示插入，`OVERWRITE`-表示覆盖 |
+
+配置示例：
+
+    {
+    "originName": "MYSQL",
+    "originTablename": "test_$[yyyyMMdd]",
+    "mappingRelation": [
+        {
+         "originField": "name",
+         "originType": "VARCHAR",
+         "targetField": "name1",
+         "targetType": "STRING"
+        },
+        {
+         "originField": "'12'",
+         "originType": "CONST",
+         "targetField": "hr",
+         "targetType": "INT"},
+        {
+         "originField": "${DATE}",
+         "originType": "VARIANT",
+         "targetField": "dt",
+         "targetType": "STRING",
+        },
+        {
+         "originField": "count()",
+         "originType": "EXPRESSION",
+         "targetField": "count",
+         "targetType": "STRING",
+        }
+    ],
+    "targetPath":"/user/bdi/app/user_new",
+    "fileType":"text",
+    "separator":"\t",
+    "writerMode": "INSERT",
+    }
+
+
 # 7.EXPORT 任务的参数信息
 
-## 7.1.导出到 MYSQL
+## 7.1 HIVE导出到 MYSQL或MONGODB
 
-## 7.2.导出到 MONGODB
+>说明：从 HIVE导出到mysql或MONGODB 表中。
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| originDbName | string| 是 |源Hive数据库名称|  |
+| originTablename| string| 是 | 源Hive表名称| |
+| mappingRelation| jsonArray| 是 | 字段映射关系，同导入 |  |
+| filter | string| 否 | 过滤条件,不传，则表示不过滤 |添加where语句来过滤你想要的信息，不包含where单词，例如id > 10 and name = 'bfs' |
+| targetDatasource| string |是| 目标数据源名称| 数据源名称，可以确定目标是mysql还是mongoDB|
+| targetTable | string | 是 | 目标表名 | |
+| preStmt| String| 否 | 目标表前置处理 | 写入数据到目的表前，会先执行这里的指定语句。该语句表明会清理符合条件的记录。如果为空字符串或者是没传，表示是不做前置处理。 |
+| postStmt|string | 否 |目标表后置处理 |写入数据到目的表后，会执行这里的指定语句。字符串或者是没传，表示是不做后置处理。 |
+| writerMode |ENUM| 是 |插入方式（mysql和mongo需要配置）， INSERT表示只插入，冲突时不写入， UPDATE 表示只更新 UPDATE_INSERT 表示在冲突时会更新，不冲突时插入， 具体参考 4.2API设计#4.2API设计-数据写入的模式 | |
+|updateKeys |jsonArray| 否|在更新情况下，需要指定更新列||
+
+配置示例：
+
+    {
+    "originDbName": "bdi",
+    "originTablename": "bdi",
+    "mappingRelation": [
+        {
+         "originField": "name",
+         "originType": "VARCHAR",
+         "targetField": "name1",
+         "targetType": "STRING"
+        },
+        {
+         "originField": "'12'",
+         "originType": "CONST",
+         "targetField": "hr",
+         "targetType": "INT"},
+        {
+         "originField": "${DATE}",
+         "originType": "VARIANT",
+         "targetField": "dt",
+         "targetType": "STRING",
+        },
+        {
+         "originField": "count()",
+         "originType": "EXPRESSION",
+         "targetField": "count",
+         "targetType": "STRING",
+        }
+    ],
+    "targetDatasource":"bdi_out",
+    "targetTable":"user_new",    
+    "filter": "dt = '2016-08-27'",
+    "writerMode": "INSERT",
+    "preStmt": "user_date='2017-05-26'",
+    "postStmt": "appkey is null"
+    }
+
+## 7.2 HDFS导出到 MYSQL或MONGODB
+
+>说明：从 HDFS导出到mysql或MONGODB 表中。
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| originPath | string| 是 |源HDFS文件地址|  |
+|originFileType | string | 是| HDFS文件存储格式| 目前支持格式，text表示textfile文件格式，orc表示orcfile文件格式，rc表示rcfile文件格式，seq表示sequencefile文件格式，csv表示普通hdfs文件格式|
+|separator| string| 否|文件分割符| textfile格式文件，需要制定分割符|
+|encoding|string| 否| 文件编码|
+| mappingRelation| jsonArray| 是 | 字段映射关系，同导入 |  |
+| targetDatasource| string |是| 目标数据源名称| 数据源名称，可以确定目标是mysql还是mongoDB|
+| targetTable | string | 是 | 目标表名 | |
+| preStmt| String| 否 | 目标表前置处理 | 写入数据到目的表前，会先执行这里的指定语句。该语句表明会清理符合条件的记录。如果为空字符串或者是没传，表示是不做前置处理。 |
+| postStmt|string | 否 |目标表后置处理 |写入数据到目的表后，会执行这里的指定语句。字符串或者是没传，表示是不做后置处理。 |
+| writerMode |ENUM| 是 |插入方式（mysql和mongo需要配置）， INSERT表示只插入，冲突时不写入， UPDATE 表示只更新 UPDATE_INSERT 表示在冲突时会更新，不冲突时插入， 具体参考 4.2API设计#4.2API设计-数据写入的模式 | |
+|updateKeys |jsonArray| 否|在更新情况下，需要指定更新列||
+
+配置示例：
+
+    {
+    "originPath ": "/user/bdi/app/user_new",
+    "originFileType": "textfile",
+    "separator":"\t"
+    "mappingRelation": [
+        {
+         "originField": "name",
+         "originType": "VARCHAR",
+         "targetField": "name1",
+         "targetType": "STRING"
+        },
+        {
+         "originField": "'12'",
+         "originType": "CONST",
+         "targetField": "hr",
+         "targetType": "INT"},
+        {
+         "originField": "${DATE}",
+         "originType": "VARIANT",
+         "targetField": "dt",
+         "targetType": "STRING",
+        },
+        {
+         "originField": "count()",
+         "originType": "EXPRESSION",
+         "targetField": "count",
+         "targetType": "STRING",
+        }
+    ],
+    "targetDatasource":"bdi_out",
+    "targetTable":"user_new",    
+    "writerMode": "INSERT",
+    "preStmt": "user_date='2017-05-26'",
+    "postStmt": "appkey is null"
+    }
 
 # 8.UPLOAD 任务的参数信息
 
