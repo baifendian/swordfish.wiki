@@ -3,7 +3,7 @@
 > 说明：创建一个流任务，对项目 "有写和执行权限的用户和项目所有者" 可以直接运行。
 
     POST  /projects/:project-name/streaming/:name
-    Parameters: desc={desc}&type={type}&parameter={parameter}&userDefParams={userDefParams}&extras={extras}
+    Parameters: desc={desc}&type={type}&parameter={parameter}&userDefParams={userDefParams}
      
     Response:
     Status: 201 Created
@@ -20,8 +20,7 @@
       ],
       "createTime": 1468391778000,
       "modifyTime": 1468391778000,
-      "owner": "bdi_user",
-      "extras": {...}
+      "owner": "bdi_user"
     }
  
 请求参数说明：
@@ -32,14 +31,13 @@
 | type | string | 是 | 节点类型 | 节点类型参考：[[任务描述|node desc]] |
 | parameter | jsonObject | 是 | 参数配置 | json 的参数形式，不同任务类型的值不一样 jsonObject, 见：[[任务描述|node desc]] |
 | userDefParams | jsonArray | 否 | 自定义参数配置 | 为 json 数组，关于自定义参数相关内容，详见：[[参数说明|parameter desc]] |
-| extras | jsonObject | 否 | 流任务扩展信息 | 为 json 对象，实际运行不会解析该参数 |
 
 # 2.修改并创建流任务
 
 >说明：对应项目 "有修改权限的用户和项目所有者" 能够修改流任务。工作流若不存在，则会新增。
 
     PUT  /projects/:project-name/streaming/:name
-    Parameters: desc={desc}&type={type}&parameter={parameter}&userDefParams={userDefParams}&extras={extras}
+    Parameters: desc={desc}&type={type}&parameter={parameter}&userDefParams={userDefParams}
 
     Response:
     Status: 200 OK
@@ -51,7 +49,7 @@
 >说明：对应项目 "有修改权限的用户和项目所有者" 能够修改流任务。注意类型是不能修改的。
 
     PUT  /projects/:project-name/streaming/:name
-    Parameters: desc={desc}&parameter={parameter}&userDefParams={userDefParams}&extras={extras}
+    Parameters: desc={desc}&parameter={parameter}&userDefParams={userDefParams}
 
     Response:
     Status: 200 OK
@@ -89,8 +87,7 @@
         "type": "SPARK_STREAMING",
         "createTime": 1468391778000,
         "modifyTime": 1468391778000,
-        "owner": "bdi_user",
-        "extras": {...}
+        "owner": "bdi_user"
       }
     ]
 
@@ -141,7 +138,7 @@
     Response:
     Status: 200 OK
 
-# 8.查看流任务及其运行详情
+# 8.查看流任务运行详情
 
 >说明：对应项目 "有查看权限的用户和项目所有者" 能够查询。
 
@@ -161,7 +158,6 @@
         "createTime": 1468391778000,
         "modifyTime": 1468391778000,
         "owner": "bdi_user",
-        "extras": {...},
         "type": "SPARK_STREAMING",
         "submitTime": 1468391778000,
         "startTime": 1468391778000,
@@ -203,7 +199,6 @@
         "createTime": 1468391778000,
         "modifyTime": 1468391778000,
         "owner": "bdi_user",
-        "extras": {...},
         "parameter": {...},
         "userDefParams": [{
           "prop": "year",
