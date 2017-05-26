@@ -120,7 +120,7 @@
 >说明：对项目 "有执行权限的用户和项目所有者" 可以发起流任务的运行。必须是停止的任务才能继续执行，否则会报错。
 
     POST /executors/streaming
-    Parameters: projectName={projectName}&name={name}&proxyUser={proxyUser}&queue={queueName}
+    Parameters: projectName={projectName}&name={name}&proxyUser={proxyUser}&queue={queue}
 
     Response:
     Status: 200 OK
