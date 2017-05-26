@@ -256,8 +256,7 @@ udfs 描述：
 | targetDB | string | 是 | 目标数据库 | |
 | targetTable | string | 是 | 目标表名 | |
 | writerMode | enum | 是 | 写入模式 | `INSERT`-表示插入，`OVERWRITE`-表示覆盖 |
-| splitBy |string | 否 |根据指定列在map过程中对任务进行切分 | |
-| mapNum |string | 否 |实现并发数控制，默认是4，不要大于系统分布数 | |
+
 
 mappingRelation 中每个元素说明如下：
 
@@ -301,9 +300,7 @@ mappingRelation 中每个元素说明如下：
     "targetDB":"bdi",
     "targetTable":"user_new",    
     "filter": "dt = '2016-08-27'",
-    "writerMode": "INSERT",
-    "splitBy": "id",
-    "mapNum": 4
+    "writerMode": "INSERT"
     }
 
 ## 6.2.导入到 HDFS
