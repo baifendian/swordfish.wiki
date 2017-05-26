@@ -199,13 +199,13 @@
         "createTime": 1468391778000,
         "modifyTime": 1468391778000,
         "owner": "bdi_user",
+        "type": "SPARK_STREAMING",
         "parameter": {...},
         "userDefParams": [{
           "prop": "year",
           "value": "$[yyyy]"
           }
         ],
-        "type": "SPARK_STREAMING",
         "submitTime": 1468391778000,
         "startTime": 1468391778000,
         "endTime": 1468391778000,
@@ -243,21 +243,20 @@
         "proxyUser": "bdi",
         "queue": "myqueue",
         "owner": "bdi_user",
-        "extras": {...},
         "type": "SPARK_STREAMING",
         "parameter": {...},
+        "userDefParams": [{
+          "prop": "year",
+          "value": "$[yyyy]"
+          }
+        ],
         "submitTime": 1468391778000,
         "startTime": 1468391778000,
         "submitUser": "the user of submit workflow",
         "proxyUser": "bdi",
         "queue": "myqueue",
         "status": 2,
-        "appLinks": ["http://...", "http://..."],
-        "userDefParams": [{
-          "prop": "year",
-          "value": "$[yyyy]"
-          }
-        ]
+        "appLinks": ["http://...", "http://..."]
       }
     ]
 
