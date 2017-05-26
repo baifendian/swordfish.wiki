@@ -39,7 +39,7 @@
 
     POST     /executors/direct
     Content-Type 使用：multipart/form-data
-    Parameters: projectName={projectName}&workflowName={workflowName}&proxyUser={proxyUser}&queue={queueName}&data={data}&file={zipfile}&notifyType={notifyType}&notifyMails={notifyMails}&timeout={timeout}&extras={extras}
+    Parameters: projectName={projectName}&workflowName={workflowName}&proxyUser={proxyUser}&queue={queue}&data={data}&file={zipfile}&notifyType={notifyType}&notifyMails={notifyMails}&timeout={timeout}&extras={extras}
 
     Response:
     Status: 200 OK
@@ -229,7 +229,7 @@ data/nodes 说明：
 > 说明：直接执行一个即席查询，对项目 "有执行权限的用户和项目所有者" 可以直接运行。并可以获取结果。
 
     POST     /projects/:project-name/adHoc
-    Parameters: stms={stms}&limit={limit}&proxyUser={proxyUser}&queue={queueName}&notifyType={notifyType}&notifyMails={notifyMails}&udfs={udfs}&timeout={timeout}
+    Parameters: stms={stms}&limit={limit}&proxyUser={proxyUser}&queue={queue}&notifyType={notifyType}&notifyMails={notifyMails}&udfs={udfs}&timeout={timeout}
 
     Response:
     Status: 200 OK
