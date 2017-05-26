@@ -69,6 +69,56 @@
     Response:
     Status: 204 No Content
 
+# 5.查询流任务
+
+> 说明：对应项目 "有查看权限的用户和项目所有者" 能够查询。
+
+## 5.1 查询项目下所有流任务
+
+>说明：该 API 不会返回流任务的配置详情。
+
+    GET /projects/:project-name/streamings
+  
+    Response:
+    Status: 200 OK
+    [
+      {
+        "name": "user_stat",
+        "desc": "统计用户信息的流任务",
+        "projectName": "bdi",
+        "type": "SPARK_STREAMING",
+        "createTime": 1468391778000,
+        "modifyTime": 1468391778000,
+        "owner": "bdi_user",
+        "extras": {...}
+      }
+    ]
+
+## 5.2 查询流任务详情
+
+    GET /projects/:project-name/streaming/:name
+      
+    Response:
+    Status: 200 OK
+    [
+      {
+        "name": "user_stat",
+        "desc": "统计用户信息的流任务",
+        "projectName": "bdi",
+        "type": "SPARK_STREAMING",
+        "parameter": {...},
+        "userDefParams": [{
+            "prop": "year",
+            "value": "$[yyyy]"
+          }
+        ],
+        "createTime": 1468391778000,
+        "modifyTime": 1468391778000,
+        "owner": "bdi_user",
+        "extras": {...}
+      }
+    ]
+
 # 5.执行流任务
 
 >说明：对项目 "有执行权限的用户和项目所有者" 可以发起流任务的运行。必须是停止的任务才能继续执行，否则会报错。
