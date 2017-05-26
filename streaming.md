@@ -195,9 +195,7 @@
     Response:
     Status: 200 OK
     [
-      "total": 123,
-      "length": 10,
-      "executions": [{
+      {
         "execId": 111,
         "name": "user_stat",
         "desc": "统计用户信息的流任务",
