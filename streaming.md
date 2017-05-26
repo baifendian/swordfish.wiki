@@ -239,8 +239,6 @@
         "projectName": "bdi",
         "createTime": 1468391778000,
         "modifyTime": 1468391778000,
-        "proxyUser": "bdi",
-        "queue": "myqueue",
         "owner": "bdi_user",
         "type": "SPARK_STREAMING",
         "parameter": {...},
