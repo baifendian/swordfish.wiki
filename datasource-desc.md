@@ -43,15 +43,14 @@
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| address | string | 是 | 数据源的 jdbc 地址 | jdbc:mysql://{ip-address}:{port} |
-| database | string | 是 | 该数据源对应的数据库名 | test |
-| user | string | 是 | 数据库对应的用户名 | root |
-| password | string | 是 | 数据库对应的密码 | 123456 |
-| autoReconnect | bool | 否 | 当数据库连接丢失时是否自动连接 | 默认为 false |
-| maxReconnect | int | 否 | 如果 autoReconnect 为 true, 此参数为重试次数 | 默认为 3 |
-| initialTimeout | int | 否 | 如果 autoReconnect 为 true, 此参数为重新连接前等待的秒数 | 默认为 3 |
-| useUnicode | bool | 否 | 是否使用 unicode 输出 | 默认为 false |
-| characterEncoding | string | 否 | 如果 useUnicode 为 true, 该参数指定 encoding 类型 | 默认为 UTF-8 |
+| url | string | 是 | 数据库所在域名或者ip | 例如192.168.1.1 |
+| portNumber | string | 是 | 数据库所在端口号 | 例如：1000 |
+| serverName | string | 是 | oracle数据库的server名称 |  |
+| databaseName | string | 是 | oracle数据库名称 |  |
+| user | string | 是 | 数据库连接用户名 |  |
+| password | string | 是 | 数据库连接的用户密码 |  |
+| driverType | string | 否 | 驱动类型 | 默认值为 "oci" |
+| networkProtocol | string | 否 | 是否使用 unicode 输出 | 默认为 "tcp" |
 
 示例：
 
