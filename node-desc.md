@@ -156,10 +156,10 @@ udfs 描述：
 | archives | jsonArray | 否 | 同 `MR` | 这里对应 --archives |
 | libJars | jsonArray | 否 | 同 `MR` | 这里对应 --jars |
 | deployMode | enum | 否 | 部署模式 | 可选值只有 `cluster`，默认也是 `cluster` |
-| driverMemory | string | 否 | 单位 M, driver 的内存大小 | 默认为：512，对应 --driver-memory |
+| driverMemory | string | 否 | driver 的内存大小，如 512M | 对应 --driver-memory |
 | driverCores | int | 否 | driver 的 cores 数目 | 默认为：1，对应 --driver-cores |
 | numExecutors | int | 否 | executor 的个数 | 默认为：2，对应 --num-executors |
-| executorMemory | string | 否 | 单位 M, executor 的内存大小 | 默认为：1024M，对应 --num-executors |
+| executorMemory | string | 否 | executor 的内存大小, 如 1024M | 对应 --num-executors |
 | executorCores | int | 否 | executor 的 core 数 |默认：2，对应 --executor-cores |
 
 配置示例：
