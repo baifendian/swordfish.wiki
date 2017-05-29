@@ -238,7 +238,7 @@ vi /etc/sudoers (最好用 visudo 命令)
 * 1.启停 API
 
 ```
-cd {swordfish_source_code_home}/target/swordfish-all-{version}/swordfish-web-server-{version}
+cd {swordfish_source_code_home}/target/swordfish-all-{version}/
 ./bin/swordfish-daemon.sh start web-server
 ./bin/swordfish-daemon.sh stop web-server
 ```
@@ -246,7 +246,7 @@ cd {swordfish_source_code_home}/target/swordfish-all-{version}/swordfish-web-ser
 * 2.启停 Master
 
 ```
-cd {swordfish_source_code_home}/target/swordfish-all-{version}/swordfish-master-server-{version}
+cd {swordfish_source_code_home}/target/swordfish-all-{version}/
 ./bin/swordfish-daemon.sh start master-server
 ./bin/swordfish-daemon.sh stop master-server
 ```
@@ -256,7 +256,7 @@ cd {swordfish_source_code_home}/target/swordfish-all-{version}/swordfish-master-
 > 说明：启动 Worker 的用户，必须具有 sudo 权限，且是免密码方式。
 
 ```
-cd {swordfish_source_code_home}/target/swordfish-all-{version}/swordfish-exec-server-{version}
+cd {swordfish_source_code_home}/target/swordfish-all-{version}/
 ./bin/swordfish-daemon.sh start exec-server
 ./bin/swordfish-daemon.sh stop exec-server
 ```
