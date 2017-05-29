@@ -147,19 +147,25 @@ spring.datasource.password=
 
 ```
 # master 请求 worker 第一次失败后的，默认的重试次数（0 表示不重试）
-masterToWorker.failRetry.count=2
+masterToWorker.failRetry.count=
 
-# master 请求 worker 的 executionFlow 队列大小的最大值
-masterToWorker.executionFlow.queueSize=10000
+# master 请求 worker 的工作流队列大小的最大值
+masterToWorker.executionFlow.queueSize=
 
 # master 心跳检查间隔, 配置的要小于等于 master.heartbeat.timeout.interval
-master.heartbeat.check.interval=10
+master.heartbeat.check.interval=
 
 # master 心跳超时间隔, 注意要配置的比executor.heartbeat.interval 稍长点
-master.heartbeat.timeout.interval=10
+master.heartbeat.timeout.interval=
 
 # master 启动端口
-master.port=10000
+master.port=12000
+
+# 流任务的检测状态周期，单位：秒
+streaming.check.interval=
+
+# 流任务提交后，没有进入接受、运行状态的超时时间，单位：秒
+streaming.timeout.threshold=
 ```
 
 quartz.properties 重要配置说明：
@@ -175,44 +181,30 @@ org.quartz.dataSource.myDS.user=
 org.quartz.dataSource.myDS.password=
 ```
 
-* 5.配置 exec-server
-```
-├── common.hive
-│   └── hive.properties
-├── hive
-│   └── hive.properties
-├── worker.properties
-├── plugin_jobs.xml
-└── logback.xml
-```
-
-
-job/hive.properties 重要配置说明：
+* 5.配置 worker.properties
 
 ```
-# 有自定义udf函数时，jar 包存放的 hdfs 根路径，下面再按 jobId 分目录
-job.hive.udfjar.hdfs.basepath=
-```
+# worker 端口
+executor.port=12001
 
-worker.properties 重要配置说明（配置 executor 节点相关配置信息）：
-```
-# executor 端口
-executor.port=7777
+# worker 的心跳汇报间隔
+executor.heartbeat.interval=
 
-# executor心跳汇报间隔
-executor.heartbeat.interval=10
+# 即席查询运行线程池大小
+executor.adhocrunner.threads=
 
-# adhoc运行线程池大小
-executor.adhocrunner.threads=20
+# 工作量运行线程池大小
+executor.flowrunner.threads=
 
-# flow运行线程池大小
-executor.flowrunner.threads=20
+# 结点运行线程池大小
+executor.noderunner.threads=
 
-# node运行线程池大小
-executor.noderunner.threads=100
+# 流任务运行运行线程大小
+executor.streaming.threads=
 ```
 
 由于 exec-server 通过 sudo 方式来实现作业由指定用户执行，这里启动 exec-server 服务的用户需要开通 sudo 权限，另为避免以下错误 "sudo: sorry, you must have a tty to run sudo" 需做如下修改：
+
 ```
 vi /etc/sudoers (最好用 visudo 命令)
 
@@ -231,8 +223,6 @@ vi /etc/sudoers (最好用 visudo 命令)
 
 # 需要注意的是，这种方案不仅会完成配置，还会启停服务
 ```
-
-另外，关于 sf.env.file 文件参见上面说明。
 
 # 启停
 * 1.启停 API
@@ -276,7 +266,7 @@ filebeat.prospectors:
 - input_type: log
   multiline.timeout: 1s
   paths:
-    - {swordfish_source_code_home}/target/swordfish-all-{version}/swordfish-exec-server-{version}/logs/exec-server*.log
+    - {swordfish_source_code_home}/target/swordfish-all-{version}/logs/exec-server*.log
   multiline:
     pattern: '^\['
     negate: true
