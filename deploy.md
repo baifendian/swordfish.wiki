@@ -13,9 +13,9 @@ mvn -U clean package assembly:assembly -Dmaven.test.skip=true
 
 ```
 .
-├── swordfish-exec-server-{version}
-├── swordfish-master-server-{version}
-└── swordfish-web-server-{version}
+bin/
+conf/
+lib/
 ```
 
 # 数据库初始化
@@ -45,17 +45,27 @@ mysql -h {hostname} -u {db-user} -p{password} -D {db-name} < {swordfish_source_c
 
 # 服务配置-方案一
 
-> 说明：配置文件位于 {swordfish_source_code_home}/target/swordfish-all-{version}/swordfish-{module}-1.0-SNAPSHOT/conf 下面。
+> 说明：配置文件位于 {swordfish_source_code_home}/target/swordfish-all-{version}/conf 下面。
 
-* 1.配置 common
+
+* 1.配置 application.properties
 
 ```
-.
-├── base_config.properties
-├── hadoop
-│   └── hadoop.properties
-├── mail.properties
-└── search.properties
+# api 应用启动的端口，默认为 12345
+server.port=
+```
+
+* 2.配置 common
+
+```
+common/
+|-- base_config.properties
+|-- hadoop
+|   `-- hadoop.properties
+|-- hive
+|   `-- hive.properties
+|-- mail.properties
+`-- search.properties
 ```
 
 base_config.properties 中的重要配置：
@@ -69,6 +79,7 @@ prohibit.user.list=
 # 另注意该文件存放路径需保证各执行用户有访问权限，且需要是绝对路径
 sf.env.file=/home/swordfish/.sf_env.sh
 ```
+
 具体 sf.env.file 文件的示例(该文件需要具备 0777 权限)：
 
 ```
@@ -101,7 +112,17 @@ es.address =
 es.cluster.name =
 ```
 
-* 2.配置 dao
+hive/hive.properties 重要配置说明：
+
+```
+# hive metastore 地址，使用metastore server时配置
+hive.metastore.uris=
+
+# hive thrift 地址 
+hive.thrift.uris=
+```
+
+* 3.配置 dao
 
 ```
 .
@@ -122,30 +143,7 @@ spring.datasource.username=
 spring.datasource.password=
 ```
 
-* 3.配置 web-server
-
-```
-.
-├── application.properties
-└── logback.xml
-```
-
-application.properties 配置说明：
-
-```
-# api 应用启动的端口，默认为 12345
-server.port=
-```
-
-* 4.配置 master-server
-```
-.
-├── master.properties
-├── quartz.properties
-└── logback.xml
-```
-
-master.properties 重要配置说明：
+* 4.配置 master.properties
 
 ```
 # master 请求 worker 第一次失败后的，默认的重试次数（0 表示不重试）
@@ -188,15 +186,6 @@ org.quartz.dataSource.myDS.password=
 └── logback.xml
 ```
 
-common/hive/hive.properties 重要配置说明：
-
-```
-# hive metastore 地址，使用metastore server时配置
-hive.metastore.uris=
-
-# hive thrift 地址 
-hive.thrift.uris=
-```
 
 job/hive.properties 重要配置说明：
 
