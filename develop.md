@@ -1,50 +1,31 @@
 # 系统架构设计
 
-1.架构
-分为几个组件：
-web-server：web 服务，包括 controller、service等服务
-exec-server：主要是包括调度服务
-common：公共组件
-dao：数据访问层
-rpc：web-server 和 exec-server 的接口层
-依赖关系如下：
+系统分为三个服务：
+* web-server: api 层，主要负责处理用户的请求，并返回相关信息
+* master-server: 调度的主服务，负责完成任务的调度功能
+* exec-server: 调度执行的服务，负责执行具体的工作流，支持分布式部署
+
+具体架构如下所示：
+
 
 # 调度设计
-2.1方案
-2.2容错处理
-目前调度系统有2个角色ExecServer和WebServer，WebServer一个实例，ExecServer有一个或多个实例。为解决服务挂掉导致状态丢失的问题。这里做如下容错设计
-1、WebServer
-WebServer端的状态数据实时更新到数据库，这块不考虑做冗余处理，如果服务挂掉，直接重启服务，然后根据数据库中的信息来构建状态数据
-WebServer端会存在如下状态数据：
-1) workflow定时调度和依赖数据，此部分数据根据数据库表来恢复
-2) workflow运行execId与运行所在execServer数据，此部分数据记录在execution_flows表，根据表中状态为运行态的数据来恢复
-WebServer启动后，会将host和端口信息写入数据库。（如果存在记录且host和端口不一致会报错，服务不能启动）
-启动时会根据execution_flows表中状态为running的execId和worker信息来重建调度运行信息。
-ExecServer管理：
-提供服务：注册ExecServer和ExecServer心跳上报。
-单独的线程检查心跳超时情况，如果有超时，将该ExecServer的workflow重新提交到其他正常的ExecServer上运行。
-2、ExecServer
-ExecServer为运行各workflow任务的服务， 各workflow执行的进度情况在数据库中有存储.
-ExecServer启动时会到数据库查找WebServer的host和端口，然后向WebServer注册。另有单独的心跳线程定时会向WebServer汇报状态信息，状态信息包括：cpu使用率，内存使用率和在执行execId列表
-execServer服务挂掉后，可通过如下方案来恢复：
-1) 如果心跳汇报失败，会启动停止服务处理，将在运行workflow全部停止，然后停止ExecServer服务。
- 
-通信过程如下：
+## 技术架构
 
- 
-针对一些可能出现的情况，我们分析一下：
-1.web-server 异常挂掉：挂掉之前，尽可能记录状态。但不保证。
-   运行的workflow信息在数据库中有保存，恢复时根据数据库中的信息进行恢复。 
-2.web-server 重启：重新接收到 exec-server 的信息，这里关键在于如何处理尚没有调度的服务？比如任务 A，在 9:30 需要调度，但是因为 web-server 重启时间是 9:40，该如何处理？
-被错过的调度目前不能恢复。(quartz中有保存当前调度到的时间点，应该是可以恢复，要研究quartz内部的机制)。 
-3.exec-server 挂掉：挂掉之前尽量保证任务运行完。但不保证。
-挂掉时不会尽量保证任务运行完。这块是通过web-server来保证，将挂掉exec-server上正在运行的workflow调度到其他exec-server运行。 
-4.exec-server 重启：重启之后，已经跑过的任务，如果有没有运行完的怎么办？比如，任务 A，运行了一般，有的 node 还没有开始运行，这个时候应该不运行了。
-重启后exec-server做为一个新的节点加入， （注意：这里重启时要等待web-server上该exec-server超时后才能加入，否则不让加入）。原来运行的任务会被web-server分配到其他节点，运行时会做判断，运行成功了的node不会再被运行。
-5.web-server 获悉 exec-server 心跳失败：这个时候，有两种情况，1是 exec-server 真的挂了，2是 exec-server 可能没有挂。
-web-server判断exec-server心跳超时后，会将该exec-server上的任务分配给其他exec-server运行，然后将该exec-server从exec-server列表中清除。 
-6.exec-server 获悉自己的心跳失败：这个时候，显然 exec-server 是没有挂的，但是 web-server 可能是认为 exec-server 挂了，有可能 exec-server 接收到心跳了。
-exec-server心跳失败后将自身正在运行的任务全部kill掉，然后停止自身的服务。 
+## 容错处理
+从上面的技术架构可以看出，master-server 负责调度，当某个任务到了调度时刻点，则会发送给 exec-server 进行执行，这里会出现几种情况：
+
+* 没有找到 exec-server
+这个时候，任务不会得到执行，master-server 会停留一定时间，然后继续发送，如果在超时时间范围没有找到 exec-server 来执行该任务，则会将该任务置为失败状态。
+这种情况一般来说是因为 exec-server 挂了，只要重启 exec-server 就行了，只要任务没有超时，重启后还是会继续运行任务。
+
+* exec-server 执行中异常挂掉
+这个时候，master-server 会监听到 exec-server 挂掉，然后会将没有该结点没有跑完的任务，调度到其它机器运行，所以，单点的 exec-server 挂掉是没有关系的。
+
+另外，master-server 也有可能会异常挂掉，我们做如下处理：
+exec-server 由于找不到 master-server，会自动挂掉，而 master-server 启动之后，会重新加载调度信息。
+master-server 启动之后，会重新运行没有完成的任务，所以也没有问题。
+
+**当前 master-server 确实是单点的，后面需要考虑 master-server 的高可用问题。**
  
 # 调度依赖设计
 
