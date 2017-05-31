@@ -9,7 +9,7 @@ dao：数据访问层
 rpc：web-server 和 exec-server 的接口层
 依赖关系如下：
 
-2.调度
+# 调度设计
 2.1方案
 2.2容错处理
 目前调度系统有2个角色ExecServer和WebServer，WebServer一个实例，ExecServer有一个或多个实例。为解决服务挂掉导致状态丢失的问题。这里做如下容错设计
