@@ -198,3 +198,9 @@ ${local-exec-root-dir}/:projectId/:workflowId/:execId
 五.从hive导出到mongo 
 
 1）通过HDFS read 读取 hive 表所在的文件。再通过mongoDB wirte写入目标表。
+
+关于支持map等高级类型的解决方案：
+
+1.规定必要格式，提供定制的hive udf 在从临时表插入目标表时进行转换。
+
+2.规定必要格式，修改hdfswriter支持高级类型。
