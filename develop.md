@@ -15,10 +15,13 @@
 从上面的技术架构可以看出，master-server 负责调度，当某个任务到了调度时刻点，则会发送给 exec-server 进行执行，这里会出现几种情况：
 
 * 没有找到 exec-server
+
 这个时候，任务不会得到执行，master-server 会停留一定时间，然后继续发送，如果在超时时间范围没有找到 exec-server 来执行该任务，则会将该任务置为失败状态。
+
 这种情况一般来说是因为 exec-server 挂了，只要重启 exec-server 就行了，只要任务没有超时，重启后还是会继续运行任务。
 
 * exec-server 执行中异常挂掉
+
 这个时候，master-server 会监听到 exec-server 挂掉，然后会将没有该结点没有跑完的任务，调度到其它机器运行，所以，单点的 exec-server 挂掉是没有关系的。
 
 另外，master-server 也有可能会异常挂掉，我们做如下处理：
