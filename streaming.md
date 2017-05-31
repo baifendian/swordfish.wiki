@@ -33,6 +33,8 @@
 | type | string | 是 | 节点类型 | 节点类型参考：[[任务描述|node desc]] |
 | parameter | jsonObject | 是 | 参数配置 | json 的参数形式，不同任务类型的值不一样 jsonObject, 见：[[任务描述|node desc]] |
 | userDefParams | jsonArray | 否 | 自定义参数配置 | 为 json 数组，关于自定义参数相关内容，详见：[[参数说明|parameter desc]] |
+| notifyType | enum | 否 | 报警类型 | `SUCCESS`-成功发，`FAILURE`-失败发，`ALL`-成功或失败都发，`NONE`-都不发, 注意大小写不敏感, 默认是 `None` |
+| notifyMails | jsonArray | 否 | 报警邮箱列表 | 报警的邮件列表，如果 notifyType 不是 `NONE`，这个值是应该配置的 |
 
 # 2.修改并创建流任务
 
