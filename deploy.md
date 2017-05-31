@@ -74,6 +74,21 @@ base_config.properties 中的重要配置：
 # 表示禁用用户列表，即任务不能以这些账号进行执行，一般列出具备 root 权限的用户
 prohibit.user.list=
 
+# 本地文件缓存目录
+local.data.base.path=/tmp/swordfish/filecache
+
+# 下载时使用的本地缓存目录
+local.download.base.path=/tmp/swordfish/downloadcache
+
+# 执行目录
+local.exec.base.path=/tmp/swordfish/exec
+
+# hdfs 存储数据的目录
+hdfs.data.base.path=/tmp/swordfish/filecache
+
+# 本地的 jar 包目录，udf 文件放在这里面
+job.hive.udfjar.hdfs.basepath=/tmp/swordfish/hiveJars
+
 # 执行任务的环境变量文件，由于各工作流的执行用户是不一样的，这里配置全局的环境变量信息，如 
 # HADOOP_HOME，PATH 等。
 # 另注意该文件存放路径需保证各执行用户有访问权限，且需要是绝对路径
