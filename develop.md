@@ -25,6 +25,7 @@
 这个时候，master-server 会监听到 exec-server 挂掉，然后会将没有该结点没有跑完的任务，调度到其它机器运行，所以，单点的 exec-server 挂掉是没有关系的。
 
 另外，master-server 也有可能会异常挂掉，我们做如下处理：
+
 exec-server 由于找不到 master-server，会自动挂掉，而 master-server 启动之后，会重新加载调度信息。
 master-server 启动之后，会重新运行没有完成的任务，所以也没有问题。
 
