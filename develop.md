@@ -63,54 +63,44 @@ master-server 启动之后，会重新运行没有完成的任务，所以也没
 以上就是调度系统对于依赖任务是否成功的基本的判断逻辑。
 
 # 4.导入/导出技术方案
-一.从mysql导入到HDFS
+## 4.1从 mysql 导入到 hdfs
 
-1）配置DataX mysqlRead 到 hdfsWrite 写入到 目标目录
+1）配置 DataX mysqlRead 到 hdfsWrite 写入到目标目录
 
-二.从mysql直接导入到hive
+## 4.2从 mysql 直接导入到 hive
 
-1）配置DataX mysqlRead 到 hdfsWrite 写入到 /tmp/sowrdfish/importcache 目录中 命名为:import_mysql_{import_name}_{uuid}
++ 配置 DataX mysqlRead 到 hdfsWrite 写入到 /tmp/sowrdfish/importcache 目录中 命名为: import_mysql_{import_name}_{uuid}
++ 在 hive default 库中建临时表 import_mysql_{import_name}_{uuid}，将步骤1 hdfs 文件导入临时表中
++ 将步骤3中的临时表 insert 到目标 hive 表中
++ 关闭 hive 连接，清理文件
 
-2）在hive default库中建临时表 import_mysql_{import_name}_{uuid}，将步骤1HDFS文件导入临时表中
+问题:
 
-3）将步骤3中的临时表insert到目标hive表中。
++ 如何支持map等高级类型
++ 如果导入失败，如何清理失败文件
 
-4）关闭hive连接，清理文件。
+## 4.3从文件导入到 hive（只支持关系型的结构文件）
 
-问题：
++ 把文件上传到 hdfs 命名为：import_file_{import_name}_{uuid}。保存在 /tmp/sowrdfish/importcache
++ 在 hive default 库中建临时表 import_file_{import_name}_{uuid}，将步骤1HDFS文件导入临时表中
++ 将步骤 3 中的临时表 insert 到目标 hive 表中
++ 关闭 hive 连接，清理文件
 
-1）如何支持map等高级类型。
+## 4.3从 hive 导出到 mysql
 
-2）如果导入失败，如何清理失败文件。
-
-三.从文件导入到hive（只支持关系型的结构文件）
-
-1）把文件上传到HDFS 命名为：import_file_{import_name}_{uuid}。保存在 /tmp/sowrdfish/importcache
-
-2）在hive default库中建临时表 import_file_{import_name}_{uuid}，将步骤1HDFS文件导入临时表中
-
-3) 将步骤3中的临时表insert到目标hive表中。
-
-4) 关闭hive连接，清理文件。
-
-四.从hive导出到mysql
-
-1）通过HDFS read 读取 hive 表所在的文件。再通过mysql wirte写入目标表。
++ 通过 hdfs read 读取 hive 表所在的文件。再通过 mysql wirte 写入目标表
 
 问题：
 
-1）如果hive中的分区字段如何保留到结果中。
++ 如果 hive 中的分区字段如何保留到结果中
++ hive 中的高级类型(map)写入格式的问题
++ 是否需要在 mysql 中生成临时表，减少插入脏数据的风险
 
-2）hive中的高级类型(map)写入格式的问题。
+## 4.4从 hive 导出到 mongodb 
 
-3) 是否需要在mysql中生成临时表，减少插入脏数据的风险。
++ 通过 hdfs read 读取 hive 表所在的文件。再通过 mongodb wirte 写入目标表
 
-五.从hive导出到mongo 
+关于支持 map 等高级类型的解决方案:
 
-1）通过HDFS read 读取 hive 表所在的文件。再通过mongoDB wirte写入目标表。
-
-关于支持map等高级类型的解决方案：
-
-1.规定必要格式，提供定制的hive udf 在从临时表插入目标表时进行转换。
-
-2.规定必要格式，修改hdfswriter支持高级类型。
++ 规定必要格式，提供定制的 hive udf 在从临时表插入目标表时进行转换
++ 规定必要格式，修改 hdfswriter 支持高级类型
