@@ -152,3 +152,49 @@ ${local-exec-root-dir}/:projectId/:workflowId/:execId
  
 以上就是调度系统对于依赖任务是否成功的基本的判断逻辑。
 
+# 导入导出
+一.从mysql导入到HDFS
+
+1）配置DataX mysqlRead 到 hdfsWrite 写入到 目标目录
+
+二.从mysql直接导入到hive
+
+1）配置DataX mysqlRead 到 hdfsWrite 写入到 /tmp/sowrdfish/importcache 目录中 命名为:import_mysql_{import_name}_{uuid}
+
+2）在hive default库中建临时表 import_mysql_{import_name}_{uuid}，将步骤1HDFS文件导入临时表中
+
+3）将步骤3中的临时表insert到目标hive表中。
+
+4）关闭hive连接，清理文件。
+
+问题：
+
+1）如何支持map等高级类型。
+
+2）如果导入失败，如何清理失败文件。
+
+三.从文件导入到hive（只支持关系型的结构文件）
+
+1）把文件上传到HDFS 命名为：import_file_{import_name}_{uuid}。保存在 /tmp/sowrdfish/importcache
+
+2）在hive default库中建临时表 import_file_{import_name}_{uuid}，将步骤1HDFS文件导入临时表中
+
+3) 将步骤3中的临时表insert到目标hive表中。
+
+4) 关闭hive连接，清理文件。
+
+四.从hive导出到mysql
+
+1）通过HDFS read 读取 hive 表所在的文件。再通过mysql wirte写入目标表。
+
+问题：
+
+1）如果hive中的分区字段如何保留到结果中。
+
+2）hive中的高级类型(map)写入格式的问题。
+
+3) 是否需要在mysql中生成临时表，减少插入脏数据的风险。
+
+五.从hive导出到mongo 
+
+1）通过HDFS read 读取 hive 表所在的文件。再通过mongoDB wirte写入目标表。
