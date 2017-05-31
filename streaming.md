@@ -3,7 +3,7 @@
 > 说明：创建一个流任务，对项目 "有写和执行权限的用户和项目所有者" 可以直接运行。
 
     POST  /projects/:project-name/streaming/:name
-    Parameters: desc={desc}&type={type}&parameter={parameter}&userDefParams={userDefParams}
+    Parameters: desc={desc}&type={type}&parameter={parameter}&userDefParams={userDefParams}&notifyType={notifyType}&notifyMails={notifyMails}
      
     Response:
     Status: 201 Created
@@ -18,6 +18,8 @@
         "value": "$[yyyy]"
         }
       ],
+      "notifyType": "FAILURE",
+      "notifyMails": ["ABC@baifendian.com"],
       "createTime": 1468391778000,
       "modifyTime": 1468391778000,
       "owner": "bdi_user"
@@ -37,7 +39,7 @@
 >说明：对应项目 "有修改权限的用户和项目所有者" 能够修改流任务。工作流若不存在，则会新增。
 
     PUT  /projects/:project-name/streaming/:name
-    Parameters: desc={desc}&type={type}&parameter={parameter}&userDefParams={userDefParams}
+    Parameters: desc={desc}&type={type}&parameter={parameter}&userDefParams={userDefParams}&notifyType={notifyType}&notifyMails={notifyMails}
 
     Response:
     Status: 200 OK
@@ -49,7 +51,7 @@
 >说明：对应项目 "有修改权限的用户和项目所有者" 能够修改流任务。注意类型是不能修改的。
 
     PUT  /projects/:project-name/streaming/:name
-    Parameters: desc={desc}&parameter={parameter}&userDefParams={userDefParams}
+    Parameters: desc={desc}&parameter={parameter}&userDefParams={userDefParams}&notifyType={notifyType}&notifyMails={notifyMails}
 
     Response:
     Status: 200 OK
@@ -85,6 +87,8 @@
         "desc": "统计用户信息的流任务",
         "projectName": "bdi",
         "type": "SPARK_STREAMING",
+        "notifyType": "FAILURE",
+        "notifyMails": ["ABC@baifendian.com"],
         "createTime": 1468391778000,
         "modifyTime": 1468391778000,
         "owner": "bdi_user"
@@ -103,6 +107,8 @@
         "desc": "统计用户信息的流任务",
         "projectName": "bdi",
         "type": "SPARK_STREAMING",
+        "notifyType": "FAILURE",
+        "notifyMails": ["ABC@baifendian.com"],
         "parameter": {...},
         "userDefParams": [{
             "prop": "year",
@@ -120,7 +126,7 @@
 >说明：对项目 "有执行权限的用户和项目所有者" 可以发起流任务的运行。必须是停止的任务才能继续执行，否则会报错。
 
     POST /executors/streaming
-    Parameters: projectName={projectName}&name={name}&notifyType={notifyType}&notifyMails={notifyMails}&proxyUser={proxyUser}&queue={queue}
+    Parameters: projectName={projectName}&name={name}&proxyUser={proxyUser}&queue={queue}
 
     Response:
     Status: 200 OK
@@ -158,6 +164,8 @@
         "modifyTime": 1468391778000,
         "owner": "bdi_user",
         "type": "SPARK_STREAMING",
+        "notifyType": "FAILURE",
+        "notifyMails": ["ABC@baifendian.com"],
         "parameter": {...},
         "userDefParams": [{
           "prop": "year",
@@ -206,6 +214,8 @@
         "modifyTime": 1468391778000,
         "owner": "bdi_user",
         "type": "SPARK_STREAMING",
+        "notifyType": "FAILURE",
+        "notifyMails": ["ABC@baifendian.com"],
         "parameter": {...},
         "userDefParams": [{
           "prop": "year",
@@ -248,6 +258,8 @@
         "modifyTime": 1468391778000,
         "owner": "bdi_user",
         "type": "SPARK_STREAMING",
+        "notifyType": "FAILURE",
+        "notifyMails": ["ABC@baifendian.com"],
         "parameter": {...},
         "userDefParams": [{
           "prop": "year",
