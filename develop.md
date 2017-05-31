@@ -1,8 +1,5 @@
-修改中...
-
 # 系统架构设计
 
-# 容错方案
 1.架构
 分为几个组件：
 web-server：web 服务，包括 controller、service等服务
@@ -49,79 +46,7 @@ web-server判断exec-server心跳超时后，会将该exec-server上的任务分
 6.exec-server 获悉自己的心跳失败：这个时候，显然 exec-server 是没有挂的，但是 web-server 可能是认为 exec-server 挂了，有可能 exec-server 接收到心跳了。
 exec-server心跳失败后将自身正在运行的任务全部kill掉，然后停止自身的服务。 
  
-3.运行分析
-对于一个项目资源，我们定义一个变量为：
-${localfile.cache}
-
-在上传的时候，需要临时存放一下：
-项目资源是放在 ${localfile.cache}/${project-id}/resources/${resource-id}/文件
-项目的工作流资源是放在 ${localfile.cache}/${project-id}/workflows/${workflow-id}/文件
-如果 push 到了 hdfs，本地立即会进行清空。
- 
-这里主要探讨如何实际运行一个任务的过程，我们具体的过程如下：
-1. 准备环境和目录结构:
-通过变量local.exec.base.path来定义本地运行的基本目录，后续用localExecBasePath表示
-2. 当运行一个workflow时，首先将相关的资源放到对应每个exec workflow的执行目录下，目录规则为$localExecBasePath/$projectId/$workflowId/$execId
-projectId：项目ID workflowId: workflow id execId：workflow exec ID
-    2.1）将workflow的zip文件下载到exec workflow目录下，然后解压
-    2.2) 解析对应的workflow的定义，分析出需要的项目级资源文件列表，然后将项目级资源文件下载到exec workflow目录下
-3. 然后，我们的任务就可以运行了，这里按照类型举例：
-    3.1) shell: 可能会用到 jar，以及一些配置文件，这个都是在命令里面直接指定就行了，比如命令可能是 java -classpath a.jar class-name conf/abc.properties, 那么直接用就可以了。
-    3.2) mr: 这里任务也是类似的，比如提交一个 mapreduce，为 "bin/hadoop jar hadoop-mapreduce-examples-<ver>.jar wordcount -files dir1/dict.txt#dict1,dir2/dict.txt#dict2 -archives mytar.tgz#tgzdir input output"
-    3.3) spark/java: 这里任务也是类似的，不再详述
-那么我们如何去描述一个任务是需要一些资源的？以及如何去表达一个 nodes？
-比如我描述一个 node 为：
-# shell
-{
-    "script":"ls -l; echo $[yyyy-MM-dd/HH:mm:ss-1/24]; echo $[month_begin(yyyyMMdd,1)]",
-    "resources":[{ "res": "ABC.conf", "scope": "project" }]
-}
-这样我们就知道，ABC.conf是我们需要下载的项目资源了。
-如果不是项目级别的资源，不需要放到 resources 这个 key 里面来，因为在代码中直接引用就行了。比如：
-# shell
-{
-  "command": "#!/bin/bash\njava -classpath test.jar com.baifendian.test.QuickSort"
-}
-因为上传的压缩文件一起解压了，会包含 test.jar，所以是没有问题的。
- 
-目录结构可能是这样：
-localExecBasePath/
-   project-id/
-     workflow-id/
-       exec-id-1/    // 定期清理
-         该执行 id 的解压文件，shell 脚本
-         使用的项目级资源文件
-       exec-id-2/   // 定期清理
-         该执行 id 的解压文件，shell 脚本
-对于每个执行，首先会将相应的 workflow zip 解压到里面来，并且生成一个 shell 脚本。
-
-# 相关目录说明
-
-* 上传 "工作流/资源" 目录
-用途：上传的时候使用，先放在本地，然后上传到 HDFS 中。
-1.1资源文件
-${local-resource-root-dir}/:projectId/resources/
-资源文件放在上面的目录下，一般来说，一个资源 "id/name" 对应了一个资源文件。
-资源的命名是用资源名称命名的。
-1.2工作流文件
-${local-resource-root-dir}/:projectId/workflows/
-工作流文件放在上面的目录下，一般来说，一个工作流 "id/name" 对应了一个文件。
-工作流的命名是用 工作流名称+".zip" 命名的。
-
-* 下载 "工作流/资源" 目录
-用途：上传的资源都会放到 HDFS 上。
-1.1资源文件
-${hdfs-resource-root-dir}/:projectId/resources/
-1.2工作流文件
-${hdfs-resource-root-dir}/:projectId/workflows/
-
-* 本地的执行目录
-用途：本地执行的工作目录。
-${local-exec-root-dir}/:projectId/:workflowId/:execId
- 
-注意：${local-resource-root-dir} 和 ${exec-root-dir} 一般是不同的。
-
-# 调度依赖规则
+# 调度依赖设计
 
 首先我们需要明确几个概念：
 
@@ -152,7 +77,7 @@ ${local-exec-root-dir}/:projectId/:workflowId/:execId
  
 以上就是调度系统对于依赖任务是否成功的基本的判断逻辑。
 
-# 导入导出
+# 导入/导出技术方案
 一.从mysql导入到HDFS
 
 1）配置DataX mysqlRead 到 hdfsWrite 写入到 目标目录
