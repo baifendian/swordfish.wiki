@@ -5,6 +5,8 @@ git clone https://github.com/baifendian/swordfish.git
     
 cd  {swordfish_source_code_home}
 mvn -U clean package assembly:assembly -Dmaven.test.skip=true
+
+注意，跑单元测试需要配置好：$HADOOP_HOME，不然会报错。
 ```
 
 正常编译完后，会在当前目录生成 `target/swordfish-all-{version}`.
