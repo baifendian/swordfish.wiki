@@ -249,23 +249,40 @@ udfs 描述：
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| originName | string| 是 |源数据源名称|  |
-| originTablename| string| 是 | 源表名称|支持动态规则 test_$[yyyyMMdd]，关于自定义参数相关内容，详见：[[参数说明|parameter desc]] |
-| mappingRelation| jsonArray| 是 | 字段映射关系 |  |
-| filter | string| 否 | 过滤条件,不传，则表示不过滤 |添加where语句来过滤你想要的信息，不包含where单词，例如id > 10 and name = 'bfs' |
-| targetDB | string | 是 | 目标数据库 | |
-| targetTable | string | 是 | 目标表名 | |
-| writerMode | enum | 是 | 写入模式 | `INSERT`-表示插入，`OVERWRITE`-表示覆盖 |
+| type | string| 是 | 导入导出的类型 | 必须是"mysqlToHive" |
+| reader| jsonObject | 是 | 读规则参数 |  |
+| writer | jsonObject| 是 | 写规则参数 |  |
 
-
-mappingRelation 中每个元素说明如下：
+reader 中每个元素说明如下：
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| originField | string | 是 | 源字段名称 | 例如为 `col_0` |
-| originFieldType | string | 否 | 源字段类型，如 "VARIANT", "CONST", "NULL", "OTHERS" | 默认为 "OTHERS" |
-| targetField | string | 是 | 目标字段名称 | 例如为 `f1` |
+| datasource | string | 是 | 数据源名称 |  |
+| table | array | 是 | 需要导入的表列表，可以是多张表，但是必须相同的schema结构 |
+| splitPk | boolean | 否 | 是否尝试根据主键分片 | 目前只支持整形的主键分片，使用主键是为了保证数据分布均匀，避免出现偏移 |
+| where | string | 否 | 筛选条件 | 不需要要写where，不支持limit等，只支持合法的where语句 |
+| querySql | string | 否 | 查询语句 | 如果需要做复杂查询，这里可以指定查询语句 |
+| column | array | 是 | 需要读取的字段 | 用户需要按照Mysql SQL语法格式: ["id", "`table`", "1", "'bazhen.csy'", "null", "to_char(a + 1)", "2.3" , "true"] id为普通列名，`table`为包含保留在的列名，1为整形数字常量，'bazhen.csy'为字符串常量，null为空指针，to_char(a + 1)为表达式，2.3为浮点数，true为布尔值。 |
 
+writer 中每个元素说明如下：
+注意：当前导入不支持hive中的高级类型。
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| database | string | 是 | 需要导入的数据库名 | |
+| table | string | 是 | 需要导入的表名 | |
+| writeMode | enum | 否 | 写入模式 | 支持 append 追加，和overwrite 覆盖 |
+| column | jsonArray | 是 | 需要写入的字段 | 与reader的中的字段按照数组顺序一一对应 |
+
+writer.column 中每个字段说明如下：
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| name | string | 是 | 字段名称 | |
+| type | enum | 是 | 字段类型 | 目前仅支持与以下Hive数据类型： 数值型：TINYINT,SMALLINT,INT,BIGINT,FLOAT,DOUBLE 字符串类型：STRING,VARCHAR,CHAR 布尔类型：BOOLEAN 时间类型：DATE,TIMESTAMP |
+
+mysql类型到hive类型的转换支持列表
+| mysql类型 | 支持的hive类型 | 说明 |
+| ------------ | :-------------: | ------------- |
+| name | string | 是 | 字段名称 | |
 
 配置示例：
 
