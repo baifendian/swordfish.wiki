@@ -259,7 +259,7 @@ reader 中每个元素说明如下：
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | datasource | string | 是 | 数据源名称 |  |
-| table | array | 是 | 需要导入的表列表，可以是多张表，但是必须相同的schema结构 |
+| table | array | 是 | 需要导入的表列表，可以是多张表，但是必须相同的schema结构,支持动态规则 test_$[yyyyMMdd]，关于自定义参数相关内容，详见：[[参数说明|parameter desc]] |
 | splitPk | boolean | 否 | 是否尝试根据主键分片 | 目前只支持整形的主键分片，使用主键是为了保证数据分布均匀，避免出现偏移 |
 | where | string | 否 | 筛选条件 | 不需要要写where，不支持limit等，只支持合法的where语句 |
 | querySql | string | 否 | 查询语句 | 如果需要做复杂查询，这里可以指定查询语句 |
@@ -271,7 +271,7 @@ writer 中每个元素说明如下：
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | database | string | 是 | 需要导入的数据库名 | |
-| table | string | 是 | 需要导入的表名 | |
+| table | string | 是 | 需要导入的表名,支持动态规则 test_$[yyyyMMdd]，关于自定义参数相关内容，详见：[[参数说明|parameter desc]] | |
 | writeMode | enum | 否 | 写入模式 | 支持 append 追加，和overwrite 覆盖 |
 | column | jsonArray | 是 | 需要写入的字段 | 与reader的中的字段按照数组顺序一一对应 |
 
@@ -317,39 +317,86 @@ setting.errorLimit 字段配置说明：
 
 配置示例：
 
-    {
-    "originName": "MYSQL",
-    "originTablename": "test_$[yyyyMMdd]",
-    "mappingRelation": [
-        {
-         "originField": "name",
-         "originType": "VARCHAR",
-         "targetField": "name1",
-         "targetType": "STRING"
-        },
-        {
-         "originField": "'12'",
-         "originType": "CONST",
-         "targetField": "hr",
-         "targetType": "INT"},
-        {
-         "originField": "${DATE}",
-         "originType": "VARIANT",
-         "targetField": "dt",
-         "targetType": "STRING",
-        },
-        {
-         "originField": "count()",
-         "originType": "EXPRESSION",
-         "targetField": "count",
-         "targetType": "STRING",
-        }
+{
+  "reader": {
+    "column": [
+      "`id`",
+      "`name`",
+      "`email`",
+      "`desc`",
+      "`phone`",
+      "`password`",
+      "`role`",
+      "`proxy_users`",
+      "`create_time`",
+      "`modify_time`"
     ],
-    "targetDB":"bdi",
-    "targetTable":"user_new",    
-    "filter": "dt = '2016-08-27'",
-    "writerMode": "INSERT"
+    "datasource": "test11",
+    "table": [
+      "table1",
+      "table2"
+    ],
+    "splitPk": false,
+    "where": "id > 0"
+  },
+  "writer": {
+    "database": "test",
+    "table": "table",
+    "writeMode": "append",
+    "column": [
+      {
+        "name": "id",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "name",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "email",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "desc",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "phone",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "password",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "role",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "proxy_users",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "create_time",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "modify_time",
+        "type": "VARCHAR"
+      }
+    ]
+  },
+  "setting": {
+    "speed": {
+      "channel": 1,
+      "byte": 104857600
+    },
+    "errorLimit": {
+      "record": 3,
+      "percentage": 0.05
     }
+  }
+}
 
 ## 6.2.导入到 HDFS
 
