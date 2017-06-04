@@ -252,6 +252,7 @@ udfs 描述：
 | type | string| 是 | 导入导出的类型 | 必须是"mysqlToHive" |
 | reader| jsonObject | 是 | 读规则参数 |  |
 | writer | jsonObject| 是 | 写规则参数 |  |
+| setting | jsonObject| 是 | 其他导入规则 |  |
 
 reader 中每个元素说明如下：
 
@@ -291,6 +292,28 @@ mysql类型到hive类型的转换支持列表
 | date, datetime, timestamp, time | DATE,TIMESTAMP | |
 | bit, bool | BOOLEAN | |
 | tinyblob, mediumblob, blob, longblob, varbinary | 不支持 | |
+
+setting 字段配置说明：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| speed | jsonObject | 否 | 流量控制 | |
+| errorLimit | jsonObject | 否 | 脏数据控制|  |
+
+setting.speed 字段配置说明：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| channel | int | 否 | 控制并发数 | |
+| byte | int | 否 | 同步时的速度 |  |
+
+setting.errorLimit 字段配置说明：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| record | int | 否 | 脏数据阈值 | |
+| percentage | int | 否 | 脏数据占百分比阈值 |  |
+
 
 配置示例：
 
