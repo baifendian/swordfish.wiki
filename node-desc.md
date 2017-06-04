@@ -279,13 +279,18 @@ writer.column 中每个字段说明如下：
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | name | string | 是 | 字段名称 | |
-| type | enum | 是 | 字段类型 | 目前仅支持与以下Hive数据类型： 数值型：TINYINT,SMALLINT,INT,BIGINT,FLOAT,DOUBLE 字符串类型：STRING,VARCHAR,CHAR 布尔类型：BOOLEAN 时间类型：DATE,TIMESTAMP |
+| type | enum | 是 | 字段类型 | 目前仅支持与以下Hive数据类型： 数值型：TINYINT,SMALLINT,INT,BIGINT,FLOAT,DOUBLE 字符串类型：STRING,VARCHAR,CHAR 布尔类型：BOOLEAN 时间类型：DATE,TIMESTAMP，目前不支持：decimal、binary、arrays、maps、structs、union类型 |
 
 mysql类型到hive类型的转换支持列表
 
 | mysql类型 | 支持的hive类型 | 说明 |
 | ------------ | :-------------: | ------------- |
-| name | string | 是 | 字段名称 | |
+| int, tinyint, smallint, mediumint, int, bigint | TINYINT,SMALLINT,INT,BIGINT | |
+| float, double, decimal | FLOAT,DOUBLE | |
+| varchar, char, tinytext, text, mediumtext, longtext, year | STRING,VARCHAR,CHAR | |
+| date, datetime, timestamp, time | DATE,TIMESTAMP | |
+| bit, bool | BOOLEAN | |
+| tinyblob, mediumblob, blob, longblob, varbinary | 不支持 | |
 
 配置示例：
 
