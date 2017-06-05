@@ -43,26 +43,20 @@
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| url | string | 是 | 数据库所在域名或者ip | 例如192.168.1.1 |
-| portNumber | string | 是 | 数据库所在端口号 | 例如：1000 |
-| serverName | string | 是 | oracle数据库的server名称 |  |
-| databaseName | string | 是 | oracle数据库名称 |  |
+| host | string | 是 | 数据库所在域名或者ip | 例如192.168.1.1 |
+| port | string | 是 | 数据库所在端口号 | 例如：1000 |
+| service | string | 是 | oracle数据库的server名称 |  |
 | user | string | 是 | 数据库连接用户名 |  |
 | password | string | 是 | 数据库连接的用户密码 |  |
-| driverType | string | 否 | 驱动类型 | 默认值为 "oci" |
-| networkProtocol | string | 否 | 是否使用 unicode 输出 | 默认为 "tcp" |
 
 示例：
 
     {
-      "address": "jdbc:oracle://host:3306",
-      "database": "test",
+      "host": "localhost",
+      "port": "1521",
+      "service": "oracl",
       "user": "root",
       "password": "123456",
-      "autoReconnect": true,
-      "maxReconnect": 3,
-      "useUnicode": true,
-      "characterEncoding": "UTF-8"
     }
 
 # 3.MONGODB 的数据源结构
