@@ -245,11 +245,11 @@ udfs 描述：
 # 6.IMPORT 任务的参数信息
 
 ## 6.1.导入到 HIVE
->说明：从mysql导入到 HIVE 表中。
+>说明：从 mysql 导入到 hive 表中。
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| type | string| 是 | 导入导出的类型 | 必须是"mysqlToHive" |
+| type | string | 是 | 导入导出的类型 | 必须是 "MysqlToHive" |
 | reader| jsonObject | 是 | 读规则参数 |  |
 | writer | jsonObject| 是 | 写规则参数 |  |
 | setting | jsonObject| 是 | 其他导入规则 |  |
