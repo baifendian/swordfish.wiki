@@ -468,7 +468,7 @@ setting.errorLimit 字段配置说明：
 | targetTable | string | 是 | 目标表名 | |
 | preStmt| String| 否 | 目标表前置处理 | 写入数据到目的表前，会先执行这里的指定语句。该语句表明会清理符合条件的记录。如果为空字符串或者是没传，表示是不做前置处理。 |
 | postStmt|string | 否 |目标表后置处理 |写入数据到目的表后，会执行这里的指定语句。字符串或者是没传，表示是不做后置处理。 |
-| writerMode |ENUM| 是 |插入方式|mysql和mongo需要配置， INSERT表示只插入，冲突时不写入， UPDATE 表示只更新 UPDATE_INSERT 表示在冲突时会更新，不冲突时插入， 具体参考 4.2API设计#4.2API设计-数据写入的模式 |
+| writerMode |ENUM| 是 |插入方式|mysql和mongo需要配置， INSERT表示只插入，冲突时不写入， UPDATE 表示只更新 UPDATE_INSERT 表示在冲突时会更新，不冲突时插入 |
 |updateKeys |jsonArray| 否|在更新情况下，需要指定更新列||
 
 配置示例：
@@ -524,7 +524,7 @@ setting.errorLimit 字段配置说明：
 | targetTable | string | 是 | 目标表名 | |
 | preStmt| String| 否 | 目标表前置处理 | 写入数据到目的表前，会先执行这里的指定语句。该语句表明会清理符合条件的记录。如果为空字符串或者是没传，表示是不做前置处理。 |
 | postStmt|string | 否 |目标表后置处理 |写入数据到目的表后，会执行这里的指定语句。字符串或者是没传，表示是不做后置处理。 |
-| writerMode |ENUM| 是 |插入方式|mysql和mongo需要配置， INSERT表示只插入，冲突时不写入， UPDATE 表示只更新 UPDATE_INSERT 表示在冲突时会更新，不冲突时插入， 具体参考 4.2API设计#4.2API设计-数据写入的模式 | 
+| writerMode |ENUM| 是 |插入方式|mysql和mongo需要配置， INSERT表示只插入，冲突时不写入， UPDATE 表示只更新 UPDATE_INSERT 表示在冲突时会更新，不冲突时插入 | 
 |updateKeys |jsonArray| 否|在更新情况下，需要指定更新列||
 
 配置示例：
