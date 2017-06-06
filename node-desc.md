@@ -244,7 +244,7 @@ udfs 描述：
 
 # 6.IMPORT 任务的参数信息
 
-## 6.1.导入到 HIVE
+## 6.1.MYSQL 导入到 HIVE
 >说明：从 mysql 导入到 hive 表中。
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
@@ -400,7 +400,7 @@ setting.errorLimit 字段配置说明：
 }
 ```
 
-## 6.2.导入到 HDFS
+## 6.2.MYSQL 导入到 HDFS
 
 >说明：从 mysql导出到HDFS。
 
@@ -451,10 +451,13 @@ setting.errorLimit 字段配置说明：
     "writerMode": "INSERT",
     }
 
+## 6.3.本地文件到 HIVE
+
+## 6.3.本地文件到 HDFS
 
 # 7.EXPORT 任务的参数信息
 
-## 7.1 HIVE导出到 MYSQL或MONGODB
+## 7.1 HIVE导出到 MYSQL 或 MONGODB
 
 >说明：从 HIVE导出到mysql或MONGODB 表中。
 
