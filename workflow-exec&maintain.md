@@ -8,7 +8,7 @@
     Parameters: projectName={projectName}&workflowName={workflowName}&schedule={schedule}&execType={execType}&nodeName={nodeName}&nodeDep={nodeDep}&notifyType={notifyType}&notifyMails={notifyMails}&timeout={timeout}
 
     Response:
-    Status: 200 OK
+    Status: 201 OK
     {
       "execIds": [1379, 1378, 1377]
     }
