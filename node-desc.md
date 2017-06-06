@@ -317,7 +317,7 @@ setting.errorLimit 字段配置说明：
 
 配置示例：
 
-
+```
 {
   "reader": {
     "column": [
@@ -398,7 +398,7 @@ setting.errorLimit 字段配置说明：
     }
   }
 }
-
+```
 
 ## 6.2.导入到 HDFS
 
