@@ -28,30 +28,30 @@ g_project = 'project_01'
 ## 2.1.登陆相关的测试
 
 ```
-  $ export PYTHONPATH=$PYTHONPATH:.; python login/login.py
+  $ export PYTHONPATH=$PYTHONPATH:.; python -m unittest login/test_login
 ```
 
 ## 2.2.用户操作相关的测试
 
 ```
-  $ export PYTHONPATH=$PYTHONPATH:.; python user/user.py
+  $ export PYTHONPATH=$PYTHONPATH:.; python user/test_user
 ```
 
 ## 2.3.项目操作相关的测试
 
 ```
-  $ export PYTHONPATH=$PYTHONPATH:.; python project/project.py
+  $ export PYTHONPATH=$PYTHONPATH:.; python project/test_project
 ```
 
 ## 2.4.即席查询相关的测试
 
 ```
-  $ export PYTHONPATH=$PYTHONPATH:.; python adhoc/adhoc.py
+  $ export PYTHONPATH=$PYTHONPATH:.; python adhoc/test_adhoc
 ```
 
 ## 2.5.流任务相关的测试
 
 ```
-  $ export PYTHONPATH=$PYTHONPATH:.; python streaming/streaming.py
-  $ export PYTHONPATH=$PYTHONPATH:.; python streaming/streaming_exec.py
+  $ export PYTHONPATH=$PYTHONPATH:.; python streaming/test_streaming
+  $ export PYTHONPATH=$PYTHONPATH:.; python streaming/test_streaming_exec
 ```
