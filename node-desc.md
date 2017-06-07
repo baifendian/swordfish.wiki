@@ -404,7 +404,14 @@ setting.errorLimit 字段配置说明：
 
 >说明：从 mysql导出到HDFS。
 
-除writer配置外，参考mysql 导入 hive协议。
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| type | string | 是 | 导入导出的类型 | 必须是 "MYSQLTOHDFS" |
+| reader| jsonObject | 是 | 读规则参数 |  |
+| writer | jsonObject| 是 | 写规则参数 |  |
+| setting | jsonObject| 是 | 其他导入规则 |  |
+
+reader 参考mysql 导出到 hdfs
 
 writer 中每个元素说明如下：
 
@@ -422,6 +429,8 @@ writer.column 中每个字段说明如下：
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | name | string | 是 | 字段名称 | |
 | type | enum | 是 | 字段类型 | HDFS字段类型与hive对应，目前仅支持与以下Hive数据类型： 数值型：TINYINT,SMALLINT,INT,BIGINT,FLOAT,DOUBLE 字符串类型：STRING,VARCHAR,CHAR 布尔类型：BOOLEAN 时间类型：DATE,TIMESTAMP，目前不支持：decimal、binary、arrays、maps、structs、union类型 |
+
+setting 参考mysql 导入到 hive
 
 支持的字段映射关系参考mysql 导入 hive。
 
@@ -511,7 +520,50 @@ writer.column 中每个字段说明如下：
 }
 ```
 
-## 6.3.本地文件到 HIVE
+## 6.3.HDFS文件到 HIVE
+
+>hdfs 上的文件 导入到 hive表中
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| type | string | 是 | 导入导出的类型 | 必须是 "MYSQLTOHDFS" |
+| reader| jsonObject | 是 | 读规则参数 |  |
+| writer | jsonObject| 是 | 写规则参数 |  |
+| setting | jsonObject| 是 | 其他导入规则 |  |
+
+reader中每个字段说明如下：
+注意：目前HdfsReader支持的文件格式有textfile（text）、orcfile（orc）、rcfile（rc）、sequence file（seq）和普通逻辑二维表（csv）类型格式的文件，且文件内容存放的必须是一张逻辑意义上的二维表。
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| path | string | 是 | 目标文件路径 | 如果要读取多个文件可以用*的方式，但是多个文件必须是同一套schema 信息，例如：/tmp/* |
+| fileType  | enum | 是 | 文件类型，支持读取"TEXT"、"ORC"、"RC"、"SEQ"、"CSV" ||
+| column | array | 是 | 需要读取的字段 | 支持使用[“*”]指定所有 ，也支持单独指定|
+| fieldDelimiter   | string | 否 | 文件字段的分隔符|如果不配置默认是“，”|
+| encoding    | string | 否 | 文件的编码|默认是“utf-8”|
+| nullFormat     | string | 否 | 空指针标识 |文本文件中无法使用标准字符串定义null(空指针)，nullFormat定义哪些字符串可以表示为null。默认值无|
+| compress     | enum | 否 | 文件为csv下的文件压缩方式 |，目前仅支持 gzip、bz2、zip、lzo、lzo_deflate、hadoop-snappy、framing-snappy压缩，值得注意的是，lzo存在两种压缩格式：lzo和lzo_deflate，用户在配置的时候需要留心，不要配错了；另外，由于snappy目前没有统一的stream format，datax目前只支持最主流的两种：hadoop-snappy（hadoop上的snappy stream format）和framing-snappy（google建议的snappy stream format）|
+| encoding    | map | 否 | 读取CSV类型文件参数配置|Map类型。读取CSV类型文件使用的CsvReader进行读取，会有很多配置，不配置则使用默认值|
+
+reader.column 的字段说明：
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| type  | enum | 是 | 字段的类型 |字段类型支持long,double,string,boolean,date|
+| value | string | 否 | 设置指定的值|，支持动态规则 test_$[yyyyMMdd]，关于自定义参数相关内容，详见：[[参数说明|parameter desc]]|
+| index   | int | 否 | 当前列来源于文件字段的下标|从0开始|
+
+writer 参考mysql 导入到 hive
+
+hdfs类型到hive类型的转换支持列表
+
+| hdfs类型 | 支持的hive类型 | 说明 |
+| ------------ | :-------------: | ------------- |
+| Long  | TINYINT,SMALLINT,INT,BIGINT | |
+| Double | FLOAT,DOUBLE | |
+| String  | STRING,VARCHAR,CHAR | |
+| Boolean  | BOOLEAN  | |
+| Date  | DATE,TIMESTAMP | |
+
 
 ## 6.3.本地文件到 HDFS
 
