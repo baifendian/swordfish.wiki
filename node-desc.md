@@ -249,7 +249,7 @@ udfs 描述：
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| type | string | 是 | 导入导出的类型 | 必须是 "MysqlToHive" |
+| type | string | 是 | 导入导出的类型 | 必须是 "MYSQLTOHIVE" |
 | reader| jsonObject | 是 | 读规则参数 |  |
 | writer | jsonObject| 是 | 写规则参数 |  |
 | setting | jsonObject| 是 | 其他导入规则 |  |
@@ -705,23 +705,16 @@ hdfs类型到hive类型的转换支持列表
     "postStmt": "appkey is null"
     }
 
-## 7.2 HDFS导出到 MYSQL或MONGODB
+## 7.2 HIVE导出到 MONGODB
 
 >说明：从 HDFS导出到mysql或MONGODB 表中。
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| originPath | string| 是 |源HDFS文件地址|  |
-|originFileType | string | 是| HDFS文件存储格式| 目前支持格式，text表示textfile文件格式，orc表示orcfile文件格式，rc表示rcfile文件格式，seq表示sequencefile文件格式，csv表示普通hdfs文件格式|
-|separator| string| 否|文件分割符| textfile格式文件，需要制定分割符|
-|encoding|string| 否| 文件编码|
-| mappingRelation| jsonArray| 是 | 字段映射关系，同导入 |  |
-| targetDatasource| string |是| 目标数据源名称| 数据源名称，可以确定目标是mysql还是mongoDB|
-| targetTable | string | 是 | 目标表名 | |
-| preStmt| String| 否 | 目标表前置处理 | 写入数据到目的表前，会先执行这里的指定语句。该语句表明会清理符合条件的记录。如果为空字符串或者是没传，表示是不做前置处理。 |
-| postStmt|string | 否 |目标表后置处理 |写入数据到目的表后，会执行这里的指定语句。字符串或者是没传，表示是不做后置处理。 |
-| writerMode |ENUM| 是 |插入方式|mysql和mongo需要配置， INSERT表示只插入，冲突时不写入， UPDATE 表示只更新 UPDATE_INSERT 表示在冲突时会更新，不冲突时插入 | 
-|updateKeys |jsonArray| 否|在更新情况下，需要指定更新列||
+| type | string | 是 | 导入导出的类型 | 必须是 "HIVETOMONGODB" |
+| reader| jsonObject | 是 | 读规则参数 |  |
+| writer | jsonObject| 是 | 写规则参数 |  |
+| setting | jsonObject| 是 | 其他导入规则 |  |
 
 配置示例：
 
@@ -761,49 +754,7 @@ hdfs类型到hive类型的转换支持列表
     "postStmt": "appkey is null"
     }
 
-# 8.UPLOAD 任务的参数信息
 
->说明：指的是将文件上传到 HIVE 表中。
-
-| 参数 | 类型 | 是否必选 | 描述 | 说明 |
-| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| file | string | 是 | 要上传的文件 | 这里是工作流一起上传的一个文件 |
-| separator | string | 是 | 文件中字段的分隔符号 | 比如 "," |
-| coding | string | 否 | 文件的字符编码 | 默认为 UTF-8 |
-| hasTitle | bool | 是 | 文件的行首是否为标题 | |
-| targetDB | string | 是 | 目标数据库 | |
-| targetTable | string | 是 | 目标表名 | |
-| mappingRelation | jsonArray | 是 | 字段匹配关系，如果是文件里的列，传入的值是列数组的下标 | |
-| writerMode | enum | 是 | 写入模式 | `INSERT`-表示插入，`OVERWRITE`-表示覆盖 |
-
-mappingRelation 中每个元素说明如下：
-
-| 参数 | 类型 | 是否必选 | 描述 | 说明 |
-| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| originField | string | 是 | 源字段名称 | 例如为 `col_0` |
-| originFieldType | string | 否 | 源字段类型，如 "VARIANT", "CONST", "NULL", "OTHERS" | 默认为 "OTHERS" |
-| targetField | string | 是 | 目标字段名称 | 例如为 `f1` |
-
-配置示例：
-
-    {
-      "file": "country.txt",
-      "separator": ";",
-      "coding": "UTF-8",
-      "hasTitle": true, // 表示第一行是标题信息
-      "targetDB": "test",
-      "targetTable": "country",
-      "mappingRelation": [ {
-          "originField": "${DATE}",
-          "originFieldType": "VARIANT",
-          "targetField": "name"
-        }, {
-          "originField": "col_2",
-          "targetField": "province"
-        }
-      ],
-      "writerMode": "insert" 
-      }
 
 # 9.VIRTUAL 任务的参数信息
 
