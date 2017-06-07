@@ -1,3 +1,10 @@
+# 项目依赖
+
+* hadoop
+* hive
+* spark
+* mysql
+
 # 编译
 
 ```
@@ -106,13 +113,10 @@ export HADOOP_CONF_DIR=/home/bfd_hz/hadoop/etc/hadoop/
 export SPARK_HOME=/home/bfd_hz/spark
 
 export JAVA_HOME=/opt/java
-export SCALA_HOME=/opt/scala
 
 export HIVE_HOME=/home/bfd_hz/hive
 
-export HBASE_HOME=/home/bfd_hz/hbase
-
-export PATH=$HIVE_HOME/bin:$HADOOP_HOME/bin:$SPARK_HOME/bin:$JAVA_HOME/bin:$SCALA_HOME/bin:$HBASE_HOME/bin:$PATH
+export PATH=$HIVE_HOME/bin:$HADOOP_HOME/bin:$SPARK_HOME/bin:$JAVA_HOME/bin:$PATH
 ```
 
 hadoop/hadoop.properties 配置说明：需要将相关的 hadoop 访问地址改为正确的地址。
