@@ -537,20 +537,38 @@ reader中每个字段说明如下：
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | path | string | 是 | 目标文件路径 | 如果要读取多个文件可以用*的方式，但是多个文件必须是同一套schema 信息，例如：/tmp/* |
-| fileType  | enum | 是 | 文件类型，支持读取"TEXT"、"ORC"、"RC"、"SEQ"、"CSV" ||
+| fileType  | enum | 是 | 文件类型，支持读取"text"、"orc"、"rc"、"seq"、"csv" ||
 | column | array | 是 | 需要读取的字段 | 支持使用[“*”]指定所有 ，也支持单独指定|
 | fieldDelimiter   | string | 否 | 文件字段的分隔符|如果不配置默认是“，”|
 | encoding    | string | 否 | 文件的编码|默认是“utf-8”|
 | nullFormat     | string | 否 | 空指针标识 |文本文件中无法使用标准字符串定义null(空指针)，nullFormat定义哪些字符串可以表示为null。默认值无|
 | compress     | enum | 否 | 文件为csv下的文件压缩方式 |，目前仅支持 gzip、bz2、zip、lzo、lzo_deflate、hadoop-snappy、framing-snappy压缩，值得注意的是，lzo存在两种压缩格式：lzo和lzo_deflate，用户在配置的时候需要留心，不要配错了；另外，由于snappy目前没有统一的stream format，datax目前只支持最主流的两种：hadoop-snappy（hadoop上的snappy stream format）和framing-snappy（google建议的snappy stream format）|
-| encoding    | map | 否 | 读取CSV类型文件参数配置|Map类型。读取CSV类型文件使用的CsvReader进行读取，会有很多配置，不配置则使用默认值|
+| csvReaderConfig     | map | 否 | 读取CSV类型文件参数配置|Map类型。读取CSV类型文件使用的CsvReader进行读取，会有很多配置，不配置则使用默认值|
 
 reader.column 的字段说明：
+
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | type  | enum | 是 | 字段的类型 |字段类型支持long,double,string,boolean,date|
 | value | string | 否 | 设置指定的值|，支持动态规则 test_$[yyyyMMdd]，关于自定义参数相关内容，详见：[[参数说明|parameter desc]]|
 | index   | int | 否 | 当前列来源于文件字段的下标|从0开始|
+
+reader.csvReaderConfig Map说明：
+
+```
+boolean caseSensitive = true;
+char textQualifier = 34;
+boolean trimWhitespace = true;
+boolean useTextQualifier = true;//是否使用csv转义字符
+char delimiter = 44;//分隔符
+char recordDelimiter = 0;
+char comment = 35;
+boolean useComments = false;
+int escapeMode = 1;
+boolean safetySwitch = true;//单列长度是否限制100000字符
+boolean skipEmptyRecords = true;//是否跳过空行
+boolean captureRawRecord = true;
+```
 
 writer 参考mysql 导入到 hive
 
@@ -562,7 +580,77 @@ hdfs类型到hive类型的转换支持列表
 | Double | FLOAT,DOUBLE | |
 | String  | STRING,VARCHAR,CHAR | |
 | Boolean  | BOOLEAN  | |
-| Date  | DATE,TIMESTAMP | |
+| Date  | DATE,TIMESTAMP |  |
+
+参数实例：
+
+```
+{
+  "reader": {
+    "path": "/temp/*",
+    "fileType": "text",
+	"fieldDelimiter":",",
+	"encoding":"utf-8"
+  },
+  "writer": {
+    "database": "test",
+    "table": "table",
+    "writeMode": "append",
+    "column": [
+      {
+        "name": "id",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "name",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "email",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "desc",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "phone",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "password",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "role",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "proxy_users",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "create_time",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "modify_time",
+        "type": "VARCHAR"
+      }
+    ]
+  },
+  "setting": {
+    "speed": {
+      "channel": 1,
+      "byte": 104857600
+    },
+    "errorLimit": {
+      "record": 3,
+      "percentage": 0.05
+    }
+  }
+}
+```
 
 
 ## 6.3.本地文件到 HDFS
