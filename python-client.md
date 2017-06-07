@@ -1,4 +1,4 @@
-# 配置
+# 1.配置
 
 ```
 # file settings.py
@@ -26,33 +26,33 @@ g_project = 'project_01'
 参数 `g_user`，`g_email`，`g_password` 是相关的用户信息，会通过这个账号来和系统进行交互。
 参数 `g_project` 是操作的项目，`g_url` 是配置具体的 api 地址。
 
-# 测试
+# 2.测试
 
-## 登陆相关的测试
+## 2.1.登陆相关的测试
 
 ```
   $ export PYTHONPATH=$PYTHONPATH:.; python login/login.py
 ```
 
-## 用户操作相关的测试
+## 2.2.用户操作相关的测试
 
 ```
   $ export PYTHONPATH=$PYTHONPATH:.; python user/user.py
 ```
 
-## 项目操作相关的测试
+## 2.3.项目操作相关的测试
 
 ```
   $ export PYTHONPATH=$PYTHONPATH:.; python project/project.py
 ```
 
-## 即席查询相关的测试
+## 2.4.即席查询相关的测试
 
 ```
   $ export PYTHONPATH=$PYTHONPATH:.; python adhoc/adhoc.py
 ```
 
-## 流任务相关的测试
+## 2.5.流任务相关的测试
 
 ```
   $ export PYTHONPATH=$PYTHONPATH:.; python streaming/streaming.py
