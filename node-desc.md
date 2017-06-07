@@ -260,7 +260,7 @@ reader 中每个元素说明如下：
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | datasource | string | 是 | 数据源名称 |  |
 | table | array | 是 | 需要导入的表列表，可以是多张表，但是必须相同的schema结构,支持动态规则 test_$[yyyyMMdd]，关于自定义参数相关内容，详见：[[参数说明|parameter desc]] |
-| splitPk | boolean | 否 | 是否尝试根据主键分片 | 目前只支持整形的主键分片，使用主键是为了保证数据分布均匀，避免出现偏移 |
+| splitPk | string | 否 | 根据指定字段进行数据分片 | 目前只支持整形的分片，建议使用主键 |
 | where | string | 否 | 筛选条件 | 不需要要写where，不支持limit等，只支持合法的where语句 |
 | querySql | string | 否 | 查询语句 | 如果需要做复杂查询，这里可以指定查询语句 |
 | column | array | 是 | 需要读取的字段 | 用户需要按照Mysql SQL语法格式: ["id", "`table`", "1", "'bazhen.csy'", "null", "to_char(a + 1)", "2.3" , "true"] id为普通列名，`table`为包含保留在的列名，1为整形数字常量，'bazhen.csy'为字符串常量，null为空指针，to_char(a + 1)为表达式，2.3为浮点数，true为布尔值。 |
