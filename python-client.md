@@ -22,9 +22,9 @@ g_admin_password = '123456'
 g_project = 'project_01'
 ```
 
-其中 `g_admin_user` 和 `g_admin_password` 是管理员账号，需要和部署手册中的管理员账号保持一致。
-参数 `g_user`，`g_email`，`g_password` 是相关的用户信息，会通过这个账号来和系统进行交互。
-参数 `g_project` 是操作的项目，`g_url` 是配置具体的 api 地址。
+* 其中 `g_admin_user` 和 `g_admin_password` 是管理员账号，需要和部署手册中的管理员账号保持一致。
+* 参数 `g_user`，`g_email`，`g_password` 是相关的用户信息，会通过这个账号来和系统进行交互。
+* 参数 `g_project` 是操作的项目，`g_url` 是配置具体的 api 地址。
 
 # 2.测试
 
