@@ -404,52 +404,112 @@ setting.errorLimit 字段配置说明：
 
 >说明：从 mysql导出到HDFS。
 
+除writer配置外，参考mysql 导入 hive协议。
+
+writer 中每个元素说明如下：
+
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| originName | string| 是 |源数据源名称|  |
-| originTablename| string| 是 | 源表名称|支持动态规则 test_$[yyyyMMdd]，关于自定义参数相关内容，详见：[[参数说明|parameter desc]] |
-| mappingRelation| jsonArray| 是 | 字段映射关系 |  |
-| filter | string| 否 | 过滤条件,不传，则表示不过滤 |添加where语句来过滤你想要的信息，不包含where单词，例如id > 10 and name = 'bfs' |
-| targetPath | string | 是 | 目标HDFS路径 | |
-|fileType| string| 是 | 目录HDFS文件格式|暂支持"text"或"orc"，text表示textfile文件格式，orc表示orcfile文件格式|
-| separator| string | 否 | 目标文件分割符 | |
-| writerMode | enum | 是 | 写入模式 | `INSERT`-表示插入，`OVERWRITE`-表示覆盖 |
+| path | string | 是 | HDFS路径名 | |
+| fileName | string | 是 | 需要导入的文件名,支持动态规则 test_$[yyyyMMdd]，关于自定义参数相关内容，详见：[[参数说明|parameter desc]] | |
+| writeMode | enum | 否 | 写入模式 | 支持 APPEND 追加，和OVERWRITE 覆盖，如果选择OVERWRITE 如果目录下有fileName前缀的文件，直接报错 |
+| fileType | enum | 是 | 文件格式 | 目前只支持用户配置为"TEXT"或"ORC"，TEXT表示textfile文件格式，ORC表示orcfile文件格式 |
+| column | jsonArray | 是 | 需要写入的字段 | 与reader的中的字段按照数组顺序一一对应 |
+
+writer.column 中每个字段说明如下：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| name | string | 是 | 字段名称 | |
+| type | enum | 是 | 字段类型 | HDFS字段类型与hive对应，目前仅支持与以下Hive数据类型： 数值型：TINYINT,SMALLINT,INT,BIGINT,FLOAT,DOUBLE 字符串类型：STRING,VARCHAR,CHAR 布尔类型：BOOLEAN 时间类型：DATE,TIMESTAMP，目前不支持：decimal、binary、arrays、maps、structs、union类型 |
+
+支持的字段映射关系参考mysql 导入 hive。
 
 配置示例：
 
-    {
-    "originName": "MYSQL",
-    "originTablename": "test_$[yyyyMMdd]",
-    "mappingRelation": [
-        {
-         "originField": "name",
-         "originType": "VARCHAR",
-         "targetField": "name1",
-         "targetType": "STRING"
-        },
-        {
-         "originField": "'12'",
-         "originType": "CONST",
-         "targetField": "hr",
-         "targetType": "INT"},
-        {
-         "originField": "${DATE}",
-         "originType": "VARIANT",
-         "targetField": "dt",
-         "targetType": "STRING",
-        },
-        {
-         "originField": "count()",
-         "originType": "EXPRESSION",
-         "targetField": "count",
-         "targetType": "STRING",
-        }
+ ```
+{
+  "reader": {
+    "column": [
+      "`id`",
+      "`name`",
+      "`email`",
+      "`desc`",
+      "`phone`",
+      "`password`",
+      "`role`",
+      "`proxy_users`",
+      "`create_time`",
+      "`modify_time`"
     ],
-    "targetPath":"/user/bdi/app/user_new",
-    "fileType":"text",
-    "separator":"\t",
-    "writerMode": "INSERT",
+    "datasource": "test11",
+    "table": [
+      "table1",
+      "table2"
+    ],
+    "splitPk": false,
+    "where": "id > 0"
+  },
+  "writer": {
+    "path": "/test/temp/here",
+    "fileName": "filetest",
+    "writeMode": "append",
+    "fileType": "ORC",
+    "column": [
+      {
+        "name": "id",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "name",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "email",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "desc",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "phone",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "password",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "role",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "proxy_users",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "create_time",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "modify_time",
+        "type": "VARCHAR"
+      }
+    ]
+  },
+  "setting": {
+    "speed": {
+      "channel": 1,
+      "byte": 104857600
+    },
+    "errorLimit": {
+      "record": 3,
+      "percentage": 0.05
     }
+  }
+}
+```
 
 ## 6.3.本地文件到 HIVE
 
