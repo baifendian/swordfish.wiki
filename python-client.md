@@ -3,16 +3,13 @@
 ```
 # file settings.py
 
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
-
 # api url
 g_url = "http://%s:%s" % ('172.18.1.22', '12345')
 
 # user name & password for login
-g_user = 'unit_test'  # 'udp'
+g_user = 'unit_test'
 g_email = 'unit_test@baifendian.com'
-g_password = '123123'  # '123123'
+g_password = '123123'
 
 # admin user & password
 g_admin_user = 'admin'
