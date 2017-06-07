@@ -532,6 +532,7 @@ setting 参考mysql 导入到 hive
 | setting | jsonObject| 是 | 其他导入规则 |  |
 
 reader中每个字段说明如下：
+
 注意：目前HdfsReader支持的文件格式有textfile（text）、orcfile（orc）、rcfile（rc）、sequence file（seq）和普通逻辑二维表（csv）类型格式的文件，且文件内容存放的必须是一张逻辑意义上的二维表。
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
@@ -653,26 +654,18 @@ hdfs类型到hive类型的转换支持列表
 ```
 
 
-## 6.3.本地文件到 HDFS
-
 # 7.EXPORT 任务的参数信息
 
-## 7.1 HIVE导出到 MYSQL 或 MONGODB
+## 7.1 HIVE导出到 MYSQL
 
->说明：从 HIVE导出到mysql或MONGODB 表中。
+>说明：从 HIVE导出到mysql表中。
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| originDbName | string| 是 |源Hive数据库名称|  |
-| originTablename| string| 是 | 源Hive表名称| |
-| mappingRelation| jsonArray| 是 | 字段映射关系，同导入 |  |
-| filter | string| 否 | 过滤条件,不传，则表示不过滤 |添加where语句来过滤你想要的信息，不包含where单词，例如id > 10 and name = 'bfs' |
-| targetDatasource| string |是| 目标数据源名称| 数据源名称，可以确定目标是mysql还是mongoDB|
-| targetTable | string | 是 | 目标表名 | |
-| preStmt| String| 否 | 目标表前置处理 | 写入数据到目的表前，会先执行这里的指定语句。该语句表明会清理符合条件的记录。如果为空字符串或者是没传，表示是不做前置处理。 |
-| postStmt|string | 否 |目标表后置处理 |写入数据到目的表后，会执行这里的指定语句。字符串或者是没传，表示是不做后置处理。 |
-| writerMode |ENUM| 是 |插入方式|mysql和mongo需要配置， INSERT表示只插入，冲突时不写入， UPDATE 表示只更新 UPDATE_INSERT 表示在冲突时会更新，不冲突时插入 |
-|updateKeys |jsonArray| 否|在更新情况下，需要指定更新列||
+| type | string | 是 | 导入导出的类型 | 必须是 "HIVETOMYSQL" |
+| reader| jsonObject | 是 | 读规则参数 |  |
+| writer | jsonObject| 是 | 写规则参数 |  |
+| setting | jsonObject| 是 | 其他导入规则 |  |
 
 配置示例：
 
