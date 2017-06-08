@@ -8,9 +8,7 @@
 * SPARK: spark 批任务
 * SPARK_STREAMING: spark 流任务
 * SHELL
-* IMPORT: 指的是将 关系型/Nosql 数据库导入到 Hive/HDFS 的过程
-* EXPORT: 与 `import` 相反
-* UPLOAD: 本地文件上传到 Hive/HDFS 中
+* IMPEXP: 导入导出任务，将外部数据导入数仓或将数仓数据导出到外部。
 * VIRTUAL: 无实际意义，用于做节点间的依赖同步
 
 # 1.MR 任务的参数信息
@@ -242,7 +240,7 @@ udfs 描述：
       ]
     }
 
-# 6.IMPORT 任务的参数信息
+# 6.IMPEXP 任务的参数信息
 
 ## 6.1.MYSQL 导入到 HIVE
 >说明：从 mysql 导入到 hive 表中。
@@ -520,143 +518,7 @@ setting 参考mysql 导入到 hive
 }
 ```
 
-## 6.3.HDFS文件到 HIVE
-
->hdfs 上的文件 导入到 hive表中
-
-| 参数 | 类型 | 是否必选 | 描述 | 说明 |
-| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| type | string | 是 | 导入导出的类型 | 必须是 "MYSQLTOHDFS" |
-| reader| jsonObject | 是 | 读规则参数 |  |
-| writer | jsonObject| 是 | 写规则参数 |  |
-| setting | jsonObject| 是 | 其他导入规则 |  |
-
-reader中每个字段说明如下：
-
-注意：目前HdfsReader支持的文件格式有textfile（text）、orcfile（orc）、rcfile（rc）、sequence file（seq）和普通逻辑二维表（csv）类型格式的文件，且文件内容存放的必须是一张逻辑意义上的二维表。
-
-| 参数 | 类型 | 是否必选 | 描述 | 说明 |
-| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| path | string | 是 | 目标文件路径 | 如果要读取多个文件可以用*的方式，但是多个文件必须是同一套schema 信息，例如：/tmp/* |
-| fileType  | enum | 是 | 文件类型，支持读取"text"、"orc"、"rc"、"seq"、"csv" ||
-| column | array | 是 | 需要读取的字段 | 支持使用[“*”]指定所有 ，也支持单独指定|
-| fieldDelimiter   | string | 否 | 文件字段的分隔符|如果不配置默认是“，”|
-| encoding    | string | 否 | 文件的编码|默认是“utf-8”|
-| nullFormat     | string | 否 | 空指针标识 |文本文件中无法使用标准字符串定义null(空指针)，nullFormat定义哪些字符串可以表示为null。默认值无|
-| compress     | enum | 否 | 文件为csv下的文件压缩方式 |，目前仅支持 gzip、bz2、zip、lzo、lzo_deflate、hadoop-snappy、framing-snappy压缩，值得注意的是，lzo存在两种压缩格式：lzo和lzo_deflate，用户在配置的时候需要留心，不要配错了；另外，由于snappy目前没有统一的stream format，datax目前只支持最主流的两种：hadoop-snappy（hadoop上的snappy stream format）和framing-snappy（google建议的snappy stream format）|
-| csvReaderConfig     | map | 否 | 读取CSV类型文件参数配置|Map类型。读取CSV类型文件使用的CsvReader进行读取，会有很多配置，不配置则使用默认值|
-
-reader.column 的字段说明：
-
-| 参数 | 类型 | 是否必选 | 描述 | 说明 |
-| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| type  | enum | 是 | 字段的类型 |字段类型支持long,double,string,boolean,date|
-| value | string | 否 | 设置指定的值|，支持动态规则 test_$[yyyyMMdd]，关于自定义参数相关内容，详见：[[参数说明|parameter desc]]|
-| index   | int | 否 | 当前列来源于文件字段的下标|从0开始|
-
-reader.csvReaderConfig Map说明：
-
-```
-boolean caseSensitive = true;
-char textQualifier = 34;
-boolean trimWhitespace = true;
-boolean useTextQualifier = true;//是否使用csv转义字符
-char delimiter = 44;//分隔符
-char recordDelimiter = 0;
-char comment = 35;
-boolean useComments = false;
-int escapeMode = 1;
-boolean safetySwitch = true;//单列长度是否限制100000字符
-boolean skipEmptyRecords = true;//是否跳过空行
-boolean captureRawRecord = true;
-```
-
-writer 参考mysql 导入到 hive
-
-hdfs类型到hive类型的转换支持列表
-
-| hdfs类型 | 支持的hive类型 | 说明 |
-| ------------ | :-------------: | ------------- |
-| Long  | TINYINT,SMALLINT,INT,BIGINT | |
-| Double | FLOAT,DOUBLE | |
-| String  | STRING,VARCHAR,CHAR | |
-| Boolean  | BOOLEAN  | |
-| Date  | DATE,TIMESTAMP |  |
-
-参数实例：
-
-```
-{
-  "reader": {
-    "path": "/temp/*",
-    "fileType": "text",
-	"fieldDelimiter":",",
-	"encoding":"utf-8"
-  },
-  "writer": {
-    "database": "test",
-    "table": "table",
-    "writeMode": "append",
-    "column": [
-      {
-        "name": "id",
-        "type": "VARCHAR"
-      },
-      {
-        "name": "name",
-        "type": "VARCHAR"
-      },
-      {
-        "name": "email",
-        "type": "VARCHAR"
-      },
-      {
-        "name": "desc",
-        "type": "VARCHAR"
-      },
-      {
-        "name": "phone",
-        "type": "VARCHAR"
-      },
-      {
-        "name": "password",
-        "type": "VARCHAR"
-      },
-      {
-        "name": "role",
-        "type": "VARCHAR"
-      },
-      {
-        "name": "proxy_users",
-        "type": "VARCHAR"
-      },
-      {
-        "name": "create_time",
-        "type": "VARCHAR"
-      },
-      {
-        "name": "modify_time",
-        "type": "VARCHAR"
-      }
-    ]
-  },
-  "setting": {
-    "speed": {
-      "channel": 1,
-      "byte": 104857600
-    },
-    "errorLimit": {
-      "record": 3,
-      "percentage": 0.05
-    }
-  }
-}
-```
-
-
-# 7.EXPORT 任务的参数信息
-
-## 7.1 HIVE导出到 MYSQL
+## 6.3 HIVE导出到 MYSQL
 
 >说明：从 HIVE导出到mysql表中。
 
@@ -705,7 +567,7 @@ hdfs类型到hive类型的转换支持列表
     "postStmt": "appkey is null"
     }
 
-## 7.2 HIVE导出到 MONGODB
+## 6.4 HIVE导出到 MONGODB
 
 >说明：从 HDFS导出到mysql或MONGODB 表中。
 
@@ -756,7 +618,7 @@ hdfs类型到hive类型的转换支持列表
 
 
 
-# 9.VIRTUAL 任务的参数信息
+# 7.VIRTUAL 任务的参数信息
 
 >说明：该任务类型实际上是作为依赖使用，比如在一个 DAG 中，任务 `D、E` 需要依赖 `A、B、C` 完成，这个时候可以配置一个虚拟结点 `V` 依赖 `A、B、C`，而 `D、E` 只需要依赖 `V` 即可。
 
