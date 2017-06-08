@@ -40,5 +40,5 @@ python -m unittest testmodule1, testmodule2
 比如：
 
 ```
-python -m unittest login.test_login, user.test_user
+python -m unittest login.test_login user.test_user
 ```
