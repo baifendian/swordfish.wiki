@@ -26,7 +26,19 @@ g_project = 'project_01'
 # 2.测试
 
 ```
-  $ export PYTHONPATH=$PYTHONPATH:.; python test_modules.py
+$ python test_modules.py
 ```
 
 该命令会运行所有模块的单元测试。
+
+如果想运行单个模块，可以这样：
+
+```
+python -m unittest testmodule1, testmodule2
+```
+
+比如：
+
+```
+python -m unittest login.test_login, user.test_user
+```
