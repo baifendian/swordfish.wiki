@@ -25,33 +25,8 @@ g_project = 'project_01'
 
 # 2.测试
 
-## 2.1.登陆相关的测试
-
 ```
-  $ export PYTHONPATH=$PYTHONPATH:.; python login/test_login.py
+  $ export PYTHONPATH=$PYTHONPATH:.; python test_modules.py
 ```
 
-## 2.2.用户操作相关的测试
-
-```
-  $ export PYTHONPATH=$PYTHONPATH:.; python user/test_user.py
-```
-
-## 2.3.项目操作相关的测试
-
-```
-  $ export PYTHONPATH=$PYTHONPATH:.; python project/test_project.py
-```
-
-## 2.4.即席查询相关的测试
-
-```
-  $ export PYTHONPATH=$PYTHONPATH:.; python adhoc/test_adhoc.py
-```
-
-## 2.5.流任务相关的测试
-
-```
-  $ export PYTHONPATH=$PYTHONPATH:.; python streaming/test_streaming.py
-  $ export PYTHONPATH=$PYTHONPATH:.; python streaming/test_streaming_exec.py
-```
+该命令会运行所有模块的单元测试。
