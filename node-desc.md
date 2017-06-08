@@ -247,7 +247,7 @@ udfs 描述：
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| type | string | 是 | 导入导出的类型 | 必须是 "MYSQLTOHIVE" |
+| type | string | 是 | 导入导出的类型 | 必须是 "MYSQL_TO_HIVE" |
 | reader| jsonObject | 是 | 读规则参数 |  |
 | writer | jsonObject| 是 | 写规则参数 |  |
 | setting | jsonObject| 是 | 其他导入规则 |  |
@@ -404,7 +404,7 @@ setting.errorLimit 字段配置说明：
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| type | string | 是 | 导入导出的类型 | 必须是 "MYSQLTOHDFS" |
+| type | string | 是 | 导入导出的类型 | 必须是 "MYSQL_TO_HDFS" |
 | reader| jsonObject | 是 | 读规则参数 |  |
 | writer | jsonObject| 是 | 写规则参数 |  |
 | setting | jsonObject| 是 | 其他导入规则 |  |
@@ -524,7 +524,7 @@ setting 参考mysql 导入到 hive
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| type | string | 是 | 导入导出的类型 | 必须是 "HIVETOMYSQL" |
+| type | string | 是 | 导入导出的类型 | 必须是 "HIVE_TO_MYSQL" |
 | reader| jsonObject | 是 | 读规则参数 |  |
 | writer | jsonObject| 是 | 写规则参数 |  |
 | setting | jsonObject| 是 | 其他导入规则 |  |
@@ -573,7 +573,7 @@ setting 参考mysql 导入到 hive
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| type | string | 是 | 导入导出的类型 | 必须是 "HIVETOMONGODB" |
+| type | string | 是 | 导入导出的类型 | 必须是 "HIVE_TO_MONGODB" |
 | reader| jsonObject | 是 | 读规则参数 |  |
 | writer | jsonObject| 是 | 写规则参数 |  |
 | setting | jsonObject| 是 | 其他导入规则 |  |
