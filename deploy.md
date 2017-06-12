@@ -355,6 +355,10 @@ output {
 bin/logstash -f swordfish-pipeline.conf &
 ```
 
+# 部署测试
+
+参考使用 [python client](https://github.com/baifendian/swordfish/wiki/python-client)
+
 # FAQ
 
 * 服务启动失败
