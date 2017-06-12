@@ -1,9 +1,9 @@
 # 项目依赖
 
-* hadoop
-* hive
-* spark
-* mysql
+* hadoop(2.7.3)
+* hive(2.1.1)
+* spark(1.6.3)
+* mysql(5.5+)
 
 # 编译
 
