@@ -24,7 +24,6 @@
 返回说明：
 
 * 成功，返回 `Status: 201 Created`
-* 失败，返回 `Status: 4xx`, 并包含错误信息
 
 # 2.修改项目
 
@@ -33,7 +32,7 @@
     PATCH  /projects/:name
  
     Response:
-    Status: 205 Reset Content
+    Status: 200 OK
 
 请求说明：所有参数都是可选的。
 
@@ -46,7 +45,7 @@
     DELETE /projects/:name
   
     Response:
-    Status: 204 No Content
+    Status: 200 OK
 
 # 4.查询项目列表
 
@@ -74,7 +73,7 @@
     Parameters: perm=0x02
   
     Response:
-    Status: 200 OK
+    Status: 201 Created
     {
       "projectName": "the name of project",
       "userName": "the name of user",
@@ -111,7 +110,7 @@
     DELETE  /projects/:name/users/:user-name
   
     Response:
-    Status: 204 No Content
+    Status: 200 OK
 
 # 8.查看项目下的所有用户
 
