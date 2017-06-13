@@ -83,7 +83,7 @@
     DELETE	/projects/:project-name/datasources/:datasource-name
 
     Response:
-    Status: 204 No Content
+    Status: 200 OK
 
 # 6.查看数据源
 
