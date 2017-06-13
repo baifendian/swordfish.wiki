@@ -87,7 +87,7 @@
     DELETE	 /projects/:project-name/resources/:resource-name
  
     Response:
-    Status: 204 No Content
+    Status: 200 OK
 
 # 6.查看所有资源
 
