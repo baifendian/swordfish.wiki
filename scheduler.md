@@ -85,7 +85,7 @@ schedule 参数说明：
     POST    /projects/:project-name/workflows/:workflow-name/schedules/offline?
 
     Response:
-    Status: 200 OK
+    Status: 201 Created
 
 
 # 5.查询调度配置
