@@ -131,7 +131,7 @@
     Parameters: projectName={projectName}&name={name}&proxyUser={proxyUser}&queue={queue}
 
     Response:
-    Status: 200 OK
+    Status: 201 Created
     {
       "execId": 111
     }
@@ -143,7 +143,7 @@
     POST  /executors/streaming/:execId/kill
 
     Response:
-    Status: 200 OK
+    Status: 201 Created
 
 # 8.查看流任务运行详情
 
