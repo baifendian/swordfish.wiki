@@ -8,7 +8,7 @@
     Parameters: projectName={projectName}&workflowName={workflowName}&schedule={schedule}&execType={execType}&nodeName={nodeName}&nodeDep={nodeDep}&notifyType={notifyType}&notifyMails={notifyMails}&timeout={timeout}
 
     Response:
-    Status: 201 OK
+    Status: 201 Created
     {
       "execIds": [1379, 1378, 1377]
     }
@@ -42,7 +42,7 @@
     Parameters: projectName={projectName}&workflowName={workflowName}&proxyUser={proxyUser}&queue={queue}&data={data}&file={zipfile}&notifyType={notifyType}&notifyMails={notifyMails}&timeout={timeout}&extras={extras}
 
     Response:
-    Status: 200 OK
+    Status: 201 Created
     {
       "execId": 1379
     }
@@ -222,7 +222,7 @@ data/nodes 说明：
     POST    /executors/:execId/kill
    
     Response:
-    Status: 200 OK
+    Status: 201 Created
 
 # 7.执行即席查询
 
@@ -232,7 +232,7 @@ data/nodes 说明：
     Parameters: stms={stms}&limit={limit}&proxyUser={proxyUser}&queue={queue}&notifyType={notifyType}&notifyMails={notifyMails}&udfs={udfs}&timeout={timeout}
 
     Response:
-    Status: 200 OK
+    Status: 201 Created
     {
       "execId": 1379
     }
@@ -332,7 +332,7 @@ results 说明：
     POST    /adHoc/:execId/kill
    
     Response:
-    Status: 200 OK
+    Status: 201 Created
 
 # 任务状态说明
 
