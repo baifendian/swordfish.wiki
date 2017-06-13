@@ -48,7 +48,7 @@
     DELETE /users/:name
 
     Response:
-    Status: 204 No Content
+    Status: 200 OK
 
 # 4.查询用户
 
