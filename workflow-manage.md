@@ -147,7 +147,7 @@ nodes 中每个结点参数描述如下：
     DELETE  /projects/:project-name/workflows/:workflow-name
   
     Response:
-    Status: 204 No Content
+    Status: 200 OK
 
 # 7.查询工作流
 
