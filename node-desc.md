@@ -626,6 +626,44 @@ writer 中的字段说明：
 | writer | jsonObject| 是 | 写规则参数 |  |
 | setting | jsonObject| 是 | 其他导入规则 |  |
 
+reader 配置参考hive 到 mysql
+
+writer 配置字段说明：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| datasource | string | 是 | 数据源名称 |  |
+| table | string | 是 | 写入表,支持动态规则 test_$[yyyyMMdd]，关于自定义参数相关内容，详见：[[参数说明|parameter desc]] | |
+| upsertInfo | object | 否 | 指定了传输数据时更新的信息 | |
+| column | array | 是 | MongoDB的文档列名 |  |
+
+upsertInfo 配置字段说明：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| isUpsert | boolean | 是 | 当设置为true时，表示针对相同的upsertKey做更新操作。 |  |
+| upsertKey | string | 是 | upsertKey指定了没行记录的业务主键。用来做更新时使用 | |
+
+column 配置字段说明：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| name | boolean | 是 | 列名 |  |
+| type | string | 是 | 类型 | |
+| splitter | string | 否 | 特殊分隔符 | 当且仅当要处理的字符串要用分隔符分隔为字符数组时，才使用这个参数，通过这个参数指定的分隔符，将字符串分隔存储到MongoDB的数组中。|
+
+支持的字段转换
+
+| mongodb类型 | 支持的hive类型 | 说明 |
+| ------------ | :-------------: | ------------- |
+| int, Long | TINYINT,SMALLINT,INT,BIGINT | |
+| double | FLOAT,DOUBLE | |
+| string, array | STRING,VARCHAR,CHAR | |
+| date | DATE,TIMESTAMP | |
+| boolean | BOOLEAN | |
+| bytes | 不支持 | |
+
+
 配置示例：
 
     {
