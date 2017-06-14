@@ -529,43 +529,91 @@ setting 参考mysql 导入到 hive
 | writer | jsonObject| 是 | 写规则参数 |  |
 | setting | jsonObject| 是 | 其他导入规则 |  |
 
-配置示例：
+reader 中的字段说明：
 
-    {
-    "originDbName": "bdi",
-    "originTablename": "bdi",
-    "mappingRelation": [
-        {
-         "originField": "name",
-         "originType": "VARCHAR",
-         "targetField": "name1",
-         "targetType": "STRING"
-        },
-        {
-         "originField": "'12'",
-         "originType": "CONST",
-         "targetField": "hr",
-         "targetType": "INT"},
-        {
-         "originField": "${DATE}",
-         "originType": "VARIANT",
-         "targetField": "dt",
-         "targetType": "STRING",
-        },
-        {
-         "originField": "count()",
-         "originType": "EXPRESSION",
-         "targetField": "count",
-         "targetType": "STRING",
-        }
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| database | string | 是 | 数据库名称 |  |
+| table | string | 是 | 读取得表,支持动态规则 test_$[yyyyMMdd]，关于自定义参数相关内容，详见：[[参数说明|parameter desc]] |
+| where | string | 否 | 筛选条件 | 不需要要写where，不支持limit等，只支持合法的where语句 |
+| querySql | string | 否 | 查询语句 | 如果需要做复杂查询，这里可以指定查询语句 |
+| column | array | 是 | 需要读取的字段 | 用户需要按照hive SQL语法格式: ["id", "`table`", "1", "'bazhen.csy'", "null", "to_char(a + 1)", "2.3" , "true"] id为普通列名，`table`为包含保留在的列名，1为整形数字常量，'bazhen.csy'为字符串常量，null为空指针，to_char(a + 1)为表达式，2.3为浮点数，true为布尔值。 |
+
+writer 中的字段说明：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| datasource | string | 是 | 数据源名称 |  |
+| table | string | 是 | 写入表,支持动态规则 test_$[yyyyMMdd]，关于自定义参数相关内容，详见：[[参数说明|parameter desc]] | |
+| session | array | 否 | DataX在获取Mysql连接时，执行session指定的SQL语句，修改当前connection session属性 | |
+| preSql | string | 否 | 写入前置操作 | 写入数据到目的表前，会先执行这里的标准语句。如果 Sql 中有你需要操作到的表名称，请使用 @table 表示，这样在实际执行 Sql 语句时，会对变量按照实际表名称进行替换。 |
+| postSql | string | 否 | 写入后置操作 | 参考前置操作。 |
+| writeMode | string | 否 | 写入模式 | 支持 INSERT（insert into）/REPLACE (replace into)/UPDATE（ON DUPLICATE KEY UPDATE）|
+| batchSize | long | 否 | 批量提交记录的大小 | 一次性批量提交的记录数大小，该值可以极大减少DataX与Mysql的网络交互次数，并提升整体吞吐量。但是该值设置过大可能会造成DataX运行进程OOM情况。|
+| column | array | 是 | 需要读取的字段 | 用户需要按照hive SQL语法格式: ["id", "`table`", "1", "'bazhen.csy'", "null", "to_char(a + 1)", "2.3" , "true"] id为普通列名，`table`为包含保留在的列名，1为整形数字常量，'bazhen.csy'为字符串常量，null为空指针，to_char(a + 1)为表达式，2.3为浮点数，true为布尔值。 |
+
+支持的字段映射关系
+
+| mysql类型 | 支持的hive类型 | 说明 |
+| ------------ | :-------------: | ------------- |
+| int, tinyint, smallint, mediumint, int, bigint | TINYINT,SMALLINT,INT,BIGINT | |
+| float, double, decimal | FLOAT,DOUBLE | |
+| varchar, char, tinytext, text, mediumtext, longtext, year | STRING,VARCHAR,CHAR | |
+| date, datetime, timestamp, time | DATE,TIMESTAMP | |
+| bit, bool | BOOLEAN | |
+| tinyblob, mediumblob, blob, longblob, varbinary | 不支持 | |
+
+配置示例：
+```
+{
+  "name": "HIVE_TO_MYSQL",
+  "reader": {
+    "column": [
+      "`id`",
+      "`name`",
+      "`email`",
+      "`desc`",
+      "`phone`",
+      "`password`",
+      "`role`",
+      "`proxy_users`",
+      "`create_time`",
+      "`modify_time`"
     ],
-    "targetDatasource":"bdi_out",
-    "targetTable":"user_new",    
-    "filter": "dt = '2016-08-27'",
-    "writerMode": "INSERT",
-    "preStmt": "user_date='2017-05-26'",
-    "postStmt": "appkey is null"
+    "datasource": "test11",
+    "table": "table1",
+    "where": "id > 0"
+  },
+  "writer": {
+    "datasource": "database1",
+    "table": "table",
+    "writeMode": "INSERT",
+    "column": [
+      "`id`",
+      "`name`",
+      "`email`",
+      "`desc`",
+      "`phone`",
+      "`password`",
+      "`role`",
+      "`proxy_users`",
+      "`create_time`",
+      "`modify_time`"
+    ]
+  },
+  "setting": {
+    "speed": {
+      "channel": 1,
+      "byte": 104857600
+    },
+    "errorLimit": {
+      "record": 3,
+      "percentage": 0.05
     }
+  }
+}
+```
+
 
 ## 6.4 HIVE导出到 MONGODB
 
