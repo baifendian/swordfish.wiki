@@ -35,7 +35,7 @@
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | schedule | jsonObject | 是 | 调度周期信息 | |
-| notifyType | enum | 否 | 报警类型 | `SUCCESS`-成功发，`FAILURE`-失败发，`ALL`-成功或失败都发，`NONE`-都不发, 注意大小写不敏感, 默认是 `None` |
+| notifyType | enum | 否 | 报警类型 | `SUCCESS`-成功发，`FAILURE`-失败发，`ALL`-成功或失败都发，`NONE`-都不发默认是 `NONE` |
 | notifyMails | jsonArray | 否 | 报警邮箱列表 | 报警的邮件列表，如果 notifyType 不是 `NONE`，这个值是应该配置的 |
 | maxTryTimes | int | 否 | 失败重试次数 | 如果为 1 表示就运行一次, 默认为 1, 不重试 |
 | failurePolicy | enum | 否 | 失败之后的策略 | `END` 停止所有的 node 运行，`CONTINUE`-尽量执行，默认为 `END` |
