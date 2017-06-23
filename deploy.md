@@ -4,6 +4,7 @@
 * hive(2.1.1)
 * spark(1.6.3)
 * mysql(5.5+)
+* [datax](https://github.com/baifendian/DataX)
 
 # 编译
 
@@ -84,19 +85,22 @@ base_config.properties 中的重要配置：
 prohibit.user.list=
 
 # 本地文件缓存目录
-local.data.base.path=/tmp/swordfish/filecache
+local.data.basepath=/tmp/swordfish/filecache
 
 # 下载时使用的本地缓存目录
-local.download.base.path=/tmp/swordfish/downloadcache
+local.download.basepath=/tmp/swordfish/downloadcache
 
 # 执行目录
-local.exec.base.path=/tmp/swordfish/exec
+local.exec.basepath=/tmp/swordfish/exec
 
 # hdfs 存储数据的目录
-hdfs.data.base.path=/tmp/swordfish/filecache
+hdfs.data.basepath=/tmp/swordfish/filecache
 
 # 本地的 jar 包目录，udf 文件放在这里面
-job.hive.udfjar.hdfs.basepath=/tmp/swordfish/hiveJars
+hdfs.udfjar.basepath=/tmp/swordfish/hiveJars
+
+# 导入导出使用的 hdfs 临时目录
+hdfs.impexp.basepath=/tmp/swordfish/impexp
 
 # 执行任务的环境变量文件，由于各工作流的执行用户是不一样的，这里配置全局的环境变量信息，如 
 # HADOOP_HOME，PATH 等。
@@ -192,7 +196,7 @@ streaming.timeout.threshold=
 quartz.properties 重要配置说明：
 
 ```
-# quartz jdbc连接url
+# quartz jdbc 连接 url
 org.quartz.dataSource.myDS.URL=
 
 # quartz jdbc 用户
@@ -222,6 +226,9 @@ executor.noderunner.threads=
 
 # 流任务运行运行线程大小
 executor.streaming.threads=
+
+# datax 的 home 目录
+executor.datax.home=
 ```
 
 由于 exec-server 通过 sudo 方式来实现作业由指定用户执行，这里启动 exec-server 服务的用户需要开通 sudo 权限，另为避免以下错误 "sudo: sorry, you must have a tty to run sudo" 需做如下修改：
