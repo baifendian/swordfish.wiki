@@ -14,13 +14,13 @@
         "date": 1468391778000, # 注意是某天的，可以格式化为 yyyy-MM-dd
         "info": {
           "init": 1,
-          "waiting_dep": 1,
-          "waiting_res": 1,
+          "waitingDep": 1,
+          "waitingRes": 1,
           "running": 10,
           "success": 1,
           "kill": 1,
           "failed": 0,
-          "dep_failed": 0,
+          "depFailed": 0,
           "total":15
         }
       },
@@ -60,13 +60,13 @@ info 结构说明：
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | init | int | 是 | 初始化中的任务数 |  |
-| waiting_dep | int | 是 | 调度依赖任务中 | |
-| waiting_res | int | 是 | 调度依赖资源中 | |
+| waitingDep | int | 是 | 调度依赖任务中 | |
+| waitingRes | int | 是 | 调度依赖资源中 | |
 | running | int | 是 | 运行中的任务数 | |
 | success | int | 是 | 成功的任务数 | |
 | kill | int | 是 | kill 的任务数 | |
 | failed | int | 是 | 失败的任务数 | |
-| dep_failed | int | 是 | 依赖失败的任务数 | |
+| depFailed | int | 是 | 依赖失败的任务数 | |
 | total | int | 是 | 总任务数 | |
 
 # 2.统计某天的分小时级别的任务运行状态
@@ -83,13 +83,13 @@ info 结构说明：
         "hour": 0, # 0 ~23
         "info": {
           "init": 1,
-          "waiting_dep": 1,
-          "waiting_res": 1,
+          "waitingDep": 1,
+          "waitingRes": 1,
           "running": 10,
           "success": 1,
           "kill": 1,
           "failed": 0,
-          "dep_failed": 0,
+          "depFailed": 0,
           "total": 15
         }
       },
@@ -97,13 +97,13 @@ info 结构说明：
         "hour": 1,
         "info": {
           "init": 1,
-          "waiting_dep": 1,
-          "waiting_res":1,
+          "waitingDep": 1,
+          "waitingRes":1,
           "running": 10,
           "success": 1,
           "kill": 1,
           "failed": 0,
-          "dep_failed": 0,
+          "depFailed": 0,
           "total": 15
         }
       }
