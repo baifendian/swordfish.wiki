@@ -418,6 +418,7 @@ writer 中每个元素说明如下：
 | path | string | 是 | HDFS路径名 | |
 | fileName | string | 是 | 需要导入的文件名,支持动态规则 test_$[yyyyMMdd]，关于自定义参数相关内容，详见：[[参数说明|parameter desc]] | |
 | writeMode | enum | 否 | 写入模式 | 支持 APPEND 追加，和OVERWRITE 覆盖，如果选择OVERWRITE 如果目录下有fileName前缀的文件，直接报错 |
+| fieldDelimiter | string | 否 | 字段分隔符 | 当文件类型为TEXT必须要指定，不可以是换行符。 |
 | fileType | enum | 是 | 文件格式 | 目前只支持用户配置为"TEXT"或"ORC"，TEXT表示textfile文件格式，ORC表示orcfile文件格式 |
 | column | jsonArray | 是 | 需要写入的字段 | 与reader的中的字段按照数组顺序一一对应 |
 
@@ -634,23 +635,16 @@ writer 配置字段说明：
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | datasource | string | 是 | 数据源名称 |  |
 | table | string | 是 | 写入表,支持动态规则 test_$[yyyyMMdd]，关于自定义参数相关内容，详见：[[参数说明|parameter desc]] | |
-| upsertInfo | object | 否 | 指定了传输数据时更新的信息 | |
+| writeMode | enum | 是 | 写入模式 | 支持3种写入模式，1追加插入INSERT，2更新UPDATE，3更新或追加UPSET，注意选择2.3模式需要制定upsetKey |
 | column | array | 是 | MongoDB的文档列名 |  |
-
-upsertInfo 配置字段说明：
-
-| 参数 | 类型 | 是否必选 | 描述 | 说明 |
-| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| isUpsert | boolean | 是 | 当设置为true时，表示针对相同的upsertKey做更新操作。 |  |
-| upsertKey | string | 是 | upsertKey指定了没行记录的业务主键。用来做更新时使用 | |
+| upsetKey | string | 是 | 更新的依据字段 | 字段值相同的会做更新操作，字段可以为“name”,"user.name"等 |
 
 column 配置字段说明：
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| name | boolean | 是 | 列名 |  |
-| type | string | 是 | 类型 | |
-| splitter | string | 否 | 特殊分隔符 | 当且仅当要处理的字符串要用分隔符分隔为字符数组时，才使用这个参数，通过这个参数指定的分隔符，将字符串分隔存储到MongoDB的数组中。|
+| name | boolean | 是 | 列名 | 列名支持所有mongo支持的指定字段写法，例如“name”,"user.name","user[0].name"  |
+| type | string | 是 | 类型 | 支持几乎所有mongodb的类型：DOUBLE,STRING,OBJECT(只接受json格式的string),BINARY,OBJECT_ID（所有的object_id值均当做string处理）,BOOLEAN,DATE,INT,TIMESTAMP,LONG,DECIMAL,ARRAY |
 
 支持的字段转换
 
@@ -658,7 +652,7 @@ column 配置字段说明：
 | ------------ | :-------------: | ------------- |
 | int, Long | TINYINT,SMALLINT,INT,BIGINT | |
 | double | FLOAT,DOUBLE | |
-| string, array | STRING,VARCHAR,CHAR | |
+| string, array，object | STRING,VARCHAR,CHAR | |
 | date | DATE,TIMESTAMP | |
 | boolean | BOOLEAN | |
 | bytes | 不支持 | |
