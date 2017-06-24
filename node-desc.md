@@ -278,11 +278,11 @@ writer.column 中每个字段说明如下：
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | name | string | 是 | 字段名称 | |
-| type | enum | 是 | 字段类型 | 目前仅支持与以下Hive数据类型： 数值型：TINYINT,SMALLINT,INT,BIGINT,FLOAT,DOUBLE 字符串类型：STRING,VARCHAR,CHAR 布尔类型：BOOLEAN 时间类型：DATE,TIMESTAMP，目前不支持：decimal、binary、arrays、maps、structs、union类型 |
+| type | enum | 是 | 字段类型 | 目前仅支持与以下 Hive 数据类型： 数值型：TINYINT,SMALLINT,INT,BIGINT,FLOAT,DOUBLE 字符串类型：STRING,VARCHAR,CHAR 布尔类型：BOOLEAN 时间类型：DATE,TIMESTAMP，目前不支持：decimal、binary、arrays、maps、structs、union 类型 |
 
-mysql类型到hive类型的转换支持列表
+mysql 类型到 hive 类型的转换支持列表
 
-| mysql类型 | 支持的hive类型 | 说明 |
+| mysql 类型 | 支持的 hive 类型 | 说明 |
 | ------------ | :-------------: | ------------- |
 | int, tinyint, smallint, mediumint, int, bigint | TINYINT,SMALLINT,INT,BIGINT | |
 | float, double, decimal | FLOAT,DOUBLE | |
@@ -311,7 +311,6 @@ setting.errorLimit 字段配置说明：
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | record | int | 否 | 脏数据阈值 | |
 | percentage | int | 否 | 脏数据占百分比阈值 |  |
-
 
 配置示例：
 
@@ -400,7 +399,7 @@ setting.errorLimit 字段配置说明：
 
 ## 6.2.MYSQL 导入到 HDFS
 
->说明：从 mysql导出到HDFS。
+>说明：从 mysql 导入到 HDFS。
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
@@ -427,7 +426,7 @@ writer.column 中每个字段说明如下：
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | name | string | 是 | 字段名称 | |
-| type | enum | 是 | 字段类型 | HDFS字段类型与hive对应，目前仅支持与以下Hive数据类型： 数值型：TINYINT,SMALLINT,INT,BIGINT,FLOAT,DOUBLE 字符串类型：STRING,VARCHAR,CHAR 布尔类型：BOOLEAN 时间类型：DATE,TIMESTAMP，目前不支持：decimal、binary、arrays、maps、structs、union类型 |
+| type | enum | 是 | 字段类型 | HDFS字段类型与hive对应，目前仅支持与以下Hive数据类型： 数值型：TINYINT,SMALLINT,INT,BIGINT,FLOAT,DOUBLE 字符串类型：STRING,VARCHAR,CHAR 布尔类型：BOOLEAN 时间类型：DATE,TIMESTAMP，目前不支持：decimal、binary、arrays、maps、structs、union 类型 |
 
 setting 参考mysql 导入到 hive
 
@@ -519,9 +518,9 @@ setting 参考mysql 导入到 hive
 }
 ```
 
-## 6.3 HIVE导出到 MYSQL
+## 6.3 HIVE 导出到 MYSQL
 
->说明：从 HIVE导出到mysql表中。
+>说明：从 HIVE 导出到 mysql 表中。
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
@@ -555,7 +554,7 @@ writer 中的字段说明：
 
 支持的字段映射关系
 
-| mysql类型 | 支持的hive类型 | 说明 |
+| mysql 类型 | 支持的 hive 类型 | 说明 |
 | ------------ | :-------------: | ------------- |
 | int, tinyint, smallint, mediumint, int, bigint | TINYINT,SMALLINT,INT,BIGINT | |
 | float, double, decimal | FLOAT,DOUBLE | |
@@ -616,9 +615,9 @@ writer 中的字段说明：
 ```
 
 
-## 6.4 HIVE导出到 MONGODB
+## 6.4 HIVE 导出到 MONGODB
 
->说明：从 HDFS导出到mysql或MONGODB 表中。
+>说明：从 HIVE 导出到 MONGODB 表中。
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
@@ -627,7 +626,7 @@ writer 中的字段说明：
 | writer | jsonObject| 是 | 写规则参数 |  |
 | setting | jsonObject| 是 | 其他导入规则 |  |
 
-reader 配置参考hive 到 mysql
+reader 配置参考 hive 到 mysql
 
 writer 配置字段说明：
 
@@ -648,7 +647,7 @@ column 配置字段说明：
 
 支持的字段转换
 
-| mongodb类型 | 支持的hive类型 | 说明 |
+| mongodb 类型 | 支持的 hive 类型 | 说明 |
 | ------------ | :-------------: | ------------- |
 | int, Long | TINYINT,SMALLINT,INT,BIGINT | |
 | double | FLOAT,DOUBLE | |
@@ -656,7 +655,6 @@ column 配置字段说明：
 | date | DATE,TIMESTAMP | |
 | boolean | BOOLEAN | |
 | bytes | 不支持 | |
-
 
 配置示例：
 
@@ -707,7 +705,6 @@ column 配置字段说明：
   }
 }
 ```
-
 
 # 7.VIRTUAL 任务的参数信息
 
