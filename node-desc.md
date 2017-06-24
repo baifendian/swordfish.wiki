@@ -660,42 +660,53 @@ column 配置字段说明：
 
 配置示例：
 
-    {
-    "originPath ": "/user/bdi/app/user_new",
-    "originFileType": "textfile",
-    "separator":"\t"
-    "mappingRelation": [
-        {
-         "originField": "name",
-         "originType": "VARCHAR",
-         "targetField": "name1",
-         "targetType": "STRING"
+```
+{
+  "job": {
+    "content": [
+      {
+        "reader": {
+          "column": [
+            "`name`",
+            "`desc`",
+            "`create_time`"
+          ],
+          "datasource": "import",
+          "table": "data_test",
+          "where": "id > 0"
         },
-        {
-         "originField": "'12'",
-         "originType": "CONST",
-         "targetField": "hr",
-         "targetType": "INT"},
-        {
-         "originField": "${DATE}",
-         "originType": "VARIANT",
-         "targetField": "dt",
-         "targetType": "STRING",
-        },
-        {
-         "originField": "count()",
-         "originType": "EXPRESSION",
-         "targetField": "count",
-         "targetType": "STRING",
+        "writer": {
+          "name": "mongodbwriter",
+          "parameter": {
+            "address": [
+              "172.18.1.22:27028"
+            ],
+            "collectionName": "user2",
+            "column": [
+              {
+                "name": "user.name",
+                "type": "STRING"
+              },
+              {
+                "name": "user.info",
+                "type": "OBJECT"
+              }
+            ],
+            "dbName": "datax_test",
+            "writeMode": "UPSET",
+            "upsertKey": "user.name"
+          }
         }
+      }
     ],
-    "targetDatasource":"bdi_out",
-    "targetTable":"user_new",    
-    "writerMode": "INSERT",
-    "preStmt": "user_date='2017-05-26'",
-    "postStmt": "appkey is null"
+    "setting": {
+      "speed": {
+        "channel": 1
+      }
     }
-
+  }
+}
+```
 
 
 # 7.VIRTUAL 任务的参数信息
