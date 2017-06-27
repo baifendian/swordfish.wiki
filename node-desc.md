@@ -762,7 +762,7 @@ write配置参考mysql写hive
 
 | file 类型 | 支持的 hive 类型 | 说明 |
 | ------------ | :-------------: | ------------- |
-| TINYINT,SMALLINT,INT,BIGINTint, tinyint, smallint, mediumint, int, bigint | TINYINT,SMALLINT,INT,BIGINT | |
+| TINYINT,SMALLINT,INT,BIGINTint | TINYINT,SMALLINT,INT,BIGINT | |
 | FLOAT,DOUBLE | FLOAT,DOUBLE | |
 | STRING,VARCHAR,CHAR | STRING,VARCHAR,CHAR | |
 | DATE,TIMESTAMP | DATE,TIMESTAMP | |
