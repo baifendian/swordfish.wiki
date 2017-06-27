@@ -746,10 +746,28 @@ reader配置参数详解
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| column | array | 是 | 需要导入的字段下标 |  |
-| length| int | 是 | 文件字段的长度 |  |
+| srcColumn | array | 是 | 文件字段说明 |  |
+| targetColumn | array | 是 | 需要导入的字段 |  |
+
+reader column配置参数详解
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| name | string | 是 | 字段名称 |  |
+| type | enum | 是 | 字段类型 | 如果是常量或者是函数，请使用其他类型OTHER，srcColumn不支持OTHER类型 |
 
 write配置参考mysql写hive
+
+支持的类型转换
+
+| file 类型 | 支持的 hive 类型 | 说明 |
+| ------------ | :-------------: | ------------- |
+| TINYINT,SMALLINT,INT,BIGINTint, tinyint, smallint, mediumint, int, bigint | TINYINT,SMALLINT,INT,BIGINT | |
+| FLOAT,DOUBLE | FLOAT,DOUBLE | |
+| STRING,VARCHAR,CHAR | STRING,VARCHAR,CHAR | |
+| DATE,TIMESTAMP | DATE,TIMESTAMP | |
+| BOOLEAN | BOOLEAN | |
+
 
 
 # 9.把一个本地文件上传到hdfs
