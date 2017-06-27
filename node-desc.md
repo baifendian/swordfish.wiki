@@ -638,7 +638,7 @@ writer 配置字段说明：
 | table | string | 是 | 写入表,支持动态规则 test_$[yyyyMMdd]，关于自定义参数相关内容，详见：[[参数说明|parameter desc]] | |
 | writeMode | enum | 是 | 写入模式 | 支持3种写入模式，1追加插入INSERT，2更新UPDATE，3更新或追加UPSET，注意选择2.3模式需要制定upsetKey |
 | column | array | 是 | MongoDB的文档列名 |  |
-| upsetKey | string | 是 | 更新的依据字段 | 字段值相同的会做更新操作，字段可以为“name”,"user.name"等 |
+| upsetKey | string | 否 | 更新的依据字段 | 字段值相同的会做更新操作，字段可以为“name”,"user.name"等 |
 
 column 配置字段说明：
 
@@ -653,10 +653,12 @@ column 配置字段说明：
 | ------------ | :-------------: | ------------- |
 | int, Long | TINYINT,SMALLINT,INT,BIGINT | |
 | double | FLOAT,DOUBLE | |
-| string, array，object | STRING,VARCHAR,CHAR | |
+| string| STRING,VARCHAR,CHAR | |
 | date | DATE,TIMESTAMP | |
 | boolean | BOOLEAN | |
-| bytes | 不支持 | |
+| bytes | binary | |
+| object | MAP,STRUCT| |
+| array | ARRAY | |
 
 配置示例：
 
