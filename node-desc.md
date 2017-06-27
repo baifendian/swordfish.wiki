@@ -718,11 +718,27 @@ column 配置字段说明：
 
 # 8.把一个本地文件上传到hive
 
-# 9.把一个本地文件上传到hdfs
-
->说明：把一个本地文件直接上传到hdfs中，不做其他任何处理。**当前工作流不支持长任务**。
+>说明：把一个本地文件直接上传到hdfs中，不做其他任何处理。
 
     POST    /projects/:project-name/workflows/file-to-hive
+    Parameters: data={data}&file={file}
+    内容上传的 Content-Type 使用：multipart/form-data
+     
+    Response:
+    Status: 201 Created
+
+请求参数：
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| data | object | 是 | 上传到hive的详细配置 |  |
+| file | string | 是 | 需要上传的文件 |  |
+
+# 9.把一个本地文件上传到hdfs
+
+>说明：把一个本地文件直接上传到hdfs中，不做其他任何处理。
+
+    POST    /projects/:project-name/workflows/file-to-hdfs
     Parameters: hdfsPath={hdfsPath}&file={file}
     内容上传的 Content-Type 使用：multipart/form-data
      
