@@ -756,6 +756,7 @@ reader column配置参数详解
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | name | string | 是 | 字段名称 |  |
 | type | enum | 是 | 字段类型 | 如果是常量或者是函数，请使用其他类型OTHER，srcColumn不支持OTHER类型 |
+| dateFormat | string | 否 | 时间格式化字段 | 如果是date类型，请指定时间格式化方式，默认为yyyy-MM-dd |
 
 write配置参考mysql写hive
 
