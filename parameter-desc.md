@@ -22,6 +22,8 @@
 
 2. `${sf.system.bizcurdate}`: 日常调度实例定时的定时时间日期，格式为 `yyyyMMdd`，取值为 `${sf.system.bizdate} + 1`。
 
+3. `${sf.system.jobId}`: 运行的 job id，每个结点执行的时候，有一个不同的 job id，大部分情况下，用户不需要关注该参数，该参数仅用于获取结点的日志文件。
+
 现在我们以一个实例来说明下如何对这两个变量进行翻译：
 
     INSERT INTO TABLE stat FROM (SELECT appkey, count(0) FROM tb1 GROUP BY appkey WHERE ds ='${sf.system.bizdate}');
