@@ -720,7 +720,7 @@ column 配置字段说明：
 
 >说明：把一个本地文件直接上传到hdfs中，不做其他任何处理。
 
-    POST    /projects/:project-name/workflows/file-to-hive
+    POST    /projects/:project-name/file-to-hive
     Parameters: data={data}&file={file}&queue={queue}&userDefParams={userDefParams}&proxyUser={proxyUser}
     内容上传的 Content-Type 使用：multipart/form-data
      
