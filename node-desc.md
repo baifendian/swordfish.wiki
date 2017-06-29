@@ -732,6 +732,9 @@ column 配置字段说明：
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | data | object | 是 | 上传到hive的详细配置 |  |
+| queue | string | 是 | 执行队列 |  |
+| userDefParams | array | 是 | 用户变量定义 |  |
+| proxyUser | string | 是 | 执行的代理用户 |  |
 | file | string | 是 | 需要上传的文件 | 只支持 txt 或 csv 格式文件，并且必须是一张逻辑上的二维表 |
 
 data配置参数详解
@@ -769,23 +772,3 @@ write配置参考mysql写hive
 | STRING,VARCHAR,CHAR | STRING,VARCHAR,CHAR | |
 | DATE,TIMESTAMP | DATE,TIMESTAMP | |
 | BOOLEAN | BOOLEAN | |
-
-
-
-# 9.把一个本地文件上传到hdfs
-
->说明：把一个本地文件直接上传到hdfs中，不做其他任何处理。
-
-    POST    /projects/:project-name/workflows/file-to-hdfs
-    Parameters: hdfsPath={hdfsPath}&file={file}
-    内容上传的 Content-Type 使用：multipart/form-data
-     
-    Response:
-    Status: 201 Created
- 
-请求参数：
-
-| 参数 | 类型 | 是否必选 | 描述 | 说明 |
-| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| hdfsPath | string | 是 | hdfs路径 |  |
-| file | string | 是 | 需要上传的文件 |  |
