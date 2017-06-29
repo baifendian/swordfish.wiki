@@ -726,6 +726,9 @@ column 配置字段说明：
      
     Response:
     Status: 201 Created
+    {
+         execId:12345
+    }
 
 请求参数：
 
@@ -772,3 +775,5 @@ write配置参考mysql写hive
 | STRING,VARCHAR,CHAR | STRING,VARCHAR,CHAR | |
 | DATE,TIMESTAMP | DATE,TIMESTAMP | |
 | BOOLEAN | BOOLEAN | |
+
+
