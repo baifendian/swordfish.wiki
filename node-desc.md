@@ -10,7 +10,6 @@
 * SHELL
 * IMPEXP: 导入导出任务，将外部数据导入数仓或将数仓数据导出到外部。
 * VIRTUAL: 无实际意义，用于做节点间的依赖同步
-* 特殊API，把一个本地文件上传到hive
 
 # 1.MR 任务的参数信息
 
@@ -709,43 +708,16 @@ column 配置字段说明：
 }
 ```
 
-# 7.VIRTUAL 任务的参数信息
+## 7.File to Hive 任务的参数信息
 
->说明：该任务类型实际上是作为依赖使用，比如在一个 DAG 中，任务 `D、E` 需要依赖 `A、B、C` 完成，这个时候可以配置一个虚拟结点 `V` 依赖 `A、B、C`，而 `D、E` 只需要依赖 `V` 即可。
-
-该任务类型没有参数信息。
-
-# 8.把一个本地文件上传到hive
-
->说明：把一个本地文件直接上传到hdfs中，不做其他任何处理。
-
-    POST    /projects/:project-name/file-to-hive
-    Parameters: data={data}&file={file}&queue={queue}&userDefParams={userDefParams}&proxyUser={proxyUser}
-    内容上传的 Content-Type 使用：multipart/form-data
-     
-    Response:
-    Status: 201 Created
-    {
-         execId:12345
-    }
-
-请求参数：
-
-| 参数 | 类型 | 是否必选 | 描述 | 说明 |
-| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| data | object | 是 | 上传到hive的详细配置 |  |
-| queue | string | 是 | 执行队列 |  |
-| userDefParams | array | 否 | 用户变量定义 |  |
-| proxyUser | string | 是 | 执行的代理用户 |  |
-| file | string | 是 | 需要上传的文件 | 只支持 txt 或 csv 格式文件，并且必须是一张逻辑上的二维表 |
-
-data配置参数详解
+>说明：从 FILE 导入到 HIVE 表中。
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | type | string | 是 | 导入导出的类型 | 必须是 "FILE_TO_HIVE" |
 | reader| jsonObject | 是 | 读文件规则参数 |  |
 | writer | jsonObject| 是 | 写hive规则参数 |  |
+| setting | jsonObject| 是 | 其他导入规则 |  |
 
 reader配置参数详解
 
@@ -754,6 +726,8 @@ reader配置参数详解
 | fieldDelimiter | string | 否 | 字段分隔符 | 当文件类型为TEXT必须要指定，不可以是换行符。 |
 | srcColumn | array | 是 | 文件字段说明 |  |
 | targetColumn | array | 是 | 需要导入的字段 |  |
+| fileName | string | 否 | 需要导入本地文件名 | 如果是工作流内的本地文件请填写文件名，和hdfs目录至少填写一个，如果都配置，优先使用fileName |
+| hdfsPath | string | 否 | 需要导入hdfs目录 | 如果是hdfs上的文件，填写hdfs目录名称，会导入hdfs目录下的所有文件|
 
 reader column配置参数详解
 
@@ -774,5 +748,11 @@ write配置参考mysql写hive
 | STRING,VARCHAR,CHAR | STRING,VARCHAR,CHAR | |
 | DATE,TIMESTAMP | DATE,TIMESTAMP | |
 | BOOLEAN | BOOLEAN | |
+
+# 8.VIRTUAL 任务的参数信息
+
+>说明：该任务类型实际上是作为依赖使用，比如在一个 DAG 中，任务 `D、E` 需要依赖 `A、B、C` 完成，这个时候可以配置一个虚拟结点 `V` 依赖 `A、B、C`，而 `D、E` 只需要依赖 `V` 即可。
+
+该任务类型没有参数信息。
 
 
