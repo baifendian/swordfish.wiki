@@ -89,7 +89,6 @@
 | endDate | long | 是 | 结束时间 | 按照任务的提交时间计算 |
 | projectName | string | 是 | 项目名称 | |
 | workflowName | jsonArray\<string\> | 否 | 工作流名称数组 | |
-| execIds | jsonArray\<int\> | 否 | 执行id | |
 | status | jsonArray\<int\> | 否 | 默认全部查询 |
 | from | int | 否 | 起始记录行 | 默认为 0 |
 | size | int | 否 | 请求记录数 | 默认为 100, 有效值 (0,1000] |
