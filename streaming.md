@@ -192,7 +192,7 @@
 | startDate | long | 否 | 起始时间 | 按照任务的提交时间计算 |
 | endDate | long | 否 | 结束时间 | 按照任务的提交时间计算 |
 | projectName | string | 是 | 项目名称 | |
-| name | string | 否 | 流任务名称 | **注意这里采用的是模糊匹配** |
+| name | string | 否 | 流任务名称 | **注意这里采用的是模糊后缀匹配** |
 | status | enum | 否 | 默认查询所有的任务，注意要传 int |
 | from | int | 否 | 起始记录行 | 默认为 0 |
 | size | int | 否 | 请求记录数 | 默认为 100, 有效值 (0,1000] |
