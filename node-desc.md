@@ -728,6 +728,7 @@ reader配置参数详解
 | targetColumn | array | 是 | 需要导入的字段 |  |
 | fileName | string | 否 | 需要导入本地文件名 | 如果是工作流内的本地文件请填写文件名，和hdfs目录至少填写一个，如果都配置，优先使用fileName |
 | hdfsPath | string | 否 | 需要导入hdfs目录 | 如果是hdfs上的文件，填写hdfs目录名称，会导入hdfs目录下的所有文件|
+| fileCode | string | 否 | 文件的编码 | 默认为UTF-8，支持所有hive支持的文件编码 |
 
 reader column配置参数详解
 
