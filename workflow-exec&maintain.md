@@ -25,7 +25,7 @@
 | nodeDep | enum | 否 | 节点依赖类型 | `NODE_ONLY`-仅节点，`NODE_POST`-节点及后续，`NODE_PRE`-节点及前续，默认是 `NODE_ONLY` |
 | notifyType | enum | 否 | 报警类型 | |
 | notifyMails | jsonArray | 否 | 报警邮箱列表 | |
-| timeout | int | 否 | 超时时间 | 单位: 秒, 默认为: 1800, 有效值 (0, 43200] |
+| timeout | int | 否 | 超时时间 | 单位: 秒, 默认为: 43200, 有效值 (0, 43200] |
 
 返回说明：
 
@@ -246,7 +246,7 @@ data/nodes 说明：
 | proxyUser | string | 是 | 执行的代理用户 | |
 | queue | string | 是 | 执行的队列 | |
 | udfs | jsonArray | 否 | 用到的用户自定义函数 | 参考: [[任务描述| node desc]] 中涉及的 udfs |
-| timeout | int | 否 | 超时时间 | 单位: 秒, 默认为: 1800, 有效值 (0, 14400] |
+| timeout | int | 否 | 超时时间 | 单位: 秒, 默认为: 43200, 有效值 (0, 43200] |
 
 # 8.获取即席查询日志
 
