@@ -30,6 +30,19 @@ lib/
 
 # 数据库初始化
 
+注意 mysqld 配置为：
+```
+[client]
+default-character-set = utf8mb4
+
+[mysql]
+default-character-set = utf8mb4
+
+[mysqld]
+character-set-server = utf8mb4
+collation-server = utf8mb4_unicode_ci
+```
+
 * 创建 db 和 账号
 
 ```
