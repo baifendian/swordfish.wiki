@@ -110,3 +110,23 @@ results 说明：
    
     Response:
     Status: 201 Created
+
+# 5.即系查询执行历史
+
+>说明：根据某个即系查询的名称，查询该即席查询所有的执行记录。
+
+    GET    /projects/:project-name/adHoc/:adHoc-name
+   
+    Response:
+    [
+      {
+        "execId": 973,
+        "startTime": "2017-07-04 11:02:50",
+        "endTime": "2017-07-04 11:02:50",
+        "stm": "use desc",
+        "status": 4
+      }
+    ]
+    Status: 200 Created
+
+
