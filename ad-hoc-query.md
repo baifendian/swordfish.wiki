@@ -4,7 +4,7 @@
 
 > 说明：直接执行一个即席查询，对项目 "有执行权限的用户和项目所有者" 可以直接运行。并可以获取结果。
 
-    POST     /projects/:project-name/adHoc
+    POST     /projects/:project-name/adHoc/:adHoc-name
     Parameters: stms={stms}&limit={limit}&proxyUser={proxyUser}&queue={queue}&notifyType={notifyType}&notifyMails={notifyMails}&udfs={udfs}&timeout={timeout}&type={type}
 
     Response:
