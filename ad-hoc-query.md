@@ -138,7 +138,7 @@ results 说明：
 | execId | long | 是 | 执行ID |  |
 | startTime | long | 是 | 起始时间 |  |
 | endTime | long | 是 | 结束时间 |  |
-| stm | string | 是 | 具体的语句 |  |
+| stms | string | 是 | 具体的语句 |  |
 | status | enum | 是 | 执行的状态 |  |
 | proxyUser | string | 是 | 执行的代理用户 |  |
 | queue | string | 是 | 执行队列 |  |
