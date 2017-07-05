@@ -125,6 +125,8 @@ results 说明：
         "endTime": 1468391778000,
         "stm": "use desc",
         "status": 4
+        "proxyUser": "shuanghu",
+        "queue": "others"
       }
     ]
     Status: 200 Created
@@ -145,4 +147,6 @@ results 说明：
 | endTime | long | 是 | 结束时间 |  |
 | stm | string | 是 | 具体的语句 |  |
 | status | enum | 是 | 执行的状态 |  |
+| proxyUser | string | 是 | 执行的代理用户 |  |
+| queue | string | 是 | 执行队列 |  |
 
