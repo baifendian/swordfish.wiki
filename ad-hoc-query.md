@@ -124,6 +124,7 @@ results 说明：
         "startTime": 1468391778000,
         "endTime": 1468391778000,
         "stm": "use desc",
+        "type": "HIVE",
         "status": 4
         "proxyUser": "shuanghu",
         "queue": "others"
@@ -139,6 +140,7 @@ results 说明：
 | startTime | long | 是 | 起始时间 |  |
 | endTime | long | 是 | 结束时间 |  |
 | stms | string | 是 | 具体的语句 |  |
+| type | enum | 是 | 即席查询的类型，HIVE,SPARK |  |
 | status | enum | 是 | 执行的状态 |  |
 | proxyUser | string | 是 | 执行的代理用户 |  |
 | queue | string | 是 | 执行队列 |  |
