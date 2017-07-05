@@ -21,7 +21,7 @@
 | limit | int | 否 | 查询结果数| 默认为：1000, 有效值 (0,5000] |
 | proxyUser | string | 是 | 执行的代理用户 | |
 | queue | string | 是 | 执行的队列 | |
-| type | enum | 是 | 即席查询的类型，支持HIVE_SQL,SPARK_SQL | |
+| type | enum | 是 | 即席查询的类型，支持HIVE,SPARK | |
 | udfs | jsonArray | 否 | 用到的用户自定义函数 | 参考: [[任务描述| node desc]] 中涉及的 udfs |
 | timeout | int | 否 | 超时时间 | 单位: 秒, 默认为: 43200, 有效值 (0, 43200] |
 
@@ -130,13 +130,6 @@ results 说明：
       }
     ]
     Status: 200 Created
-
-参数说明：
-
-| 参数 | 类型 | 是否必选 | 描述 | 说明 |
-| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| project-name | string | 是 | 项目名称 | |
-| adHoc-name | string | 是 | 即席查询名称 | |
 
 返回说明：
 
