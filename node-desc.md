@@ -546,8 +546,8 @@ writer 中的字段说明：
 | datasource | string | 是 | 数据源名称 |  |
 | table | string | 是 | 写入表,支持动态规则 test_$[yyyyMMdd]，关于自定义参数相关内容，详见：[[参数说明|parameter desc]] | |
 | session | array | 否 | DataX在获取Mysql连接时，执行session指定的SQL语句，修改当前connection session属性 | |
-| preSql | string | 否 | 写入前置操作 | 写入数据到目的表前，会先执行这里的标准语句。如果 Sql 中有你需要操作到的表名称，请使用 @table 表示，这样在实际执行 Sql 语句时，会对变量按照实际表名称进行替换。 |
-| postSql | string | 否 | 写入后置操作 | 参考前置操作。 |
+| preSql | string | 否 | 写入前置操作 | 写入数据到目的表前，会先执行这里的标准语句。如果 Sql 中有你需要操作到的表名称，请使用 @table 表示，这样在实际执行 Sql 语句时，会对变量按照实际表名称进行替换。多行语句之间用 ";" |
+| postSql | string | 否 | 写入后置操作 | 参考前置操作。多行语句之间用 ";" |
 | writeMode | string | 否 | 写入模式 | 支持 INSERT（insert into）/REPLACE (replace into)/UPDATE（ON DUPLICATE KEY UPDATE）|
 | batchSize | long | 否 | 批量提交记录的大小 | 一次性批量提交的记录数大小，该值可以极大减少DataX与Mysql的网络交互次数，并提升整体吞吐量。但是该值设置过大可能会造成DataX运行进程OOM情况。|
 | column | array | 是 | 需要读取的字段 | 用户需要按照hive SQL语法格式: ["id", "`table`", "1", "'bazhen.csy'", "null", "to_char(a + 1)", "2.3" , "true"] id为普通列名，`table`为包含保留在的列名，1为整形数字常量，'bazhen.csy'为字符串常量，null为空指针，to_char(a + 1)为表达式，2.3为浮点数，true为布尔值。 |
@@ -708,7 +708,7 @@ column 配置字段说明：
 }
 ```
 
-## 7.File to Hive 任务的参数信息
+## 7.File 导入到 Hive 任务的参数信息
 
 >说明：从 FILE 导入到 HIVE 表中。
 
@@ -755,5 +755,3 @@ write配置参考mysql写hive
 >说明：该任务类型实际上是作为依赖使用，比如在一个 DAG 中，任务 `D、E` 需要依赖 `A、B、C` 完成，这个时候可以配置一个虚拟结点 `V` 依赖 `A、B、C`，而 `D、E` 只需要依赖 `V` 即可。
 
 该任务类型没有参数信息。
-
-
