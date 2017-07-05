@@ -123,7 +123,7 @@ results 说明：
         "execId": 973,
         "startTime": 1468391778000,
         "endTime": 1468391778000,
-        "stm": "use desc",
+        "stms": "use desc",
         "type": "HIVE",
         "status": 4
         "proxyUser": "shuanghu",
