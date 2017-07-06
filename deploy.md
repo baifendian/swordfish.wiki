@@ -43,6 +43,19 @@ character-set-server = utf8mb4
 collation-server = utf8mb4_unicode_ci
 ```
 
+* 部署账号权限问题
+
+由于 exec-server 通过 sudo 方式来实现作业由指定用户执行，所有部署的账号需要具备 sudo 权限，且是免秘钥的方式。
+
+```
+vi /etc/sudoers (最好用 visudo 命令)
+
+swordfish  ALL=(ALL)       NOPASSWD: NOPASSWD: ALL
+
+# 并且需要注释掉 Default requiretty 一行
+#Default requiretty
+```
+
 * 创建 db 和 账号
 
 ```
