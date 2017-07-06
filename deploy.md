@@ -108,6 +108,8 @@ common/
 
 base_config.properties 中的重要配置：
 
+> 注意：下面的相关目录，运行时会自动创建，用户也可以自己创建，确保采用部署用户来创建即可。
+
 ```
 # 表示禁用用户列表，即任务不能以这些账号进行执行，一般列出具备 root 权限的用户
 prohibit.user.list=
@@ -135,8 +137,6 @@ hdfs.impexp.basepath=/tmp/swordfish/impexp
 # 另注意该文件存放路径需保证各执行用户有访问权限，且需要是绝对路径
 sf.env.file=/home/swordfish/.sf_env.sh
 ```
-
-> 注意：上面的相关目录，运行时会自动创建，用户也可以自己创建，确保采用部署用户来创建即可。
 
 具体 sf.env.file 文件的示例(该文件需要具备 0777 权限)：
 
