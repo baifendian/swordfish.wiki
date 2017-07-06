@@ -28,7 +28,9 @@ conf/
 lib/
 ```
 
-# 数据库初始化
+# 初始化
+
+## 数据库初始化
 
 注意 mysqld 配置为：
 ```
@@ -41,19 +43,6 @@ default-character-set = utf8mb4
 [mysqld]
 character-set-server = utf8mb4
 collation-server = utf8mb4_unicode_ci
-```
-
-* 部署账号权限问题
-
-由于 exec-server 通过 sudo 方式来实现作业由指定用户执行，所有部署的账号需要具备 sudo 权限，且是免秘钥的方式。
-
-```
-vi /etc/sudoers (最好用 visudo 命令)
-
-swordfish  ALL=(ALL)       NOPASSWD: NOPASSWD: ALL
-
-# 并且需要注释掉 Default requiretty 一行
-#Default requiretty
 ```
 
 * 创建 db 和 账号
@@ -77,6 +66,19 @@ mysql -h {hostname} -u {db-user} -p{password} -D {db-name} < {swordfish_source_c
 > 创建quartz相关表，sql为 `{swordfish_source_code_home/sql/CreateQuartTables.sql`
 ```
 mysql -h {hostname} -u {db-user} -p{password} -D {db-name} < {swordfish_source_code_home}/sql/CreateQuartTables.sql
+```
+
+## 部署账号权限
+
+由于 exec-server 通过 sudo 方式来实现作业由指定用户执行，所有部署的账号需要具备 sudo 权限，且是免秘钥的方式。
+
+```
+vi /etc/sudoers (最好用 visudo 命令)
+
+swordfish  ALL=(ALL)       NOPASSWD: NOPASSWD: ALL
+
+# 并且需要注释掉 Default requiretty 一行
+#Default requiretty
 ```
 
 # 服务配置-方案一
