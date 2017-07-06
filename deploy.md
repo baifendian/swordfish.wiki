@@ -136,6 +136,8 @@ hdfs.impexp.basepath=/tmp/swordfish/impexp
 sf.env.file=/home/swordfish/.sf_env.sh
 ```
 
+> 注意：上面的相关目录，运行时会自动创建，用户也可以自己创建，确保采用部署用户来创建即可。
+
 具体 sf.env.file 文件的示例(该文件需要具备 0777 权限)：
 
 ```
@@ -144,11 +146,12 @@ export HADOOP_CONF_DIR=/home/bfd_hz/hadoop/etc/hadoop/
 
 export SPARK_HOME=/home/bfd_hz/spark
 
+export PYTHON_HOME=/opt/Python-2.7
 export JAVA_HOME=/opt/java
 
 export HIVE_HOME=/home/bfd_hz/hive
 
-export PATH=$HIVE_HOME/bin:$HADOOP_HOME/bin:$SPARK_HOME/bin:$JAVA_HOME/bin:$PATH
+export PATH=$HIVE_HOME/bin:$HADOOP_HOME/bin:$SPARK_HOME/bin:$JAVA_HOME/bin:$PYTHON_HOME/bin/:$PATH
 ```
 
 hadoop/hadoop.properties 配置说明：需要将相关的 hadoop 访问地址改为正确的地址。
@@ -259,16 +262,6 @@ executor.streaming.threads=
 executor.datax.home=
 ```
 
-由于 exec-server 通过 sudo 方式来实现作业由指定用户执行，这里启动 exec-server 服务的用户需要开通 sudo 权限，另为避免以下错误 "sudo: sorry, you must have a tty to run sudo" 需做如下修改：
-
-```
-vi /etc/sudoers (最好用 visudo 命令)
-
-注释掉 Default requiretty 一行
-
-#Default requiretty
-```
-
 # 服务配置-方案二
 
 采用 install.sh 脚本，修改其中的变量信息，替换为正确的值。然后运行 install.sh:
@@ -277,7 +270,7 @@ vi /etc/sudoers (最好用 visudo 命令)
 # 其中 -r true 表示会执行配置文件的变量替换，-r false 表示不会执行替换
 ./install.sh -r <true|false>
 
-# 需要注意的是，这种方案不仅会完成配置，还会启停服务
+# 需要注意的是，这种方案不仅会完成配置，还会启停服务，缺点是该脚本只提供了部分的配置项替换。
 ```
 
 # 启停
