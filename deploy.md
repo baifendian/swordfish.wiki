@@ -1,7 +1,7 @@
 # 项目依赖
 
 * hadoop(2.7.3)
-* hive(2.1.1)
+* hive(1.2.1)
 * spark(1.6.3)
 * mysql(5.5+)
 * [datax](https://github.com/baifendian/DataX)
