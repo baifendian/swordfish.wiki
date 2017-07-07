@@ -143,3 +143,12 @@ results 说明：
 | proxyUser | string | 是 | 执行的代理用户 |  |
 | queue | string | 是 | 执行队列 |  |
 
+# 6.删除一个即系查询记录
+
+>说明：根据某个即席查询的名称删除所有记录
+
+    DELETE    /projects/:project-name/adHoc/:adHoc-name
+   
+    Response:
+    Status: 200 Created
+
