@@ -68,6 +68,7 @@
     {
       "startTime": 1468391778000,
       "endTime": 1468391778000,
+      "name": "test",
       "stm": "show tables",
       "results": {
         "titles": ["tab_name"],
