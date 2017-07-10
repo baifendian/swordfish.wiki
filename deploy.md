@@ -138,7 +138,7 @@ hdfs.impexp.basepath=/tmp/swordfish/impexp
 sf.env.file=/home/swordfish/.sf_env.sh
 ```
 
-具体 sf.env.file 文件的示例(该文件需要具备 0777 权限)：
+具体 sf.env.file 文件的示例(该文件需要具备 0777 权限，上一级目录需要是 0755)：
 
 ```
 export HADOOP_HOME=/home/bfd_hz/hadoop
