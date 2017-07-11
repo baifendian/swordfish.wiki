@@ -129,7 +129,7 @@ hdfs.data.basepath=/tmp/swordfish/filecache
 # 本地的 jar 包目录，udf 文件放在这里面
 hdfs.udfjar.basepath=/tmp/swordfish/hiveJars
 
-# 导入导出使用的 hdfs 临时目录
+# 导入导出使用的 hdfs 临时目录，有个特别要说明的是，这个目录需要是 0777 权限，它的上级需要是 755 即可
 hdfs.impexp.basepath=/tmp/swordfish/impexp
 
 # 执行任务的环境变量文件，由于各工作流的执行用户是不一样的，这里配置全局的环境变量信息，如 
