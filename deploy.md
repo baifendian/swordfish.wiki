@@ -4,7 +4,7 @@
 * hive(1.2.1)
 * spark(1.6.3)
 * mysql(5.5+)
-* [datax](https://github.com/baifendian/DataX)
+* [baifendian-datax](https://github.com/baifendian/DataX)
 
 # 编译
 
