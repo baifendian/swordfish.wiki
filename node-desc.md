@@ -227,15 +227,11 @@ udfs 描述：
 
 > 说明：storm流任务，支持jar,SQL,shell 类型的任务。
 
-
-
-
 ## 5.1 storm jar 任务的参数信息
 > 使用storm jar方式提交任务
 
 | 参数             |     类型     | 是否必选 |           描述            | 说明                             |
 | -------------- | :--------: | :--: | :---------------------: | ------------------------------ |
-
 | type      |   enum   |  是   |         必须为 'JAR'          |                                |
 | topologyName      |   string   |  是   |         storm 任务名称         |                                |
 | stormParam      |   jsonObject   |  是   |         storm 任务配置          |                                |
@@ -280,7 +276,6 @@ stormParam 每个参数说明：
 
 | 参数             |     类型     | 是否必选 |           描述            | 说明                             |
 | -------------- | :--------: | :--: | :---------------------: | ------------------------------ |
-
 | type      |   enum   |  是   |         必须为 'SQL'          |                                |
 | topologyName      |   string   |  是   |         storm 任务名称         |                                |
 | stormParam      |   jsonObject   |  是   |         storm 任务配置          |    
@@ -322,7 +317,6 @@ stormParam 每个参数说明：
 
 | 参数             |     类型     | 是否必选 |           描述            | 说明                             |
 | -------------- | :--------: | :--: | :---------------------: | ------------------------------ |
-
 | type      |   enum   |  是   |         必须为 'SHELL'          |                                |
 | topologyName      |   string   |  是   |         storm 任务名称         |                                |
 | stormParam      |   jsonObject   |  是   |         storm 任务配置          |    
