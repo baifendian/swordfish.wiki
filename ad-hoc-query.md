@@ -130,7 +130,7 @@ results 说明：
         "queue": "others"
       }
     ]
-    Status: 200 Created
+    Status: 200 OK
 
 返回说明：
 
@@ -152,5 +152,5 @@ results 说明：
     DELETE    /projects/:project-name/adHoc/:adHoc-name
    
     Response:
-    Status: 200 Created
+    Status: 200 OK
 
