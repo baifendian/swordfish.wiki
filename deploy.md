@@ -4,7 +4,7 @@
 * hive(1.2.1)
 * spark(1.6.3)
 * mysql(5.5+)
-* [baifendian-datax](https://github.com/baifendian/DataX)
+* [datax](https://github.com/baifendian/DataX)
 
 # 编译
 
@@ -136,6 +136,8 @@ hdfs.impexp.basepath=/tmp/swordfish/impexp
 # HADOOP_HOME，PATH 等。
 # 另注意该文件存放路径需保证各执行用户有访问权限，且需要是绝对路径
 sf.env.file=/home/swordfish/.sf_env.sh
+# 编译的dataX所在的目录，非dataX源码目录。一般在编译后的源码包target/datax/datax内。
+dataxHome="/opt/udp/DataX/target/datax/datax"
 ```
 
 具体 sf.env.file 文件的示例(该文件需要具备 0755 权限，上一级目录需要是 0755，比如 chmod -R 0755 /home/swordfish/.sf_env.sh)：
@@ -258,7 +260,7 @@ executor.noderunner.threads=
 # 流任务运行运行线程大小
 executor.streaming.threads=
 
-# datax 的 home 目录
+# 编译的dataX所在的目录，非dataX源码目录。一般在编译后的源码包target/datax/datax内。
 executor.datax.home=
 ```
 
