@@ -221,31 +221,29 @@ udfs 描述：
                  --conf "stopwords=the,who,a,then" \
                  spark-wc-examples.jar /user/joe/wordcount/input /user/joe/wordcount/output
 
-
-
 # 5.STORM 任务的参数信息
 
-> 说明：storm流任务，支持jar,SQL,shell 类型的任务。
+> 说明：storm 流任务，支持 jar, sql, shell 类型的任务。
 
-## 5.1 storm jar 任务的参数信息
-> 使用storm jar方式提交任务
+## 5.1 jar 任务的参数信息
+> 使用 jar 方式提交任务
 
-| 参数             |     类型     | 是否必选 |           描述            | 说明                             |
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | -------------- | :--------: | :--: | :---------------------: | ------------------------------ |
-| type      |   enum   |  是   |         必须为 'JAR'          |                                |
-| topologyName      |   string   |  是   |         storm 任务名称         |                                |
-| stormParam      |   jsonObject   |  是   |         storm 任务配置          |                                |
+| type | enum | 是 | 必须为 'JAR' | |
+| topologyName | string | 是 | storm 任务名称 | |
+| stormParam | jsonObject | 是 | storm 任务配置 | |
 
 stormParam 每个参数说明：
 
-| 参数             |     类型     | 是否必选 |           描述            | 说明                             |
+| 参数             |     类型     | 是否必选 |           描述            | 说明 |
 | -------------- | :--------: | :--: | :---------------------: | ------------------------------ |
 | mainClass      |   string   |  是   |         同 `MR`          |                                |
 | mainJar        | jsonObject |  是   |         同 `MR`          |                                |
 | args           |   string   |  否  |         同 `MR`          | **这里支持变量替换**                   |
-| jars     | jsonArray |  否   |        依赖第三方jar包         | 这里对应 --jars                    |
-| artifacts          | string  |  否   |        设置mvn依赖          | 这里对应 --artifacts                   |
-| artifactRepositories | string  |  否   |       设置mvn中心仓库            | 这里对应 --artifactRepositories                    |
+| jars     | jsonArray |  否   |        依赖第三方 jar 包         | 这里对应 --jars                    |
+| artifacts          | string  |  否   |        设置 mvn 依赖          | 这里对应 --artifacts                   |
+| artifactRepositories | string  |  否   |       设置 mvn 中心仓库            | 这里对应 --artifactRepositories |
 
 配置示例：
 
@@ -270,9 +268,11 @@ stormParam 每个参数说明：
 
 上面的配置生成的语句为：
 
+```
 ./bin/storm jar storm-jar-examples.jar com.baifendian.spark.WordCount /user/joe/wordcount/input /user/joe/wordcount/output --jars "storm-utils.jar" --artifacts "redis.clients:jedis:2.9.0,org.apache.kafka:kafka_2.10:0.8.2.2^org.slf4j:slf4j-log4j12" --artifactRepositories "jboss-repository^http://repository.jboss.com/maven2,HDPRepo^http://repo.hortonworks.com/content/groups/public/"
+```
 
-## 5.2 storm sql 任务的参数信息
+## 5.2 sql 任务的参数信息
 
 | 参数             |     类型     | 是否必选 |           描述            | 说明                             |
 | -------------- | :--------: | :--: | :---------------------: | ------------------------------ |
@@ -284,10 +284,10 @@ stormParam 每个参数说明：
 
 | 参数             |     类型     | 是否必选 |           描述            | 说明                             |
 | -------------- | :--------: | :--: | :---------------------: | ------------------------------ |
-| sqlFile     |   jsonObject   |  是   |         sql文件          |                                |
-| jars     | jsonArray |  否   |        依赖第三方jar包         | 这里对应 --jars                    |
-| artifacts          | string  |  否   |        设置mvn依赖          | 这里对应 --artifacts                   |
-| artifactRepositories | string  |  否   |       设置mvn中心仓库            | 这里对应 --artifactRepositories                    |
+| sqlFile     |   jsonObject   |  是   |         sql 文件          |                                |
+| jars     | jsonArray |  否   |        依赖第三方 jar 包         | 这里对应 --jars                    |
+| artifacts          | string  |  否   |        设置 mvn 依赖          | 这里对应 --artifacts                   |
+| artifactRepositories | string  |  否   |       设置 mvn 中心仓库            | 这里对应 --artifactRepositories  |
 
 配置示例：
 
@@ -311,9 +311,11 @@ stormParam 每个参数说明：
 
 上面的配置生成的语句为：
 
+```
 ./bin/storm sql storm.sql  --jars "storm-udfs.jar" --artifacts "redis.clients:jedis:2.9.0,org.apache.kafka:kafka_2.10:0.8.2.2^org.slf4j:slf4j-log4j12" --artifactRepositories "jboss-repository^http://repository.jboss.com/maven2,HDPRepo^http://repo.hortonworks.com/content/groups/public/"
+```
 
-## 5.3 storm shell 任务的参数信息
+## 5.3 shell 任务的参数信息
 
 | 参数             |     类型     | 是否必选 |           描述            | 说明                             |
 | -------------- | :--------: | :--: | :---------------------: | ------------------------------ |
@@ -325,8 +327,8 @@ stormParam 每个参数说明：
 
 | 参数             |     类型     | 是否必选 |           描述            | 说明                             |
 | -------------- | :--------: | :--: | :---------------------: | ------------------------------ |
-| resources     |   jsonObject   |  是   |         资源文件zip压缩包          |                 注意这里的压缩包不要压缩到自建文件夹内               |
-| command     | string |  是   |        执行的shell命令        |                    |
+| resources     |   jsonObject   |  是   |  资源文件 zip 压缩包  |  注意这里的压缩包不要压缩到自建文件夹内 |
+| command     | string |  是   |        执行的 shell 命令        | |
 
 配置示例：
 
@@ -343,8 +345,9 @@ stormParam 每个参数说明：
 
 上面的配置生成的语句为：
 
+```
 storm shell resources/ python topology.py arg1 arg2
-
+```
 
 # 6.SHELL 任务的参数信息
 
