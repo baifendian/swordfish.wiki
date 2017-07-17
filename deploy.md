@@ -269,8 +269,8 @@ executor.datax.home=
 采用 install.sh 脚本，修改其中的变量信息，替换为正确的值。然后运行 install.sh:
 
 ```
-# 其中 -r true 表示会执行配置文件的变量替换，-r false 表示不会执行替换
-./install.sh -r <true|false>
+# 其中 -r true 表示会执行配置文件的变量替换，-r false 表示不会执行替换，-m module 表示部署具体的模块，其中 all 表示所有模块
+./install.sh -r <true|false> -m <all|web-server|master-server|exec-server>
 
 # 需要注意的是，这种方案不仅会完成配置，还会启停服务，缺点是该脚本只提供了部分的配置项替换。
 ```
