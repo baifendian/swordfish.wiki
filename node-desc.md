@@ -371,7 +371,7 @@ storm shell resources/ python topology.py arg1 arg2
 
 # 7.IMPEXP 任务的参数信息
 
-## 7.1.MYSQL 导入到 HIVE
+## 7.1 MYSQL 导入到 HIVE
 >说明：从 mysql 导入到 hive 表中。
 
 | 参数      |     类型     | 是否必选 |   描述    | 说明                  |
@@ -526,7 +526,7 @@ setting.errorLimit 字段配置说明：
 }
 ```
 
-## 7.2.MYSQL 导入到 HDFS
+## 7.2 MYSQL 导入到 HDFS
 
 >说明：从 mysql 导入到 HDFS。
 
