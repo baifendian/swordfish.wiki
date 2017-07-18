@@ -97,13 +97,14 @@ server.port=
 
 ```
 common/
-|-- base_config.properties
-|-- hadoop
-|   `-- hadoop.properties
-|-- hive
-|   `-- hive.properties
-|-- mail.properties
-`-- search.properties
+├── base_config.properties
+├── hadoop
+│   └── hadoop.properties
+├── hive
+│   └── hive.properties
+├── mail.properties
+├── search.properties
+└── storm.properties
 ```
 
 base_config.properties 中的重要配置：
@@ -178,6 +179,13 @@ hive.metastore.uris=
 
 # hive thrift 地址 
 hive.thrift.uris=
+```
+
+storm.properties重要配置说明：
+
+```
+#storm rest 服务地址
+storm.rest.url=
 ```
 
 * 3.配置 dao
