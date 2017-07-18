@@ -38,7 +38,7 @@
 | notifyType | enum | 否 | 报警类型 | `SUCCESS`-成功发，`FAILURE`-失败发，`ALL`-成功或失败都发，`NONE`-都不发默认是 `NONE` |
 | notifyMails | jsonArray | 否 | 报警邮箱列表 | 报警的邮件列表，如果 notifyType 不是 `NONE`，这个值是应该配置的 |
 | maxTryTimes | int | 否 | 失败重试次数 | 如果为 1 表示就运行一次, 默认为 1, 不重试 |
-| failurePolicy | enum | 否 | 失败之后的策略 | `END` 停止所有的 node 运行，`CONTINUE`-尽量执行，默认为 `END` |
+| failurePolicy | enum | 否 | 失败之后的策略 | `END` 停止所有的 node 运行，`CONTINUE`-尽量执行，默认为 `END`，尽量执行指的是如果依赖失败，则不会执行，如果依赖都成功，会继续执行，没有依赖也会执行 |
 | depWorkflows | jsonArray | 否 | 工作流的依赖关系 | 默认没有依赖，示例：`[{"projectName":"xxx", "workflowName":"yyy"}, ...]` |
 | depPolicy | enum | 否 | 工作流依赖执行的策略 | 默认是 `NO_DEP_PRE`，不依赖上一调度周期，`DEP_PRE` 表示依赖 |
 | timeout | int | 否 | 超时时间，超时则发邮件 | 单位: 秒, 默认为: 43200, 有效值 (0,43200] |
