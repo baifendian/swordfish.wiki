@@ -5,7 +5,7 @@
 >说明：手工执行一个工作流包括 "直接运行、补数据" 两种情况，对项目 "有执行权限的用户和项目所有者" 可以发起工作流的执行。这个工作流必须是配置过的。
 
     POST     /executors
-    Parameters: projectName={projectName}&workflowName={workflowName}&schedule={schedule}&execType={execType}&nodeName={nodeName}&nodeDep={nodeDep}&notifyType={notifyType}&notifyMails={notifyMails}&timeout={timeout}
+    Parameters: projectName={projectName}&workflowName={workflowName}&schedule={schedule}&execType={execType}&nodeName={nodeName}&nodeDep={nodeDep}&notifyType={notifyType}&failurePolicy={failurePolicy}&notifyMails={notifyMails}&timeout={timeout}
 
     Response:
     Status: 201 Created
@@ -21,6 +21,7 @@
 | workflowName | string | 是 | 工作流名称 | |
 | schedule | jsonObject | 否 | 调度周期信息 | 补数据场景使用，见: [[调度参数说明|scheduler#toc0]] |
 | execType | enum | 是 | 运行类型 | `DIRECT`-直接运行, `COMPLEMENT_DATA`-补数据 |
+| failurePolicy | enum | 否 | 失败之后的策略 | `END` 停止所有的 node 运行，`CONTINUE`-尽量执行，默认为 `END` |
 | nodeName | string | 否 | 节点名称 | 表示执行的节点名称, 为空表示执行所有的工作流 |
 | nodeDep | enum | 否 | 节点依赖类型 | `NODE_ONLY`-仅节点，`NODE_POST`-节点及后续，`NODE_PRE`-节点及前续，默认是 `NODE_ONLY` |
 | notifyType | enum | 否 | 报警类型 | |
@@ -39,7 +40,7 @@
 
     POST     /executors/direct
     Content-Type 使用：multipart/form-data
-    Parameters: projectName={projectName}&workflowName={workflowName}&proxyUser={proxyUser}&queue={queue}&data={data}&file={zipfile}&notifyType={notifyType}&notifyMails={notifyMails}&timeout={timeout}&extras={extras}
+    Parameters: projectName={projectName}&workflowName={workflowName}&proxyUser={proxyUser}&queue={queue}&data={data}&file={zipfile}&failurePolicy={failurePolicy}&notifyType={notifyType}&notifyMails={notifyMails}&timeout={timeout}&extras={extras}
 
     Response:
     Status: 201 Created
