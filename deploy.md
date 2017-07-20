@@ -81,7 +81,8 @@ swordfish  ALL=(ALL)       NOPASSWD: NOPASSWD: ALL
 #Default requiretty
 ```
 
-# 服务配置-方案一
+# 服务配置
+## 方案一
 
 > 说明：配置文件位于 {swordfish_source_code_home}/target/swordfish-all-{version}/conf 下面。
 
@@ -273,7 +274,7 @@ executor.streaming.threads=
 executor.datax.home=
 ```
 
-# 服务配置-方案二
+## 方案二
 
 采用 install.sh 脚本，修改其中的变量信息，替换为正确的值。然后运行 install.sh:
 
