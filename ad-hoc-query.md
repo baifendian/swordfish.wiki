@@ -19,7 +19,7 @@
 | limit | int | 否 | 查询结果数| 默认为：1000, 有效值 (0,5000] |
 | proxyUser | string | 是 | 执行的代理用户 | |
 | queue | string | 是 | 执行的队列 | |
-| type | enum | 是 | 即席查询的类型，支持HIVE,SPARK | |
+| type | enum | 是 | 即席查询的类型，支持 HIVE, SPARK, PHOENIX | |
 | udfs | jsonArray | 否 | 用到的用户自定义函数 | 参考: [[任务描述| node desc]] 中涉及的 udfs |
 | timeout | int | 否 | 超时时间 | 单位: 秒, 默认为: 43200, 有效值 (0, 43200] |
 
@@ -140,7 +140,7 @@ results 说明：
 | startTime | long | 是 | 起始时间 |  |
 | endTime | long | 是 | 结束时间 |  |
 | stms | string | 是 | 具体的语句 |  |
-| type | enum | 是 | 即席查询的类型，HIVE,SPARK |  |
+| type | enum | 是 | 即席查询的类型 |  |
 | status | enum | 是 | 执行的状态 |  |
 | proxyUser | string | 是 | 执行的代理用户 |  |
 | queue | string | 是 | 执行队列 |  |
@@ -153,4 +153,3 @@ results 说明：
    
     Response:
     Status: 200 OK
-
