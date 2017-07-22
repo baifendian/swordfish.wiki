@@ -77,7 +77,7 @@
 | :-------------: | :-------------: | ------------ |
 | `${sf.system.bizdate}` | 日常调度实例定时的定时时间前一天，格式为 `yyyyMMdd`，补数据时，该日期 +1 | |
 | `${sf.system.bizcurdate}` | 日常调度实例定时的定时时间，格式为 `yyyyMMdd`，补数据时，该日期 +1 | |
-| `${sf.system.cyctime}` | 日常调度实例定时的定时时间，格式为 `yyyyMMddHHmmss`，补数据时，该日期 +1 | |
+| `${sf.system.cyctime}` | 日常调度实例定时的定时时间，格式为 `yyyyMMddHHmmss` | |
 
 # 2.自定义参数
 
