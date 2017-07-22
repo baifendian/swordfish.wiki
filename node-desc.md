@@ -3,12 +3,11 @@
 当前支持的任务类型包括：
 
 * MR: map-reduce
-* HQL: hive-sql
-* PRESTO
+* HQL: 执行引擎包括 hive, spark, phoenix
 * SPARK: spark 批任务
 * SPARK_STREAMING: spark 流任务
 * STORM：storm 流任务
-* SHELL
+* SHELL：shell 任务
 * IMPEXP: 导入导出任务，将外部数据导入数仓或将数仓数据导出到外部。
 * VIRTUAL: 无实际意义，用于做节点间的依赖同步
 
@@ -111,6 +110,7 @@ files/archives 说明：
 | 参数   |    类型     | 是否必选 |     描述     | 说明                      |
 | ---- | :-------: | :--: | :--------: | ----------------------- |
 | sql  |  string   |  是   | sql 语句原始内容 | **这里支持变量替换**            |
+| type |  enum     |  否   | sql 执行引擎的类型, 支持 HIVE, PHOENIX， SPARK | 默认为 "HIVE" |
 | udfs | jsonArray |  否   |  自定义函数描述   | 可能用到自定义函数，这里描述了用到的自定义函数 |
 
 udfs 描述：
@@ -127,6 +127,7 @@ udfs 描述：
 
     {
       "sql": "xxx", 
+      "type": "HIVE",
       "udfs": [{
           "func": "upper",
           "className": "com.baifendian.example.UpperUtils",
@@ -137,11 +138,7 @@ udfs 描述：
         }]
     }
 
-# 3.PRESTO 任务的参数信息
-
-**待定**
-
-# 4.SPARK/SPARK_STREAMING 任务的参数信息
+# 3.SPARK/SPARK_STREAMING 任务的参数信息
 
 >说明：spark 是完成批处理任务的，spark-streaming 是完成流式任务的，它们的参数配置信息是一样的。
 
@@ -221,11 +218,11 @@ udfs 描述：
                  --conf "stopwords=the,who,a,then" \
                  spark-wc-examples.jar /user/joe/wordcount/input /user/joe/wordcount/output
 
-# 5.STORM 任务的参数信息
+# 4.STORM 任务的参数信息
 
 > 说明：storm 流任务，支持 jar, sql, shell 类型的任务。
 
-## 5.1 jar 任务的参数信息
+## 4.1 jar 任务的参数信息
 > 使用 jar 方式提交任务
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
@@ -272,7 +269,7 @@ stormParam 每个参数说明：
 ./bin/storm jar storm-jar-examples.jar com.baifendian.spark.WordCount /user/joe/wordcount/input /user/joe/wordcount/output --jars "storm-utils.jar" --artifacts "redis.clients:jedis:2.9.0,org.apache.kafka:kafka_2.10:0.8.2.2^org.slf4j:slf4j-log4j12" --artifactRepositories "jboss-repository^http://repository.jboss.com/maven2,HDPRepo^http://repo.hortonworks.com/content/groups/public/"
 ```
 
-## 5.2 sql 任务的参数信息
+## 4.2 sql 任务的参数信息
 
 | 参数             |     类型     | 是否必选 |           描述            | 说明                             |
 | -------------- | :--------: | :--: | :---------------------: | ------------------------------ |
@@ -315,41 +312,7 @@ stormParam 每个参数说明：
 ./bin/storm sql storm.sql  --jars "storm-udfs.jar" --artifacts "redis.clients:jedis:2.9.0,org.apache.kafka:kafka_2.10:0.8.2.2^org.slf4j:slf4j-log4j12" --artifactRepositories "jboss-repository^http://repository.jboss.com/maven2,HDPRepo^http://repo.hortonworks.com/content/groups/public/"
 ```
 
-## 5.3 shell 任务的参数信息
-
-| 参数             |     类型     | 是否必选 |           描述            | 说明                             |
-| -------------- | :--------: | :--: | :---------------------: | ------------------------------ |
-| type      |   enum   |  是   |         必须为 'SHELL'          |                                |
-| topologyName      |   string   |  是   |         storm 任务名称         |                                |
-| stormParam      |   jsonObject   |  是   |         storm 任务配置          |    
-
-stormParam 每个参数说明：
-
-| 参数             |     类型     | 是否必选 |           描述            | 说明                             |
-| -------------- | :--------: | :--: | :---------------------: | ------------------------------ |
-| resources     |   jsonObject   |  是   |  资源文件 zip 压缩包  |  注意这里的压缩包不要压缩到自建文件夹内 |
-| command     | string |  是   |        执行的 shell 命令        | |
-
-配置示例：
-
-```
-{
-  "mainClass": "com.baifendian.spark.WordCount",
-  "resources": {
-    "scope": "PROJECT",
-    "res": "storm.zip"
-  },
-  "command": "python topology.py",
-}
-```
-
-上面的配置生成的语句为：
-
-```
-storm shell resources/ python topology.py arg1 arg2
-```
-
-# 6.SHELL 任务的参数信息
+# 5.SHELL 任务的参数信息
 
 >说明：shell 任务是一种非常灵活的任务类型，用户可以在 shell 中完成完成很多原生没有提供的工作，比如运行一个 java/python 查询，甚至是完成一个 mr 或者 spark 任务的提交。
 
@@ -369,9 +332,9 @@ storm shell resources/ python topology.py arg1 arg2
       ]
     }
 
-# 7.IMPEXP 任务的参数信息
+# 6.IMPEXP 任务的参数信息
 
-## 7.1 MYSQL 导入到 HIVE
+## 6.1 MYSQL 导入到 HIVE
 >说明：从 mysql 导入到 hive 表中。
 
 | 参数      |     类型     | 是否必选 |   描述    | 说明                  |
@@ -526,7 +489,7 @@ setting.errorLimit 字段配置说明：
 }
 ```
 
-## 7.2 MYSQL 导入到 HDFS
+## 6.2 MYSQL 导入到 HDFS
 
 >说明：从 mysql 导入到 HDFS。
 
@@ -647,7 +610,7 @@ setting 参考mysql 导入到 hive
 }
  ```
 
-## 7.3 HIVE 导出到 MYSQL
+## 6.3 HIVE 导出到 MYSQL
 
 >说明：从 HIVE 导出到 mysql 表中。
 
@@ -693,6 +656,7 @@ writer 中的字段说明：
 | tinyblob, mediumblob, blob, longblob, varbinary |             不支持             |      |
 
 配置示例：
+
 ```
 {
   "name": "HIVE_TO_MYSQL",
@@ -743,8 +707,7 @@ writer 中的字段说明：
 }
 ```
 
-
-## 7.4 HIVE 导出到 MONGODB
+## 6.4 HIVE 导出到 MONGODB
 
 >说明：从 HIVE 导出到 MONGODB 表中。
 
@@ -837,7 +800,7 @@ column 配置字段说明：
 }
 ```
 
-## 7.5 File 导入到 Hive 任务的参数信息
+## 6.5 File 导入到 Hive 任务的参数信息
 
 >说明：从 FILE 导入到 HIVE 表中。
 
@@ -879,7 +842,7 @@ write配置参考mysql写hive
 | DATE,TIMESTAMP                 |       DATE,TIMESTAMP        |      |
 | BOOLEAN                        |           BOOLEAN           |      |
 
-# 8.VIRTUAL 任务的参数信息
+# 7.VIRTUAL 任务的参数信息
 
 >说明：该任务类型实际上是作为依赖使用，比如在一个 DAG 中，任务 `D、E` 需要依赖 `A、B、C` 完成，这个时候可以配置一个虚拟结点 `V` 依赖 `A、B、C`，而 `D、E` 只需要依赖 `V` 即可。
 
