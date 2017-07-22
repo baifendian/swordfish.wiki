@@ -19,7 +19,7 @@
 | limit | int | 否 | 查询结果数| 默认为：1000, 有效值 (0,5000] |
 | proxyUser | string | 是 | 执行的代理用户 | |
 | queue | string | 是 | 执行的队列 | |
-| type | enum | 是 | 即席查询的类型，支持 HIVE, SPARK, PHOENIX | |
+| type | enum | 否 | 即席查询的类型，支持 HIVE, SPARK, PHOENIX | 默认是 HIVE |
 | udfs | jsonArray | 否 | 用到的用户自定义函数 | 参考: [[任务描述| node desc]] 中涉及的 udfs |
 | timeout | int | 否 | 超时时间 | 单位: 秒, 默认为: 43200, 有效值 (0, 43200] |
 
