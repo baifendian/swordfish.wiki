@@ -118,7 +118,7 @@
 * `$[month_end(yyyyMMdd,-N)]`：月末，N 为 0 表示月末，为其它正数，表示相对于月末的偏移，比如 `$[month_begin(yyyyMMdd, -1)]` 表示当月最后一天往前推一天。
 * `$[week_begin(yyyyMMdd,N)]`：表示的是周的逻辑，推理逻辑同上。
 * `$[week_end(yyyyMMdd,-N)]`：表示的是周的逻辑，推理逻辑同上。
-* `$[timestamp(...)]`：其中 `...` 表示的是格式 yyyyMMddHHmmss，比如 `$[timestamp(yyyyMMddHHmmss-N/24/60)]`、`$[timestamp(week_begin(yyyyMMddHHmmss,N))]` 等。
+* `$[timestamp(...)]`：其中 `...` 表示的是格式 yyyyMMddHHmmss，比如 `$[timestamp(yyyyMMddHHmmss-N/24/60)]`、`$[timestamp(week_begin(yyyyMMddHHmmss,N))]` 等，注意参数如 `yyyyMMddHHmmss-N/24/60` 不能写成 `$[yyyyMMddHHmmss-N/24/60]`，这里会自动的解析，也就是说，不支持 $[...] 里面嵌套 $[] 的形式。
  
 例如，自定义参数配置如下：
 
