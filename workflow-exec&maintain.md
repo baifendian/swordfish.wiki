@@ -115,6 +115,7 @@ executions 说明：
 | endTime | long | 否 | 执行的结束时间 | |
 | duration | int | 否 | 运行时长（单位为: 秒） | |
 | submitUser | string | 是 | 提交用户名称 | |
+| scheduleTime | long | 否 | 调度时间 | |
 | proxyUser | string | 是 | 执行的代理用户 | |
 | queue | string | 是 | 执行的队列 | |
 | status | int | 否 | 运行状态 | |
