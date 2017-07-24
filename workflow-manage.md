@@ -181,7 +181,7 @@ nodes 中每个结点参数描述如下：
       
     Response:
     Status: 200 OK
-    [
+ 
       {
         "name": "bdi_base_workflow",
         "desc": "bdi基础数据加工工作流",
@@ -196,7 +196,7 @@ nodes 中每个结点参数描述如下：
         "owner": "bdi_user",
         "extras": {...}
       }
-    ]
+
 
 # 8.单个资源文件的下载
 
