@@ -28,13 +28,13 @@
         "date": 1468392778000,
         "info": {
           "init": 1,
-          "waiting_dep": 1,
-          "waiting_res": 1,
+          "waitingDep": 1,
+          "waitingRes": 1,
           "running": 10,
           "success": 1,
           "kill": 1,
           "failed": 0,
-          "dep_failed": 0,
+          "depFailed": 0,
           "total": 15
         }
       }
