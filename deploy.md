@@ -186,8 +186,11 @@ hive.thrift.uris=
 storm.properties重要配置说明：
 
 ```
-#storm rest 服务地址
+# storm rest api
 storm.rest.url=
+
+# storm status api
+storm.rest.topology=/topology.html?id=
 ```
 
 * 3.配置 dao
