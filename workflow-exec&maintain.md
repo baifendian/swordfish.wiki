@@ -101,7 +101,7 @@
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | total | int | 是 | 记录总数 |  |
 | length | int | 是 | 当前记录数 |  |
-| executions | jsonArray | 是 | 具体的执行结果，是一个 jsonArray |  |
+| executions | jsonArray | 是 | 具体的执行结果，是一个 jsonArray | 注意返回结果根据 startTime 倒序排序 |
 
 executions 说明：
 
