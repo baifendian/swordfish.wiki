@@ -151,12 +151,14 @@ export HADOOP_CONF_DIR=/home/bfd_hz/hadoop/etc/hadoop/
 
 export SPARK_HOME=/home/bfd_hz/spark
 
+export STORM_HOME=/home/bfd_hz/storm
+
 export PYTHON_HOME=/opt/Python-2.7
 export JAVA_HOME=/opt/java
 
 export HIVE_HOME=/home/bfd_hz/hive
 
-export PATH=$HIVE_HOME/bin:$HADOOP_HOME/bin:$SPARK_HOME/bin:$JAVA_HOME/bin:$PYTHON_HOME/bin/:$PATH
+export PATH=$HIVE_HOME/bin:$HADOOP_HOME/bin:$SPARK_HOME/bin:$JAVA_HOME/bin:$PYTHON_HOME/bin/:$STORM_HOME/bin:$PATH
 ```
 
 hadoop/hadoop.properties 配置说明：需要将相关的 hadoop 访问地址改为正确的地址。
