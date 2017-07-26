@@ -83,9 +83,7 @@ swordfish  ALL=(ALL)       NOPASSWD: NOPASSWD: ALL
 
 # 服务配置
 ## 方案一
-
 > 说明：配置文件位于 {swordfish_source_code_home}/target/swordfish-all-{version}/conf 下面。
-
 
 * 1.配置 application.properties
 
@@ -138,9 +136,6 @@ hdfs.impexp.basepath=/tmp/swordfish/impexp
 # HADOOP_HOME，PATH 等。
 # 另注意该文件存放路径需保证各执行用户有访问权限，且需要是绝对路径
 sf.env.file=/home/swordfish/.sf_env.sh
-
-# 编译的dataX所在的目录，非dataX源码目录。一般在编译后的源码包target/datax/datax内
-dataxHome="/opt/udp/DataX/target/datax/datax"
 ```
 
 具体 sf.env.file 文件的示例(该文件需要具备 0755 权限，上一级目录需要是 0755，比如 chmod -R 0755 /home/swordfish/.sf_env.sh)：
