@@ -403,11 +403,41 @@ bin/logstash -f swordfish-pipeline.conf &
 参考使用 [python client](https://github.com/baifendian/swordfish/wiki/python-client)
 
 # FAQ
-
-* 服务启动失败
-
+1. **服务启动失败**<br/>
 可能是端口重复导致，请检测一下端口是否被占用。
 
-* master-server 启动失败
-
+1. **master-server 启动失败**<br/>
 检查一下数据库中的表 `master_server`，看是否具有记录，如果记录中的 ip:port 和当前启动的 `master_server` 不一致，则需要删除数据库中的记录，或者修改为一致的。
+
+1. **数据库的配置需要注意什么**<br/>
+数据库的配置一定要注意编码，编码不要用 utf-8，而是 utf8mb4，实际上 utf8mb4 是 utf8 的超集，不会对业务系统产生影响，它的出现是为了兼容四字节的 unicode。
+
+1. **提交的工作流，在执行的时候会以什么账号运行**<br/>
+代理账号执行，也就是 API 中的 `proxyUser` 字段。
+
+1. **部署账号为什么需要 sudo 免秘钥的权限**<br/>
+因为系统运行的时候，是采用代理用户执行的，如果代理用户不存在，则会创建用户，系统切换到代理账号执行，是需要具有 sudo 免秘钥权限的。
+
+1. **禁用用户列表的配置 `prohibit.user.list` 有什么作用**<br/>
+因为系统是以代理账号运行，但是我们希望在执行工作流的时候，能保证系统安全，所以有一个禁用用户列表，比如，我们不希望能够代理 root 账号执行，就需要配置 `prohibit.user.list=root`，如果还需要加上其它用户，可以以逗号分隔多个用户，比如 `root,swordfish`。
+
+1. **系统用到的本地和 hdfs 目录都有什么作用，需要什么权限**<br/>
+系统在运行过程中，会生成一个本地执行目录，另外，在上传、下载 API 中，会用到本地和 hdfs 的目录，以及生成 udf 函数，执行工作流的导入导出等，都需要具有相应的目录权限，除了导入导出需要 0777 权限，其它的操作是以部署账号执行的，所以部署系统的用户需要对这些目录具备读、写权限。
+
+1. **系统如何支持容灾和负载均衡的**<br/>
+系统分为 web-server，master-server，exec-server，其中 web-server，exec-server 是可以多台部署，支持高可用，但是 master-server 在当前设计中存在单点故障，exec-server 是实际执行任务的服务，多个 exec-server 的负载均衡采用的是随机策略，也就是说一个任务（工作流、流任务、即席任务等）的执行会随机发送到一个 exec-server 中去。
+
+1. **工作流日志是怎么收集的**<br/>
+通过 ELK 技术栈，日志保存在 ElasticSearch 中。
+
+1. **工作流支持哪些类型**<br/>
+具体请参见 [任务类型描述](https://github.com/baifendian/swordfish/wiki/node-desc)。
+
+1. **流任务支持哪些类型**<br/>
+具体请参见 [任务类型描述](https://github.com/baifendian/swordfish/wiki/node-desc)。
+
+1. **系统为什么会依赖 [DataX](https://github.com/baifendian/DataX)**<br/>
+实际上，在 `IMPEXP` 任务类型中，采用了 DataX，但是如果用户不创建该任务类型，是可以不安装 DataX 的。如果用到了 DataX，需要配置 `worker.properties` 文件中的 `executor.datax.home` 参数。
+
+1. **构建工作流的时候，结点可以是流任务类型吗**<br/>
+不可以，流任务的运行机制和普通的工作流不一样，所以构建工作流的 DAG 的时候，结点类型不可以是 流任务类型。
