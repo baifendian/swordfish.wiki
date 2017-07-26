@@ -136,6 +136,9 @@ hdfs.impexp.basepath=/tmp/swordfish/impexp
 # HADOOP_HOME，PATH 等。
 # 另注意该文件存放路径需保证各执行用户有访问权限，且需要是绝对路径
 sf.env.file=/home/swordfish/.sf_env.sh
+
+# 是否是开发模式，true 表示在开发模式下，系统会保留临时文件，生产环境不建议开启
+develop.mode=false
 ```
 
 具体 sf.env.file 文件的示例(该文件需要具备 0755 权限，上一级目录需要是 0755，比如 chmod -R 0755 /home/swordfish/.sf_env.sh)：
