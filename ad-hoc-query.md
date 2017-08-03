@@ -28,7 +28,7 @@
 > 说明：获取即席查询的日志，对项目 "有执行权限的用户和项目所有者" 可以获取即席查询日志。
 
     GET /adHoc/:execId/logs?
-    Parameters: index={index}&from={from}&size={size}
+    Parameters: index={index}&from={from}&size={size}&query={query-string}
 
     Response:
     Status: 200 OK
@@ -46,6 +46,7 @@
 | index | int | 是 | sql 的序号 | |
 | from | int | 否 | 起始记录行（注意：不是页行）| 默认 0, 有效值 (0, max-int] |
 | size | int | 否 | 请求多少个日志 | 默认是：100, 有效值 (0, 1000] |
+| query | string | 否 | 查询串 | |
 
 返回说明：
 
