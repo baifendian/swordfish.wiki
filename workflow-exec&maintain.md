@@ -192,7 +192,7 @@ data/nodes 说明：
 >说明：查询节点的运行日志，所属项目 "有执行权限的用户和项目所有者可以查询"。
 
     GET /executors/:jobId/logs
-    Parameters: from={from}&size={size}
+    Parameters: from={from}&size={size}&query={query-string}
 
     Response:
     Status: 200 OK
@@ -209,6 +209,7 @@ data/nodes 说明：
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
 | from | int | 否 | 起始记录行（注意：不是页行）| 默认 0, 有效值 (0, max-int] |
 | size | int | 否 | 请求多少个日志 | 默认是：100, 有效值 (0, 1000] |
+| query | string | 否 | 查询信息 | |
 
 返回参数说明：
 
