@@ -277,6 +277,12 @@ executor.streaming.threads=
 executor.datax.home=
 ```
 
+* 6. 超时注意项
+
+```
+${master.heartbeat.check.interval} + ${executor.heartbeat.interval} + 9 <= ${master.heartbeat.timeout.interval}
+```
+
 ## 方案二
 
 采用 install.sh 脚本，修改其中的变量信息，替换为正确的值。然后运行 install.sh:
