@@ -293,8 +293,10 @@ executor.datax.home=
 有一个设置超时的配置，必须满足一个条件，如下所示：
 
 ```
-${master.heartbeat.check.interval} + ${executor.heartbeat.interval} + 9 <= ${master.heartbeat.timeout.interval}
+${master.heartbeat.check.interval} + ${executor.heartbeat.interval} + 14 <= ${master.heartbeat.timeout.interval}
 ```
+
+解释一下 14，14 表示的是 3 次重试时间（每次间隔 3 秒），以及服务器之间时钟差 5 秒，共计 14 秒。
 
 # 启停
 * 1.启停 API
