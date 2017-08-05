@@ -176,7 +176,7 @@ es.cluster.name =
 hive/hive.properties 重要配置说明：
 
 ```
-# hive metastore 地址，使用metastore server时配置
+# hive metastore 地址，使用 metastore server 时配置
 hive.metastore.uris=
 
 # hive thrift 地址 
@@ -223,10 +223,10 @@ masterToWorker.failRetry.count=
 # master 请求 worker 的工作流队列大小的最大值
 masterToWorker.executionFlow.queueSize=
 
-# master 心跳检查间隔, 配置的要小于等于 master.heartbeat.timeout.interval
+# master 心跳检查间隔
 master.heartbeat.check.interval=
 
-# master 心跳超时间隔, 注意要配置的比executor.heartbeat.interval 稍长点
+# master 心跳超时间隔
 master.heartbeat.timeout.interval=
 
 # master 启动端口
@@ -293,10 +293,8 @@ executor.datax.home=
 有一个设置超时的配置，必须满足一个条件，如下所示：
 
 ```
-${master.heartbeat.check.interval} + ${executor.heartbeat.interval} + 14 <= ${master.heartbeat.timeout.interval}
+${executor.heartbeat.interval} + 18 <= ${master.heartbeat.timeout.interval}
 ```
-
-解释一下 14，14 表示的是 3 次重试时间（每次间隔 3 秒），以及服务器之间时钟差 5 秒，共计 14 秒。
 
 # 启停
 * 1.启停 API
