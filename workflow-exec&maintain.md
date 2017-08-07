@@ -76,7 +76,7 @@
           "submitUser": "the user of submit workflow",
           "proxyUser": "bdi",
           "queue": "myqueue",
-          "status": 2,
+          "status": [2,3],
           "owner": "the owner of the workflow",
           "extras": {...}
         }
