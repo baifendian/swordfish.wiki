@@ -21,6 +21,7 @@
           "kill": 1,
           "failed": 0,
           "depFailed": 0,
+          "inactive": 0,
           "total":15
         }
       },
@@ -35,6 +36,7 @@
           "kill": 1,
           "failed": 0,
           "depFailed": 0,
+          "inactive": 0,
           "total": 15
         }
       }
@@ -67,6 +69,7 @@ info 结构说明：
 | kill | int | 是 | kill 的任务数 | |
 | failed | int | 是 | 失败的任务数 | |
 | depFailed | int | 是 | 依赖失败的任务数 | |
+| inactive | int | 是 | 暂停的任务数 | |
 | total | int | 是 | 总任务数 | |
 
 # 2.统计某天的分小时级别的任务运行状态
@@ -90,6 +93,7 @@ info 结构说明：
           "kill": 1,
           "failed": 0,
           "depFailed": 0,
+          "inactive": 0,
           "total": 15
         }
       },
@@ -104,6 +108,7 @@ info 结构说明：
           "kill": 1,
           "failed": 0,
           "depFailed": 0,
+          "inactive": 0,
           "total": 15
         }
       }
