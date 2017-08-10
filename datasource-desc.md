@@ -7,6 +7,7 @@
 * MONGODB
 * HBASE
 * FTP
+* POSTGRE
 
 # 1.MYSQL 的数据源结构
 
@@ -116,4 +117,24 @@
       "port":21,
       "user":"ftpuser",
       "password":"ftppassword"
+    }
+
+# 6.POSTGRE 的数据源结构
+
+>说明：这里主要描述了 postgresql 的连接参数。
+
+| 参数 | 类型 | 是否必选 | 描述 | 说明 |
+| ------------ | :-------------: | :-------------: | :-------------: | ------------- |
+| address | string | 是 | 数据源的 jdbc 地址 | jdbc:postgresql://{ip-address}:{port} |
+| database | string | 是 | 该数据源对应的数据库名 | test |
+| user | string | 是 | 数据库对应的用户名 | root |
+| password | string | 是 | 数据库对应的密码 | 123456 |
+
+示例：
+
+    {
+      "address": "jdbc:mysql://host:3306",
+      "database": "test",
+      "user": "root",
+      "password": "123456",
     }
