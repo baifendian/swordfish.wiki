@@ -17,6 +17,7 @@ swordfish 的目标是提供一个分布式的调度框架，能够支持各种�
 * API 是具有版本的，客户端访问需要在 `Accept` 中加入版本号，比如：`Accept: xxx; version=1.0`
 * 返回日期字段的格式为13位的毫秒时间戳，如：`1490087250094`
 * 任务运行的代理用户不能为 root 等用户，具体可以参见配置 `common/base_config.properties` 中的 `prohibit.user.list`
+* 所有任务的最大超时时间(timeout 字段)为 86400
 
 # 关于枚举字段的一些说明
 * 枚举都用大写，比如 `NO_DEP_PRE`, `DEP_PRE ` 等，在涉及状态的时候用整数而非字符串
