@@ -82,6 +82,8 @@ swordfish  ALL=(ALL)       NOPASSWD: NOPASSWD: ALL
 ```
 
 # 服务配置
+> 注意：部署 swordfish 的各个服务器之间，应进行时钟的同步。
+
 ## 方案一
 > 说明：配置文件位于 {swordfish_source_code_home}/target/swordfish-all-{version}/conf 下面。
 
