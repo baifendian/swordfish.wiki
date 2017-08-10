@@ -21,7 +21,7 @@
 | queue | string | 是 | 执行的队列 | |
 | type | enum | 否 | 即席查询的类型，支持 HIVE, SPARK, PHOENIX | 默认是 HIVE |
 | udfs | jsonArray | 否 | 用到的用户自定义函数 | 参考: [[任务描述| node desc]] 中涉及的 udfs |
-| timeout | int | 否 | 超时时间 | 单位: 秒, 默认为: 43200, 有效值 (0, 43200] |
+| timeout | int | 否 | 超时时间 | 单位: 秒 |
 
 # 2.获取即席查询日志
 
