@@ -1,6 +1,6 @@
 本文档主要说明任务结点中，导入导出任务的相关协议。
 
-# 1 MySQL 导入到 HIVE
+# 1. MySQL 导入到 HIVE
 >说明：从 mysql 导入到 hive 表中。
 
 | 参数      |     类型     | 是否必选 |   描述    | 说明                  |
@@ -496,7 +496,7 @@ reader column配置参数详解
 | type       |  enum  |  是   |  字段类型   | 如果是常量或者是函数，请使用其他类型OTHER，srcColumn不支持OTHER类型 |
 | dateFormat | string |  否   | 时间格式化字段 | 如果是date类型，请指定时间格式化方式，默认为yyyy-MM-dd       |
 
-write配置参考mysql写hive
+write 配置参考 mysql 写 hive
 
 支持的类型转换
 
@@ -626,3 +626,9 @@ mysql 类型到 hive 类型的转换支持列表
   }
 }
 ```
+
+# 7 POSTGRES 导入到 HDFS
+
+
+# 8 HIVE 导出到 POSTGRES
+
