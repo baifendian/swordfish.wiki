@@ -333,7 +333,7 @@ stormParam 每个参数说明：
     }
 
 # 6.IMPEXP 任务的参数信息
-参见: [导入导出](import and export)
+参见: [[导入导出|import and export]]
 
 # 7.VIRTUAL 任务的参数信息
 
