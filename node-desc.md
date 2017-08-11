@@ -842,6 +842,126 @@ write配置参考mysql写hive
 | DATE,TIMESTAMP                 |       DATE,TIMESTAMP        |      |
 | BOOLEAN                        |           BOOLEAN           |      |
 
+## 6.6 POSTGRE 导入到 HIVE
+>说明：从 mysql 导入到 hive 表中。
+
+| 参数      |     类型     | 是否必选 |   描述    | 说明                  |
+| ------- | :--------: | :--: | :-----: | ------------------- |
+| type    |   string   |  是   | 导入导出的类型 | 必须是 "POSTGRE_TO_HIVE" |
+| reader  | jsonObject |  是   |  读规则参数  |                     |
+| writer  | jsonObject |  是   |  写规则参数  |                     |
+| setting | jsonObject |  是   | 其他导入规则  |                     |
+
+reader 中每个元素说明如下：
+
+| 参数         |   类型   | 是否必选 |                    描述                    | 说明                                       |
+| ---------- | :----: | :--: | :--------------------------------------: | ---------------------------------------- |
+| datasource | string |  是   |                  数据源名称                   |                                          |
+| table      | array  |  是   | 需要导入的表列表，可以是多张表，但是必须相同的schema结构,支持动态规则 test_$[yyyyMMdd]，关于自定义参数相关内容，详见：[[参数说明 | parameter desc]]                         |
+| splitPk    | string |  否   |               根据指定字段进行数据分片               | 目前只支持整形的分片，建议使用主键                        |
+| where      | string |  否   |                   筛选条件                   | 不需要要写where，不支持limit等，只支持合法的where语句       |
+| querySql   | string |  否   |                   查询语句                   | 如果需要做复杂查询，这里可以指定查询语句                     |
+| column     | array  |  是   |                 需要读取的字段                  | 支持常量配置，用户需要按照PostgreSQL语法格式: ["id", "'hello'::varchar", "true", "2.5::real", "power(2,3)"] id为普通列名，'hello'::varchar为字符串常量，true为布尔值，2.5为浮点数, power(2,3)为函数。|
+
+writer 中每个元素说明见 mysql to hive
+
+
+mysql 类型到 hive 类型的转换支持列表
+
+| postgresql 类型                                 |         支持的 hive 类型         | 说明   |
+| ---------------------------------------- | :-------------------------: | ---- |
+| bigint, bigserial, integer, smallint, serial | TINYINT,SMALLINT,INT,BIGINT |      |
+| double precision, money, numeric, real |        FLOAT,DOUBLE         |      |
+| varchar, char, text, bit, inet |     STRING,VARCHAR,CHAR     |      |
+| date, time, timestamp         |       DATE,TIMESTAMP        |      |
+| bool                               |           BOOLEAN           |      |
+| bytea |             不支持             |      |
+
+配置示例：
+
+```
+{
+  "reader": {
+    "column": [
+      "`id`",
+      "`name`",
+      "`email`",
+      "`desc`",
+      "`phone`",
+      "`password`",
+      "`role`",
+      "`proxy_users`",
+      "`create_time`",
+      "`modify_time`"
+    ],
+    "datasource": "test11",
+    "table": [
+      "table1",
+      "table2"
+    ],
+    "splitPk": false,
+    "where": "id > 0"
+  },
+  "writer": {
+    "database": "test",
+    "table": "table",
+    "writeMode": "append",
+    "column": [
+      {
+        "name": "id",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "name",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "email",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "desc",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "phone",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "password",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "role",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "proxy_users",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "create_time",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "modify_time",
+        "type": "VARCHAR"
+      }
+    ]
+  },
+  "setting": {
+    "speed": {
+      "channel": 1,
+      "byte": 104857600
+    },
+    "errorLimit": {
+      "record": 3,
+      "percentage": 0.05
+    }
+  }
+}
+```
+
 # 7.VIRTUAL 任务的参数信息
 
 >说明：该任务类型实际上是作为依赖使用，比如在一个 DAG 中，任务 `D、E` 需要依赖 `A、B、C` 完成，这个时候可以配置一个虚拟结点 `V` 依赖 `A、B、C`，而 `D、E` 只需要依赖 `V` 即可。
