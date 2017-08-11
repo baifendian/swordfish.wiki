@@ -15,7 +15,7 @@
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| address | string | 是 | 数据源的 jdbc 地址 | jdbc:mysql://{ip-address}:{port} |
+| address | string | 是 | 数据源的 jdbc 地址 | jdbc:mysql://{ip-address}:{port}, jdbc:postgresql://host:port |
 | database | string | 是 | 该数据源对应的数据库名 | test |
 | user | string | 是 | 数据库对应的用户名 | root |
 | password | string | 是 | 数据库对应的密码 | 123456 |
