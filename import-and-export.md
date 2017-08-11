@@ -1,7 +1,7 @@
 本文档主要说明任务结点中，导入导出任务的相关协议。
 
-# 1 MySQL 导入到 HIVE
->说明：从 mysql 导入到 hive 表中。
+# 1 MySQL/POSTGRES 导入到 HIVE
+>说明：从 mysql/postgres 导入到 hive 表中。
 
 | 参数      |     类型     | 是否必选 |   描述    | 说明                  |
 | ------- | :--------: | :--: | :-----: | ------------------- |
@@ -155,9 +155,9 @@ setting.errorLimit 字段配置说明：
 }
 ```
 
-# 2 MySQL 导入到 HDFS
+# 2 MySQL/POSTGRES 导入到 HDFS
 
->说明：从 mysql 导入到 hdfs。
+>说明：从 mysql/postgres 导入到 hdfs。
 
 | 参数      |     类型     | 是否必选 |   描述    | 说明                  |
 | ------- | :--------: | :--: | :-----: | ------------------- |
@@ -276,9 +276,9 @@ setting 参考mysql 导入到 hive
 }
  ```
 
-# 3 HIVE 导出到 MySQL
+# 3 HIVE 导出到 MySQL/POSTGRES
 
->说明：从 hive 导出到 mysql 表中。
+>说明：从 hive 导出到 mysql/postgres 表中。
 
 | 参数      |     类型     | 是否必选 |   描述    | 说明                  |
 | ------- | :--------: | :--: | :-----: | ------------------- |
