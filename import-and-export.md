@@ -1,5 +1,6 @@
+本文档主要说明任务结点中，导入导出任务的相关协议。
 
-## 6.1 MYSQL 导入到 HIVE
+# 1 MySQL 导入到 HIVE
 >说明：从 mysql 导入到 hive 表中。
 
 | 参数      |     类型     | 是否必选 |   描述    | 说明                  |
@@ -154,9 +155,9 @@ setting.errorLimit 字段配置说明：
 }
 ```
 
-## 6.2 MYSQL 导入到 HDFS
+# 2 MySQL 导入到 HDFS
 
->说明：从 mysql 导入到 HDFS。
+>说明：从 mysql 导入到 hdfs。
 
 | 参数      |     类型     | 是否必选 |   描述    | 说明                  |
 | ------- | :--------: | :--: | :-----: | ------------------- |
@@ -275,9 +276,9 @@ setting 参考mysql 导入到 hive
 }
  ```
 
-## 6.3 HIVE 导出到 MYSQL
+# 3 HIVE 导出到 MySQL
 
->说明：从 HIVE 导出到 mysql 表中。
+>说明：从 hive 导出到 mysql 表中。
 
 | 参数      |     类型     | 是否必选 |   描述    | 说明                  |
 | ------- | :--------: | :--: | :-----: | ------------------- |
@@ -372,9 +373,9 @@ writer 中的字段说明：
 }
 ```
 
-## 6.4 HIVE 导出到 MONGODB
+# 4 HIVE 导出到 MongoDB
 
->说明：从 HIVE 导出到 MONGODB 表中。
+>说明：从 HIVE 导出到 MongoDB 表中。
 
 | 参数      |     类型     | 是否必选 |   描述    | 说明                    |
 | ------- | :--------: | :--: | :-----: | --------------------- |
@@ -465,9 +466,9 @@ column 配置字段说明：
 }
 ```
 
-## 6.5 File 导入到 Hive 任务的参数信息
+# 5 File 导入到 Hive 任务的参数信息
 
->说明：从 FILE 导入到 HIVE 表中。
+>说明：从 file 导入到 hive 表中。
 
 | 参数      |     类型     | 是否必选 |    描述     | 说明                 |
 | ------- | :--------: | :--: | :-------: | ------------------ |
@@ -507,7 +508,7 @@ write配置参考mysql写hive
 | DATE,TIMESTAMP                 |       DATE,TIMESTAMP        |      |
 | BOOLEAN                        |           BOOLEAN           |      |
 
-## 6.6 POSTGRE 导入到 HIVE
+# 6 POSTGRES 导入到 HIVE
 >说明：从 postgresql 导入到 hive 表中。
 
 | 参数      |     类型     | 是否必选 |   描述    | 说明                  |
@@ -528,8 +529,7 @@ reader 中每个元素说明如下：
 | querySql   | string |  否   |                   查询语句                   | 如果需要做复杂查询，这里可以指定查询语句                     |
 | column     | array  |  是   |                 需要读取的字段                  | 支持常量配置，用户需要按照PostgreSQL语法格式: ["id", "'hello'::varchar", "true", "2.5::real", "power(2,3)"] id为普通列名，'hello'::varchar为字符串常量，true为布尔值，2.5为浮点数, power(2,3)为函数。|
 
-writer 中每个元素说明见 mysql to hive
-
+writer 中每个元素说明见 mysql to hive.
 
 mysql 类型到 hive 类型的转换支持列表
 
