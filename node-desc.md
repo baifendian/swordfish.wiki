@@ -843,7 +843,7 @@ write配置参考mysql写hive
 | BOOLEAN                        |           BOOLEAN           |      |
 
 ## 6.6 POSTGRE 导入到 HIVE
->说明：从 mysql 导入到 hive 表中。
+>说明：从 postgresql 导入到 hive 表中。
 
 | 参数      |     类型     | 是否必选 |   描述    | 说明                  |
 | ------- | :--------: | :--: | :-----: | ------------------- |
