@@ -6,7 +6,7 @@
 * exec-server: 调度执行的服务，负责执行具体的工作流，支持分布式部署
 
 具体架构如下所示：
-//TODO::
+![架构图](https://github.com/baifendian/swordfish/blob/develop/docs/architecture.png)
 
 # 2.调度设计
 ## 2.1技术架构
@@ -66,4 +66,4 @@ master-server 启动之后，会重新运行没有完成的任务，所以也没
 * 总结一下，上面的方案都依赖每个任务的 "下次调度时间"，这个是必须要记录的，另外对于 "高级别任务依赖低级别任务" 这种情况，当前还没有特别合理的解决方案，但是近似方案还算是简单有效的。
 
 ## 方案二
-![流程图](https://github.com/baifendian/swordfish/blob/master/docs/scheduler_policy.png)
+![流程图](https://github.com/baifendian/swordfish/blob/develop/docs/scheduler_policy.png)
