@@ -66,3 +66,4 @@ master-server 启动之后，会重新运行没有完成的任务，所以也没
 * 总结一下，上面的方案都依赖每个任务的 "下次调度时间"，这个是必须要记录的，另外对于 "高级别任务依赖低级别任务" 这种情况，当前还没有特别合理的解决方案，但是近似方案还算是简单有效的。
 
 ## 方案二
+![流程图](https://github.com/baifendian/swordfish/blob/develop/docment/%E4%BE%9D%E8%B5%96%E5%B7%A5%E4%BD%9C%E6%B5%81%E8%B0%83%E5%BA%A6%E9%80%BB%E8%BE%91%E6%B5%81%E7%A8%8B%E5%9B%BE.png)
