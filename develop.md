@@ -26,7 +26,7 @@
 exec-server 由于找不到 master-server，会自动挂掉，而 master-server 启动之后，会重新加载调度信息。
 master-server 启动之后，会重新运行没有完成的任务，所以也没有问题。
 
-**当前 master-server 确实是单点的，后面需要考虑 master-server 的高可用问题。**
+**当前 master-server 确实是单点的，后面需要考虑 master-server 的高可用问题，另外，master-server 和 exec-server 之间的服务器时间相差不能超过一个阈值(可配置)。**
 
 下面的调用逻辑展示了容错处理的过程：
 ![调度流程图](https://github.com/baifendian/swordfish/blob/develop/docs/fault_tolerance.png)
