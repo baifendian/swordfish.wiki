@@ -31,6 +31,12 @@ master-server 启动之后，会重新运行没有完成的任务，所以也没
 下面的调用逻辑展示了容错处理的过程：
 ![调度流程图](https://github.com/baifendian/swordfish/blob/develop/docs/fault_tolerance.png)
 
+这里有几个问题需要考虑：
+
+* exec-server 挂掉了，但是 master-server 还没来得及检测，而 exec-server 又立即启动了
+
+* master-server 挂掉了，但是 exec-server 还没来得及发现，master-server 又立即启动了
+
 # 3.调度依赖设计
 
 首先我们需要明确几个概念：
