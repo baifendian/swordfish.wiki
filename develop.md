@@ -9,11 +9,7 @@
 ![架构图](https://github.com/baifendian/swordfish/blob/develop/docs/architecture.png)
 
 # 2.调度设计
-## 2.1技术架构
-//TODO::
-
-## 2.2容错处理
-从上面的技术架构可以看出，master-server 负责调度，当某个任务到了调度时刻点，则会发送给 exec-server 进行执行，这里会出现几种情况：
+从上面的架构图可以看出，master-server 负责调度，当某个任务到了调度时刻点，则会发送给 exec-server 进行执行，这里会出现几种情况：
 
 * 没有找到 exec-server
 
@@ -31,7 +27,10 @@ exec-server 由于找不到 master-server，会自动挂掉，而 master-server 
 master-server 启动之后，会重新运行没有完成的任务，所以也没有问题。
 
 **当前 master-server 确实是单点的，后面需要考虑 master-server 的高可用问题。**
- 
+
+下面的调用逻辑展示了容错处理的过程：
+![调度流程图](https://github.com/baifendian/swordfish/blob/develop/docs/fault_tolerance.png)
+
 # 3.调度依赖设计
 
 首先我们需要明确几个概念：
@@ -66,4 +65,4 @@ master-server 启动之后，会重新运行没有完成的任务，所以也没
 * 总结一下，上面的方案都依赖每个任务的 "下次调度时间"，这个是必须要记录的，另外对于 "高级别任务依赖低级别任务" 这种情况，当前还没有特别合理的解决方案，但是近似方案还算是简单有效的。
 
 ## 方案二
-![流程图](https://github.com/baifendian/swordfish/blob/develop/docs/scheduler_policy.png)
+![流程图](https://github.com/baifendian/swordfish/blob/develop/docs/dependency_policy.png)
