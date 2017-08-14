@@ -6,7 +6,7 @@
 * exec-server: 调度执行的服务，负责执行具体的工作流，支持分布式部署
 
 具体架构如下所示：
-![架构图](https://github.com/baifendian/swordfish/blob/develop/docs/architecture.png)
+![架构图](https://github.com/baifendian/swordfish/blob/develop/docs/architecture.jpg)
 
 # 2.调度设计
 ## 2.1技术架构
