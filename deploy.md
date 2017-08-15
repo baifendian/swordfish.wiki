@@ -295,7 +295,7 @@ executor.datax.home=
 有一个设置超时的配置，必须满足一个条件，如下所示：
 
 ```
-${executor.heartbeat.interval} + 18 <= ${master.heartbeat.timeout.interval}
+{executor.heartbeat.interval} + {master.executor.maxallow.ticket.interval} + 18 <= {master.heartbeat.timeout.interval}
 ```
 
 # 启停
