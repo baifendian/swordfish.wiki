@@ -39,7 +39,7 @@ master-server 启动之后，会重新运行没有完成的任务，所以也没
 
 * master-server 挂掉了，但是 exec-server 还没来得及发现，而 master-server 又立即启动了
 
-这个时候，master-server 启动的时候，不会进行任何的操作，然后在一定的时间之后(可配置)，将未完成的所有任务重新分配(可以根据原来分配的 exec-server 来分配，如果 exec-server 挂了，则分配到新的 exec-server)
+这个时候，master-server 启动的时候，不会进行任何的操作，然后在一定的时间之后，将未完成的所有任务重新分配(可以根据原来分配的 exec-server 来分配，如果 exec-server 挂了，则分配到新的 exec-server)
 
 # 3.调度依赖设计
 
