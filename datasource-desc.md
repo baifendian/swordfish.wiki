@@ -19,7 +19,7 @@
 | database | string | 是 | 该数据源对应的数据库名 | test |
 | user | string | 是 | 数据库对应的用户名 | root |
 | password | string | 是 | 数据库对应的密码 | 123456 |
-| extendParams | string | 否 | 扩展字段 | 形如：a=b&c=d 形式，对链接参数进行补充 |
+| extendParams | string | 否 | 扩展字段 | 形如：autoReconnect=true&useUnicode=true 形式，对链接参数进行补充 |
 
 示例：
 
