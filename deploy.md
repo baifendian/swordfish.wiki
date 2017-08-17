@@ -285,7 +285,7 @@ executor.datax.home=
 
 ## 方案二
 
-采用 install.sh 脚本，修改其中的变量信息，替换为正确的值。然后运行 install.sh:
+按照方案一配置好 `sf.env.file=/home/swordfish/.sf_env.sh`，采用 install.sh 脚本，修改其中的变量信息，替换为正确的值。然后运行 install.sh:
 
 ```
 # 其中 -r true 表示会执行配置文件的变量替换，-r false 表示不会执行替换，-m module 表示部署具体的模块，其中 all 表示所有模块
