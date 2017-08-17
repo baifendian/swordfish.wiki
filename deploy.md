@@ -26,6 +26,8 @@ mvn -U clean package assembly:assembly -Dmaven.test.skip=true
 bin/
 conf/
 lib/
+script/
+sql/
 ```
 
 # 初始化
