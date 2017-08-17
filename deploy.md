@@ -158,6 +158,8 @@ export JAVA_HOME=/opt/java
 
 export HIVE_HOME=/home/bfd_hz/hive
 
+export SWORDFISH_HOME=/opt/udp/swordfish-all-1.0-SNAPSHOT/
+
 export PATH=$HIVE_HOME/bin:$HADOOP_HOME/bin:$SPARK_HOME/bin:$JAVA_HOME/bin:$PYTHON_HOME/bin/:$STORM_HOME/bin:$PATH
 ```
 
