@@ -5,7 +5,7 @@
 
 | 参数      |     类型     | 是否必选 |   描述    | 说明                  |
 | ------- | :--------: | :--: | :-----: | ------------------- |
-| type    |   string   |  是   | 导入导出的类型 | 必须是 "MYSQL_TO_HIVE" |
+| type    |   string   |  是   | 导入导出的类型 | 必须是 "MYSQL_TO_HIVE" 或 "POSTGRES_TO_HIVE" |
 | reader  | jsonObject |  是   |  读规则参数  |                     |
 | writer  | jsonObject |  是   |  写规则参数  |                     |
 | setting | jsonObject |  是   | 其他导入规则  |                     |
@@ -161,7 +161,7 @@ setting.errorLimit 字段配置说明：
 
 | 参数      |     类型     | 是否必选 |   描述    | 说明                  |
 | ------- | :--------: | :--: | :-----: | ------------------- |
-| type    |   string   |  是   | 导入导出的类型 | 必须是 "MYSQL_TO_HDFS" |
+| type    |   string   |  是   | 导入导出的类型 | 必须是 "MYSQL_TO_HDFS" 或 "POSTGRES_TO_HDFS" |
 | reader  | jsonObject |  是   |  读规则参数  |                     |
 | writer  | jsonObject |  是   |  写规则参数  |                     |
 | setting | jsonObject |  是   | 其他导入规则  |                     |
@@ -282,7 +282,7 @@ setting 参考mysql 导入到 hive
 
 | 参数      |     类型     | 是否必选 |   描述    | 说明                  |
 | ------- | :--------: | :--: | :-----: | ------------------- |
-| type    |   string   |  是   | 导入导出的类型 | 必须是 "HIVE_TO_MYSQL" |
+| type    |   string   |  是   | 导入导出的类型 | 必须是 "HIVE_TO_MYSQL" 或 "HIVE_TO_POSTGRES" |
 | reader  | jsonObject |  是   |  读规则参数  |                     |
 | writer  | jsonObject |  是   |  写规则参数  |                     |
 | setting | jsonObject |  是   | 其他导入规则  |                     |
@@ -392,7 +392,7 @@ writer 配置字段说明：
 | ---------- | :----: | :--: | :--------------------------------------: | ---------------------------------------- |
 | datasource | string |  是   |                  数据源名称                   |                                          |
 | table      | string |  是   | 写入表,支持动态规则 test_$[yyyyMMdd]，关于自定义参数相关内容，详见：[[参数说明 | parameter desc]]                         |
-| writeMode  |  enum  |  是   |                   写入模式                   | 支持3种写入模式，1追加 INSERT，2更新UPDATE，3更新或追加 UPSET，4.覆盖 OVERWRITE 注意选择2.3模式需要制定upsetKey |
+| writeMode  |  enum  |  是   |                   写入模式                   | 支持4种写入模式，1追加 INSERT，2更新UPDATE，3更新或追加 UPSET，4.覆盖 OVERWRITE 注意选择2.3模式需要制定upsetKey |
 | column     | array  |  是   |               MongoDB的文档列名               |                                          |
 | upsetKey   | string |  否   |                 更新的依据字段                  | 字段值相同的会做更新操作，字段可以为“name”,"user.name"等    |
 
