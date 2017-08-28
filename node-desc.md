@@ -122,6 +122,8 @@ udfs 描述：
 | func      |  string   |  是   |   函数名称    |                     |
 | className |  string   |  是   |    类名称    |                     |
 | libJars   | jsonArray |  是   | 依赖的 jar 包 | 结构和上面的 `mainJar` 一致 |
+| returnType |  string   |  否   |    PHOENIX函数返回值类型    |      type=PHOENIX时，该字段必选               |
+| argTypes |  jsonArray<string>   |  否   |    PHOENIX函数参数类型列表    |        type=PHOENIX时，如果该字段为空，则表示函数无参数             |
 
 示例如下：
 
