@@ -1,10 +1,11 @@
 # 项目依赖
 
 * hadoop(2.7.3)
-* hive(1.2.1)
-* spark(1.6.3)
 * mysql(5.5+)
-* [baifendian-datax](https://github.com/baifendian/DataX)
+* hive(1.2.1): 提交 hive 任务需要用到
+* spark(1.6.3): 提交 spark 任务需要用到
+* [baifendian-datax](https://github.com/baifendian/DataX): 导入导出任务需要使用
+* [livy](https://github.com/cloudera/livy): 采用 spark 引擎执行 SQL 需要使用
 
 # 编译
 
