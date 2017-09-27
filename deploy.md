@@ -115,6 +115,7 @@ common/
 ├── mail.properties
 ├── search.properties
 └── storm.properties
+└── phoenix.properties
 ```
 
 base_config.properties 中的重要配置：
@@ -202,6 +203,17 @@ storm.rest.url=
 
 # storm status api
 storm.rest.topology=/topology.html?id=
+```
+
+phoenix.properties重要配置说明：
+
+```
+# phoenix host
+phoenix.host = 
+
+# phoenix port
+phoenix.port = 
+
 ```
 
 * 3.配置 dao
