@@ -79,6 +79,7 @@ mysql -h {hostname} -u {db-user} -p{password} -D {db-name} < {swordfish_source_c
 ```
 vi /etc/sudoers (最好用 visudo 命令)
 
+# 这里假定我们部署采用的是 swordfish 账号
 swordfish  ALL=(ALL)       NOPASSWD: NOPASSWD: ALL
 
 # 并且需要注释掉 Default requiretty 一行
