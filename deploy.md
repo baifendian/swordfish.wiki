@@ -4,8 +4,9 @@
 * mysql(5.5+)
 * hive(1.2.1): 提交 hive 任务需要用到
 * spark(1.6.3): 提交 spark 任务需要用到
+* storm(1.1.0): 提交 storm 任务需要用到
 * [baifendian-datax](https://github.com/baifendian/DataX): 导入导出任务需要使用
-* [livy](https://github.com/cloudera/livy): 采用 spark 引擎执行 SQL 需要使用
+* [livy](https://github.com/cloudera/livy): 采用 spark 引擎执行 SQL 需要使用, 当前可以不安装
 
 # 编译
 
