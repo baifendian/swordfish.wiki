@@ -1,19 +1,19 @@
 # 1.查询禁用的代理用户列表
 > 说明：代理用户指的是执行任务的时候，以哪个用户来执行，系统中配置了一系列的禁用用户，比如 `root` 一般是不能作为代理用户的。
 
-    GET  /proxyUsers
+    GET  /prohibitProxyUsers
 
     Response:
     Status: 200 OK
     {
-      "proxyUsers": ["hadoop","bdi"]
+      "prohibitProxyUsers": ["root","swordfish"]
     }
 
 # 2.判断用户是否是禁用的代理用户
 
 > 说明：用户可以查看某个用户是否是禁用的代理用户。
 
-    GET  /proxyUsers/isProhibit
+    GET  /prohibitProxyUsers/isProhibit
     Parameters: proxyUser={proxyUser}
 
     Response:
@@ -26,7 +26,7 @@
 
 | 参数 | 类型 | 是否必选 | 描述 | 说明 |
 | ------------ | :-------------: | :-------------: | :-------------: | ------------- |
-| proxyUser | string | 是 | 查看用户是否禁用 | |
+| proxyUser | string | 是 | 待查询的用户名称 | |
 
 返回说明：
 
