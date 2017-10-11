@@ -7,7 +7,7 @@ swordfish 的目标是提供一个分布式的调度框架，能够支持各种�
 * [[数据源管理|datasource manage]]
 * [[工作流管理|workflow manage]]
 * [[调度设置|scheduler]]
-* [[运行和运维|workflow exec&maintain]]
+* [[运行和运维|workflow exec and maintain]]
 * [[流任务|streaming]]
 * [[即席查询|ad hoc query]]
 * [[数据统计|data statistic]]
