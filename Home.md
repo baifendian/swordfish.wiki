@@ -3,7 +3,7 @@ swordfish 的目标是提供一个分布式的调度框架，能够支持各种�
 # Restful API 说明
 * [[项目管理|project manage]]
 * [[用户管理|user manage]]
-* [[禁用用户|proxy user]]
+* [[禁用用户查询|proxy user]]
 * [[资源管理|resource manage]]
 * [[数据源管理|datasource manage]]
 * [[工作流管理|workflow manage]]
