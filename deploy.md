@@ -148,7 +148,8 @@ sf.env.file=/home/swordfish/.sf_env.sh
 # 是否是开发模式，true 表示在开发模式下，系统会保留临时文件，生产环境不建议开启
 develop.mode=false
 ```
-**注意：若有其他组件用到了环境变量，如Tez。这里需要保证sf.env.file文件中要添加Tez的环境变量。**
+**注意：若有其他组件配置了环境变量，如Tez，这里必须保证sf.env.file文件中包含该环境变量。**
+
 具体 sf.env.file 文件的示例(该文件需要具备 0755 权限，上一级目录需要是 0755，比如 chmod -R 0755 /home/swordfish/.sf_env.sh)：
 
 ```
